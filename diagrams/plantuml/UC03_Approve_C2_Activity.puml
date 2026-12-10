@@ -1,0 +1,60 @@
+@startuml
+'------------------------------------------------------------------
+' PLANTUML ACTIVITY DIAGRAM (MỚI - TỐI GIẢN & BỎ MUA MỚI)
+' Use Case: UC03. Level 2 IT Approval & Allocation
+' Dự án: TechX Equipment Fulfillment System (Ver2)
+' Hướng dẫn: Copy toàn bộ mã này dán vào Draw.io (Arrange -> Insert -> Advanced -> PlantUML)
+'------------------------------------------------------------------
+
+skinparam ActivityFontSize 12
+skinparam ActivityBorderColor #0052CC
+skinparam ActivityBackgroundColor #F4F5F7
+skinparam SwimlaneBorderColor #A5ADBA
+skinparam SwimlaneTitleFontSize 13
+skinparam SwimlaneTitleFontAttribute bold
+
+|#EAE6FF| Quản lý IT (IT Manager) |
+|#DEEBFF| Hệ thống (TechX System) |
+
+|Quản lý IT (IT Manager)|
+start
+:Mở phiếu xin cấp chờ duyệt Cấp 2 IT;
+
+|Hệ thống (TechX System)|
+if (Kiểm tra Quyền IT Manager & Trạng thái phiếu?) then (Không hợp lệ)
+  :Hiển thị giao diện Read-only;
+  stop
+else (Hợp lệ)
+  :Đối soát số lượng tồn kho sẵn có trong CSDL Kho TechX;
+  
+  if (Số lượng tồn kho sẵn có == 0?) then (Kho hết hàng)
+    :Khóa chức năng Phê duyệt;\n:Bắt buộc chuyển sang hành động Từ chối ticket;
+    
+    |Quản lý IT (IT Manager)|
+    :Nhập lý do từ chối ("Kho hết hàng sẵn có", >= 10 ký tự);
+    
+    |Hệ thống (TechX System)|
+    :Cập nhật trạng thái phiếu -> "Đã từ chối IT";\n:Gửi thông báo từ chối cho Requester & Line Manager;
+    stop
+    
+  else (Kho còn hàng sẵn có)
+    |Quản lý IT (IT Manager)|
+    if (Lựa chọn xử lý phiếu?) then (Phê duyệt Cấp 2 IT)
+      :Phân công Cán bộ IT Support Owner bàn giao;\n:Nhập ghi chú (nếu có);
+      
+      |Hệ thống (TechX System)|
+      :Cập nhật trạng thái phiếu -> "3. Đã duyệt - Chờ bàn giao";\n:Chuyển tài sản kho sang Tạm giữ (Reserved);\n:Gửi thông báo phân công cho IT Support Owner & Requester;
+      stop
+      
+    else (Từ chối IT (Lý do kỹ thuật/nghiệp vụ))
+      |Quản lý IT (IT Manager)|
+      :Chọn nhóm lý do & nhập diễn giải chi tiết (>= 10 ký tự);
+      
+      |Hệ thống (TechX System)|
+      :Cập nhật trạng thái phiếu -> "Đã từ chối IT";\n:Gửi thông báo từ chối cho Requester & Line Manager;
+      stop
+    endif
+  endif
+endif
+
+@enduml

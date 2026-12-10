@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechX - Danh Sách Ticket Bị Từ Chối (Rejected Log)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-light: #eff6ff;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --purple: #8b5cf6;
+      --dark: #0f172a;
+      --gray-800: #1e293b;
+      --gray-600: #475569;
+      --gray-400: #94a3b8;
+      --gray-200: #e2e8f0;
+      --gray-100: #f8fafc;
+      --white: #ffffff;
+      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+      --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+      --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
+
+    body {
+      background: #f1f5f9;
+      color: var(--dark);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: var(--white);
+      border-bottom: 1px solid var(--gray-200);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky; top: 0; z-index: 50;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand {
+      display: flex; align-items: center; gap: 12px;
+      font-weight: 800; font-size: 1.25rem;
+    }
+
+    .brand-logo {
+      width: 38px; height: 38px;
+      background: linear-gradient(135deg, var(--danger), #b91c1c);
+      color: white; border-radius: 10px;
+      display: grid; place-items: center; font-weight: 900;
+    }
+
+    .manager-pill-group {
+      display: flex; align-items: center; gap: 12px;
+    }
+
+    .manager-profile-pill {
+      display: flex; align-items: center; gap: 10px;
+      background: #fee2e2; border: 1px solid #fca5a5;
+      padding: 6px 14px; border-radius: 50px; font-size: 0.85rem;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+      width: 100%;
+    }
+
+    /* Header Bar */
+    .header-bar {
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;
+      flex-wrap: wrap; gap: 1rem;
+    }
+
+    /* KPI Summary Cards */
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; margin-bottom: 1.75rem;
+    }
+
+    @media (max-width: 900px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .kpi-card {
+      background: var(--white); border-radius: var(--radius); padding: 1.25rem;
+      border: 1px solid var(--gray-200); box-shadow: var(--shadow-sm);
+    }
+
+    .kpi-title { font-size: 0.75rem; font-weight: 700; color: var(--gray-600); text-transform: uppercase; }
+    .kpi-value { font-size: 1.6rem; font-weight: 800; color: var(--dark); margin-top: 4px; }
+
+    /* Filter Card */
+    .card {
+      background: var(--white); border-radius: var(--radius); border: 1px solid var(--gray-200);
+      box-shadow: var(--shadow-md); overflow: hidden; margin-bottom: 1.5rem;
+    }
+
+    .filter-bar {
+      padding: 1.25rem 1.5rem; background: var(--gray-100); border-bottom: 1px solid var(--gray-200);
+      display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    }
+
+    .search-input {
+      padding: 8px 14px; border: 1px solid var(--gray-200); border-radius: 8px; font-size: 0.875rem;
+      width: 320px; outline: none; background: white;
+    }
+
+    select {
+      padding: 8px 14px; border: 1px solid var(--gray-200); border-radius: 8px; font-size: 0.875rem;
+      outline: none; background: white; font-weight: 700; color: var(--dark); cursor: pointer;
+    }
+
+    /* Table */
+    .table-responsive { overflow-x: auto; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.875rem; text-align: left; }
+
+    th {
+      background: var(--gray-100); padding: 0.9rem 1.25rem; font-weight: 700; color: var(--gray-600);
+      font-size: 0.75rem; text-transform: uppercase; border-bottom: 1px solid var(--gray-200);
+    }
+
+    td { padding: 0.9rem 1.25rem; border-bottom: 1px solid var(--gray-200); vertical-align: middle; }
+    tr.clickable-row { cursor: pointer; transition: background 0.15s ease; }
+    tr.clickable-row:hover { background: #fef2f2; }
+
+    .ticket-link {
+      color: var(--danger);
+      font-weight: 800;
+      text-decoration: none;
+    }
+    .ticket-link:hover { text-decoration: underline; }
+
+    .badge { padding: 4px 10px; border-radius: 50px; font-size: 0.75rem; font-weight: 700; }
+    .badge-rejected { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
+
+    /* Action Buttons inside Table */
+    .btn-table {
+      padding: 6px 12px; border-radius: 6px; font-size: 0.8rem; font-weight: 700; border: none; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;
+    }
+    .btn-view { background: #fee2e2; color: var(--danger); }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="brand">
+      <div class="brand-logo"></div>
+      <span>TechX Rejected Tickets Archive</span>
+    </div>
+
+    <div class="manager-pill-group">
+      <div class="manager-profile-pill">
+        <div style="width:28px; height:28px; border-radius:50%; background:var(--danger); color:white; display:grid; place-items:center; font-weight:800; font-size:0.8rem"></div>
+        <span>Kho Lưu Trữ Ticket Bị Từ Chối</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Container -->
+  <div class="container">
+
+    <!-- Header -->
+    <div class="header-bar">
+      <div>
+        <h1 style="font-size:1.5rem; font-weight:800">Danh Sách Ticket Bị Từ Chối Phê Duyệt</h1>
+        <p style="font-size:0.875rem; color:var(--gray-600)">Tra cứu chi tiết lý do từ chối từ Line Manager hoặc Quản lý IT đối với các phiếu đề xuất</p>
+      </div>
+    </div>
+
+    <!-- KPI Summary Cards -->
+    <div class="kpi-grid">
+      <div class="kpi-card" style="border-left:4px solid var(--danger)">
+        <div class="kpi-title">Tổng Ticket Bị Từ Chối</div>
+        <div class="kpi-value" style="color:var(--danger)">08 Ticket</div>
+      </div>
+      <div class="kpi-card" style="border-left:4px solid var(--warning)">
+        <div class="kpi-title">Từ Chối Tại Cấp 1 (Line Manager)</div>
+        <div class="kpi-value" style="color:var(--warning)">05 Ticket</div>
+      </div>
+      <div class="kpi-card" style="border-left:4px solid var(--purple)">
+        <div class="kpi-title">Từ Chối Tại Cấp 2 (Line IT)</div>
+        <div class="kpi-value" style="color:var(--purple)">03 Ticket</div>
+      </div>
+      <div class="kpi-card" style="border-left:4px solid var(--gray-600)">
+        <div class="kpi-title">Tỷ Lệ Từ Chối Toàn Hệ Thống</div>
+        <div class="kpi-value" style="color:var(--gray-600)">5.3%</div>
+      </div>
+    </div>
+
+    <!-- Main Table Card -->
+    <div class="card">
+      <div class="filter-bar">
+        <input type="text" id="keywordSearch" class="search-input" placeholder="Tìm theo Nhân viên, Mã REQ, Lý do..." onkeyup="filterTable()">
+        
+        <div style="display:flex; align-items:center; gap:8px">
+          <label style="font-size:0.85rem; font-weight:700; color:var(--gray-600)">Cấp Từ Chối:</label>
+          <select id="levelFilter" onchange="filterTable()">
+            <option value="ALL">-- Tất cả cấp từ chối --</option>
+            <option value="CẤP 1 (LINE MANAGER)">Từ chối tại Cấp 1 (Line Manager)</option>
+            <option value="CẤP 2 (LINE IT)">Từ chối tại Cấp 2 (Line IT)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table id="rejectedRequestsTable">
+          <thead>
+            <tr>
+              <th>Mã Ticket</th>
+              <th>Nhân Viên Gửi (Member)</th>
+              <th>Thiết Bị Xin Cấp</th>
+              <th>Người Từ Chối & Cấp Duyệt</th>
+              <th>Lý Do Từ Chối</th>
+              <th>Ngày Từ Chối</th>
+              <th>Thao Tác</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+            <!-- Row 1 -->
+            <tr data-level="CẤP 1 (LINE MANAGER)" class="clickable-row">
+              <td><a href="screen6_rejected_ticket.html" class="ticket-link">#REQ20260817001</a></td>
+              <td onclick="goToTicket('screen6_rejected_ticket.html')">
+                <div style="font-weight:700">Vũ Minh K</div>
+                <div style="font-size:0.75rem; color:var(--gray-600)">Junior Tester (EMP1055)</div>
+              </td>
+              <td onclick="goToTicket('screen6_rejected_ticket.html')">
+                <div style="font-weight:700">MacBook Pro M3 + Tai nghe Sony</div>
+              </td>
+              <td onclick="goToTicket('screen6_rejected_ticket.html')">
+                <div style="font-weight:700; color:var(--danger)">Nguyễn Văn B</div>
+                <div style="font-size:0.75rem; color:var(--gray-600)">Line Manager (Cấp 1)</div>
+              </td>
+              <td onclick="goToTicket('screen6_rejected_ticket.html')">
+                <div style="font-size:0.85rem; color:#7f1d1d; font-style:italic">"Vượt định mức ngân sách cấp phát cho Junior Tester."</div>
+              </td>
+              <td onclick="goToTicket('screen6_rejected_ticket.html')">
+                <div>20/08/2026 14:15</div>
+                <span class="badge badge-rejected">Từ chối Cấp 1</span>
+              </td>
+              <td>
+                <a href="screen6_rejected_ticket.html" class="btn-table btn-view">Xem Lý Do Chi Tiết</a>
+              </td>
+            </tr>
+
+            <!-- Row 2 -->
+            <tr data-level="CẤP 2 (LINE IT)" class="clickable-row">
+              <td><a href="screen6_rejected_ticket.html" class="ticket-link">#REQ20260814003</a></td>
+              <td onclick="goToTicket('screen6_rejected_ticket.html')">
+                <div style="font-weight:700">Đào Hoàng S</div>
+                <div style="font-size:0.75rem; color:var(--gray-600)">System Admin (EMP1039)</div>
+              </td>
+              <td onclick="goToTicket('screen6_rejected_ticket.html')">
+                <div style="font-weight:700">Server Portable Workstation 64GB</div>
+              </td>
+              <td onclick="goToTicket('screen6_rejected_ticket.html')">
+                <div style="font-weight:700; color:var(--purple)">Phạm Minh D</div>
+                <div style="font-size:0.75rem; color:var(--gray-600)">Quản Lý IT (Cấp 2 IT)</div>
+              </td>
+              <td onclick="goToTicket('screen6_rejected_ticket.html')">
+                <div style="font-size:0.85rem; color:#7f1d1d; font-style:italic">"Hết hàng tồn kho dòng Workstation, gợi ý dùng Cloud Lab."</div>
+              </td>
+              <td onclick="goToTicket('screen6_rejected_ticket.html')">
+                <div>15/08/2026 11:30</div>
+                <span class="badge badge-rejected">Từ chối Cấp 2 IT</span>
+              </td>
+              <td>
+                <a href="screen6_rejected_ticket.html" class="btn-table btn-view">Xem Lý Do Chi Tiết</a>
+              </td>
+            </tr>
+
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    function goToTicket(url) {
+      window.location.href = url;
+    }
+
+    function filterTable() {
+      const keyword = document.getElementById('keywordSearch').value.toLowerCase();
+      const selectedLevel = document.getElementById('levelFilter').value;
+      const rows = document.querySelectorAll('#rejectedRequestsTable tbody tr');
+
+      rows.forEach(row => {
+        const text = row.innerText.toLowerCase();
+        const rowLevel = row.getAttribute('data-level');
+
+        const matchKeyword = text.includes(keyword);
+        const matchLevel = (selectedLevel === 'ALL') || (rowLevel === selectedLevel);
+
+        if (matchKeyword && matchLevel) {
+          row.style.display = '';
+        } else {
+          row.style.display = 'none';
+        }
+      });
+    }
+
+    window.onload = function() {
+      filterTable();
+    };
+  </script>
+</body>
+</html>

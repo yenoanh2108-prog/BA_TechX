@@ -1,0 +1,354 @@
+<mxfile host="Electron">
+  <diagram name="Page-1" id="lPIYMn1haEyM94pw7TFG">
+    <mxGraphModel dx="1749" dy="849" grid="0" gridSize="10" guides="0" tooltips="0" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <UserObject label="" plantUmlData="{&#xa;  &quot;data&quot;: &quot;@startuml\nskinparam monochrome true\nskinparam style strictuml\nskinparam defaultTextAlignment center\n\n|Người dùng|\nstart\n:Truy cập màn hình Chi tiết phiếu;\n\n|Hệ thống|\n:Kiểm tra quyền duyệt;\n\nif (Vai trò người dùng?) then (Không có quyền)\n  :Hiển thị giao diện chỉ xem (Read-only);\n  |Người dùng|\n  :Xem thông tin phiếu;\n  stop\n\nelse if (Người được ủy quyền) then (Đúng)\n  |Hệ thống|\n  :Kiểm tra thời hạn ủy quyền;\n  if (Hạn ủy quyền hợp lệ?) then (Không)\n    :Vô hiệu hóa thao tác và hiển thị lỗi;\n    |Người dùng|\n    :Xem thông báo lỗi;\n    stop\n  else (Hợp lệ)\n  endif\n\nelse (Quản lý trực tiếp)\nendif\n\n|Hệ thống|\n:Kiểm tra trạng thái phiếu;\n\nif (Trạng thái là \&quot;Chờ duyệt C1\&quot;?) then (Không)\n  :Khóa chức năng duyệt và hiển thị lỗi;\n  |Người dùng|\n  :Xem thông báo lỗi;\n  stop\nelse (Đúng)\n  |Hệ thống|\n  :Hiển thị nút Phê duyệt và ô nhập ý kiến;\n  \n  |Người dùng|\n  :Nhập ý kiến phê duyệt;\n  :Bấm xác nhận \&quot;Phê duyệt\&quot;;\n  \n  |Hệ thống|\n  :Cập nhật trạng thái thành \&quot;Chờ duyệt C2\&quot;;\n  :Ghi nhận lịch sử duyệt (Audit Log);\n  \n  fork\n    :Gửi email và thông báo đến Quản lý IT;\n  fork again\n    :Gửi email và thông báo đến Người gửi yêu cầu;\n  end fork\n  \n  :Hiển thị thông báo duyệt thành công;\n  \n  |Người dùng|\n  :Hoàn thành luồng phê duyệt Cấp 1;\n  stop\nendif\n\n@enduml&quot;,&#xa;  &quot;config&quot;: null&#xa;}" id="ldxmjtnwEAP0VZzcGiei-181">
+          <mxCell connectable="0" parent="1" style="group;transparentBounds=1;editIcon=1;lockedGroup=0;groupPadding=10;" vertex="1">
+            <mxGeometry height="1246" width="1757" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Người dùng" plantUmlId="lane_79" plantUmlBaseStyle="swimlane;collapsible=0;startSize=30;fillColor=none;swimlaneFillColor=none;strokeColor=#181818;strokeWidth=1.5;fontColor=#000000;fontSize=18;fontStyle=0;html=1;align=center;" plantUmlBaseValue="Người dùng" id="ldxmjtnwEAP0VZzcGiei-182">
+          <mxCell parent="ldxmjtnwEAP0VZzcGiei-181" style="swimlane;collapsible=0;startSize=30;fillColor=none;swimlaneFillColor=none;strokeColor=#181818;strokeWidth=1.5;fontColor=#000000;fontSize=18;fontStyle=0;html=1;align=center;" vertex="1">
+            <mxGeometry height="798" width="301" x="398" y="66" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="start_0" plantUmlBaseStyle="ellipse;fillColor=#222222;strokeColor=#222222;align=center;" plantUmlBaseValue="" id="ldxmjtnwEAP0VZzcGiei-184">
+          <mxCell parent="ldxmjtnwEAP0VZzcGiei-182" style="ellipse;fillColor=#222222;strokeColor=#222222;align=center;" vertex="1">
+            <mxGeometry height="20" width="20" x="129.5" y="55" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="e_1" plantUmlBaseStyle="endArrow=classic;endSize=8;strokeColor=#181818;align=center;curved=0;rounded=0;fontSize=11;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="" id="ldxmjtnwEAP0VZzcGiei-185">
+          <mxCell edge="1" parent="ldxmjtnwEAP0VZzcGiei-182" source="ldxmjtnwEAP0VZzcGiei-184" style="endArrow=classic;endSize=8;strokeColor=#181818;align=center;curved=0;rounded=0;fontSize=11;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="ldxmjtnwEAP0VZzcGiei-186">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="139.5" y="75" as="sourcePoint" />
+              <mxPoint x="139.5" y="95" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Truy cập màn hình Chi tiết phiếu" plantUmlId="action_2" plantUmlBaseStyle="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=center;spacingLeft=6;" plantUmlBaseValue="Truy cập màn hình Chi tiết phiếu" id="ldxmjtnwEAP0VZzcGiei-186">
+          <mxCell parent="ldxmjtnwEAP0VZzcGiei-182" style="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=center;spacingLeft=6;" vertex="1">
+            <mxGeometry height="36" width="215" x="32" y="95" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="stop_15" plantUmlBaseStyle="ellipse;shape=endState;fillColor=#222222;strokeColor=#222222;align=center;" plantUmlBaseValue="" id="ldxmjtnwEAP0VZzcGiei-195">
+          <mxCell parent="ldxmjtnwEAP0VZzcGiei-182" style="ellipse;shape=endState;fillColor=#222222;strokeColor=#222222;align=center;" vertex="1">
+            <mxGeometry height="24" width="24" x="127" y="220" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="ldxmjtnwEAP0VZzcGiei-264" edge="1" parent="ldxmjtnwEAP0VZzcGiei-182" source="ldxmjtnwEAP0VZzcGiei-192" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="ldxmjtnwEAP0VZzcGiei-195">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <UserObject label="Hiển thị giao diện chỉ xem (Read-only)" plantUmlId="action_11" plantUmlBaseStyle="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=center;spacingLeft=6;" plantUmlBaseValue="Hiển thị giao diện chỉ xem (Read-only)" id="ldxmjtnwEAP0VZzcGiei-192">
+          <mxCell parent="ldxmjtnwEAP0VZzcGiei-182" style="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=center;spacingLeft=6;" vertex="1">
+            <mxGeometry height="36" width="252" x="12" y="150" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Hệ thống" plantUmlId="lane_80" plantUmlBaseStyle="swimlane;collapsible=0;startSize=30;fillColor=none;swimlaneFillColor=none;strokeColor=#181818;strokeWidth=1.5;fontColor=#000000;fontSize=18;fontStyle=0;html=1;align=center;" plantUmlBaseValue="Hệ thống" id="ldxmjtnwEAP0VZzcGiei-183">
+          <mxCell parent="ldxmjtnwEAP0VZzcGiei-181" style="swimlane;collapsible=0;startSize=30;fillColor=none;swimlaneFillColor=none;strokeColor=#181818;strokeWidth=1.5;fontColor=#000000;fontSize=18;fontStyle=0;html=1;align=center;" vertex="1">
+            <mxGeometry height="795" width="1050" x="697" y="68" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Kiểm tra quyền duyệt" plantUmlId="action_6" plantUmlBaseStyle="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=center;spacingLeft=6;" plantUmlBaseValue="Kiểm tra quyền duyệt" id="ldxmjtnwEAP0VZzcGiei-188">
+          <mxCell parent="ldxmjtnwEAP0VZzcGiei-183" style="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=center;spacingLeft=6;" vertex="1">
+            <mxGeometry height="36" width="145" x="357" y="91" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="e_7" plantUmlBaseStyle="endArrow=classic;endSize=8;strokeColor=#181818;align=center;entryX=0.5;entryY=0;entryDx=0;entryDy=0;curved=0;rounded=0;fontSize=11;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="" id="ldxmjtnwEAP0VZzcGiei-189">
+          <mxCell edge="1" parent="ldxmjtnwEAP0VZzcGiei-183" source="ldxmjtnwEAP0VZzcGiei-188" style="endArrow=classic;endSize=8;strokeColor=#181818;align=center;entryX=0.5;entryY=0;entryDx=0;entryDy=0;curved=0;rounded=0;fontSize=11;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="ldxmjtnwEAP0VZzcGiei-190">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="429.5" y="127" as="sourcePoint" />
+              <mxPoint x="429.5" y="147" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <mxCell id="ldxmjtnwEAP0VZzcGiei-246" edge="1" parent="ldxmjtnwEAP0VZzcGiei-183" source="ldxmjtnwEAP0VZzcGiei-190" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="ldxmjtnwEAP0VZzcGiei-211">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ldxmjtnwEAP0VZzcGiei-259" connectable="0" parent="ldxmjtnwEAP0VZzcGiei-246" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="Line Manager" vertex="1">
+          <mxGeometry relative="1" x="-0.1246" y="-2" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <UserObject label="Vai trò người dùng?" plantUmlId="diamond_9" plantUmlBaseStyle="shape=hexagon;perimeter=hexagonPerimeter2;fillColor=#F1F1F1;strokeColor=#181818;whiteSpace=wrap;fontSize=11;align=center;" plantUmlBaseValue="Vai trò người dùng?" id="ldxmjtnwEAP0VZzcGiei-190">
+          <mxCell parent="ldxmjtnwEAP0VZzcGiei-183" style="shape=hexagon;perimeter=hexagonPerimeter2;fillColor=#F1F1F1;strokeColor=#181818;whiteSpace=wrap;fontSize=11;align=center;" vertex="1">
+            <mxGeometry height="28" width="126" x="366.5" y="147" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="e_18" plantUmlBaseStyle="endArrow=classic;endSize=8;strokeColor=#181818;align=center;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;curved=0;rounded=0;fontSize=11;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="" id="ldxmjtnwEAP0VZzcGiei-198">
+          <mxCell edge="1" parent="ldxmjtnwEAP0VZzcGiei-183" source="ldxmjtnwEAP0VZzcGiei-190" style="endArrow=classic;endSize=8;strokeColor=#181818;align=center;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;curved=0;rounded=0;fontSize=11;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="ldxmjtnwEAP0VZzcGiei-200">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="746" y="161" />
+              </Array>
+              <mxPoint x="492.5" y="161" as="sourcePoint" />
+              <mxPoint x="678.9999999999995" y="161" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <mxCell id="ldxmjtnwEAP0VZzcGiei-258" connectable="0" parent="ldxmjtnwEAP0VZzcGiei-198" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="Delegate" vertex="1">
+          <mxGeometry relative="1" x="-0.2954" y="-1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ldxmjtnwEAP0VZzcGiei-257" edge="1" parent="ldxmjtnwEAP0VZzcGiei-183" source="ldxmjtnwEAP0VZzcGiei-200" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="ldxmjtnwEAP0VZzcGiei-201">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <UserObject label="Kiểm tra thời hạn ủy quyền" plantUmlId="action_21" plantUmlBaseStyle="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=center;spacingLeft=6;" plantUmlBaseValue="Kiểm tra thời hạn ủy quyền" id="ldxmjtnwEAP0VZzcGiei-200">
+          <mxCell parent="ldxmjtnwEAP0VZzcGiei-183" style="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=center;spacingLeft=6;" vertex="1">
+            <mxGeometry height="36" width="177" x="657.5" y="149" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="stop_76" plantUmlBaseStyle="ellipse;shape=endState;fillColor=#222222;strokeColor=#222222;align=center;" plantUmlBaseValue="" id="ldxmjtnwEAP0VZzcGiei-243">
+          <mxCell parent="ldxmjtnwEAP0VZzcGiei-183" style="ellipse;shape=endState;fillColor=#222222;strokeColor=#222222;align=center;" vertex="1">
+            <mxGeometry height="24" width="24" x="415" y="752" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Nhập ý kiến phê duyệt" plantUmlId="action_52" plantUmlBaseStyle="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=center;spacingLeft=6;" plantUmlBaseValue="Nhập ý kiến phê duyệt" id="ldxmjtnwEAP0VZzcGiei-222">
+          <mxCell parent="ldxmjtnwEAP0VZzcGiei-183" style="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=center;spacingLeft=6;" vertex="1">
+            <mxGeometry height="36" width="152" x="-251" y="325" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Bấm xác nhận &quot;Phê duyệt&quot;" plantUmlId="action_54" plantUmlBaseStyle="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=center;spacingLeft=6;" plantUmlBaseValue="Bấm xác nhận &quot;Phê duyệt&quot;" id="ldxmjtnwEAP0VZzcGiei-224">
+          <mxCell parent="ldxmjtnwEAP0VZzcGiei-183" style="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=center;spacingLeft=6;" vertex="1">
+            <mxGeometry height="36" width="172" x="-262" y="394" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="e_55" plantUmlBaseStyle="endArrow=classic;endSize=8;strokeColor=#181818;align=center;curved=0;rounded=0;fontSize=11;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="" id="ldxmjtnwEAP0VZzcGiei-225">
+          <mxCell edge="1" parent="ldxmjtnwEAP0VZzcGiei-183" source="ldxmjtnwEAP0VZzcGiei-222" style="endArrow=classic;endSize=8;strokeColor=#181818;align=center;curved=0;rounded=0;fontSize=11;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="ldxmjtnwEAP0VZzcGiei-224">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="-180" y="367" as="sourcePoint" />
+              <mxPoint x="-180" y="387" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <mxCell id="ldxmjtnwEAP0VZzcGiei-248" edge="1" parent="ldxmjtnwEAP0VZzcGiei-183" source="ldxmjtnwEAP0VZzcGiei-201" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="ldxmjtnwEAP0VZzcGiei-211">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ldxmjtnwEAP0VZzcGiei-249" connectable="0" parent="ldxmjtnwEAP0VZzcGiei-248" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="Có" vertex="1">
+          <mxGeometry relative="1" x="-0.0548" y="-1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ldxmjtnwEAP0VZzcGiei-250" edge="1" parent="ldxmjtnwEAP0VZzcGiei-183" source="ldxmjtnwEAP0VZzcGiei-201" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="ldxmjtnwEAP0VZzcGiei-204">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="926.43" y="261" />
+            </Array>
+            <mxPoint x="924.4000000000001" y="303.67" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ldxmjtnwEAP0VZzcGiei-251" connectable="0" parent="ldxmjtnwEAP0VZzcGiei-250" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="Không" vertex="1">
+          <mxGeometry relative="1" x="0.1811" y="-1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <UserObject label="Hạn ủy quyền hợp lệ?" plantUmlId="diamond_23" plantUmlBaseStyle="shape=hexagon;perimeter=hexagonPerimeter2;fillColor=#F1F1F1;strokeColor=#181818;whiteSpace=wrap;fontSize=11;align=center;" plantUmlBaseValue="Hạn ủy quyền hợp lệ?" id="ldxmjtnwEAP0VZzcGiei-201">
+          <mxCell parent="ldxmjtnwEAP0VZzcGiei-183" style="shape=hexagon;perimeter=hexagonPerimeter2;fillColor=#F1F1F1;strokeColor=#181818;whiteSpace=wrap;fontSize=11;align=center;" vertex="1">
+            <mxGeometry height="28" width="138" x="680" y="247" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Xem thông báo lỗi" plantUmlId="action_29" plantUmlBaseStyle="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=center;spacingLeft=6;" plantUmlBaseValue="Xem thông báo lỗi" id="ldxmjtnwEAP0VZzcGiei-205">
+          <mxCell parent="ldxmjtnwEAP0VZzcGiei-183" style="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=center;spacingLeft=6;" vertex="1">
+            <mxGeometry height="36" width="126" x="863.5" y="390" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="e_30" plantUmlBaseStyle="endArrow=classic;endSize=8;strokeColor=#181818;align=center;curved=0;rounded=0;fontSize=11;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="" id="ldxmjtnwEAP0VZzcGiei-206">
+          <mxCell edge="1" parent="ldxmjtnwEAP0VZzcGiei-183" source="ldxmjtnwEAP0VZzcGiei-204" style="endArrow=classic;endSize=8;strokeColor=#181818;align=center;curved=0;rounded=0;fontSize=11;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="ldxmjtnwEAP0VZzcGiei-205">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="926.5" y="370" as="sourcePoint" />
+              <mxPoint x="926.5" y="390" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="stop_31" plantUmlBaseStyle="ellipse;shape=endState;fillColor=#222222;strokeColor=#222222;align=center;" plantUmlBaseValue="" id="ldxmjtnwEAP0VZzcGiei-207">
+          <mxCell parent="ldxmjtnwEAP0VZzcGiei-183" style="ellipse;shape=endState;fillColor=#222222;strokeColor=#222222;align=center;" vertex="1">
+            <mxGeometry height="24" width="24" x="914.5" y="446" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="e_32" plantUmlBaseStyle="endArrow=classic;endSize=8;strokeColor=#181818;align=center;curved=0;rounded=0;fontSize=11;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="" id="ldxmjtnwEAP0VZzcGiei-208">
+          <mxCell edge="1" parent="ldxmjtnwEAP0VZzcGiei-183" source="ldxmjtnwEAP0VZzcGiei-205" style="endArrow=classic;endSize=8;strokeColor=#181818;align=center;curved=0;rounded=0;fontSize=11;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="ldxmjtnwEAP0VZzcGiei-207">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="926.5" y="426" as="sourcePoint" />
+              <mxPoint x="926.5" y="446" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Kiểm tra trạng thái phiếu" plantUmlId="action_35" plantUmlBaseStyle="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=center;spacingLeft=6;" plantUmlBaseValue="Kiểm tra trạng thái phiếu" id="ldxmjtnwEAP0VZzcGiei-211">
+          <mxCell parent="ldxmjtnwEAP0VZzcGiei-183" style="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=center;spacingLeft=6;" vertex="1">
+            <mxGeometry height="36" width="166" x="350" y="243" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="e_36" plantUmlBaseStyle="endArrow=classic;endSize=8;strokeColor=#181818;align=center;entryX=0.5;entryY=0;entryDx=0;entryDy=0;curved=0;rounded=0;fontSize=11;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="" id="ldxmjtnwEAP0VZzcGiei-212">
+          <mxCell edge="1" parent="ldxmjtnwEAP0VZzcGiei-183" source="ldxmjtnwEAP0VZzcGiei-211" style="endArrow=classic;endSize=8;strokeColor=#181818;align=center;entryX=0.5;entryY=0;entryDx=0;entryDy=0;curved=0;rounded=0;fontSize=11;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="ldxmjtnwEAP0VZzcGiei-213">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="432.5" y="403" as="sourcePoint" />
+              <mxPoint x="432.5" y="423" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <mxCell id="ldxmjtnwEAP0VZzcGiei-253" edge="1" parent="ldxmjtnwEAP0VZzcGiei-183" source="ldxmjtnwEAP0VZzcGiei-213" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="ldxmjtnwEAP0VZzcGiei-204">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ldxmjtnwEAP0VZzcGiei-255" connectable="0" parent="ldxmjtnwEAP0VZzcGiei-253" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="Không" vertex="1">
+          <mxGeometry relative="1" x="-0.1346" y="3" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ldxmjtnwEAP0VZzcGiei-260" edge="1" parent="ldxmjtnwEAP0VZzcGiei-183" source="ldxmjtnwEAP0VZzcGiei-213" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="ldxmjtnwEAP0VZzcGiei-221">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <UserObject label="Trạng thái là &quot;Chờ duyệt C1&quot;?" plantUmlId="diamond_38" plantUmlBaseStyle="shape=hexagon;perimeter=hexagonPerimeter2;fillColor=#F1F1F1;strokeColor=#181818;whiteSpace=wrap;fontSize=11;align=center;" plantUmlBaseValue="Trạng thái là &quot;Chờ duyệt C1&quot;?" id="ldxmjtnwEAP0VZzcGiei-213">
+          <mxCell parent="ldxmjtnwEAP0VZzcGiei-183" style="shape=hexagon;perimeter=hexagonPerimeter2;fillColor=#F1F1F1;strokeColor=#181818;whiteSpace=wrap;fontSize=11;align=center;" vertex="1">
+            <mxGeometry height="28" width="180" x="342" y="327" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Hiển thị nút Phê duyệt và ô nhập ý kiến" plantUmlId="action_50" plantUmlBaseStyle="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=center;spacingLeft=6;" plantUmlBaseValue="Hiển thị nút Phê duyệt và ô nhập ý kiến" id="ldxmjtnwEAP0VZzcGiei-221">
+          <mxCell parent="ldxmjtnwEAP0VZzcGiei-183" style="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=center;spacingLeft=6;" vertex="1">
+            <mxGeometry height="36" width="252" x="47" y="324" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Cập nhật trạng thái thành &quot;Chờ duyệt C2&quot;" plantUmlId="action_57" plantUmlBaseStyle="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=center;spacingLeft=6;" plantUmlBaseValue="Cập nhật trạng thái thành &quot;Chờ duyệt C2&quot;" id="ldxmjtnwEAP0VZzcGiei-226">
+          <mxCell parent="ldxmjtnwEAP0VZzcGiei-183" style="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=center;spacingLeft=6;" vertex="1">
+            <mxGeometry height="36" width="262" x="295" y="404" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Ghi nhận lịch sử duyệt (Audit Log)" plantUmlId="action_59" plantUmlBaseStyle="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=center;spacingLeft=6;" plantUmlBaseValue="Ghi nhận lịch sử duyệt (Audit Log)" id="ldxmjtnwEAP0VZzcGiei-228">
+          <mxCell parent="ldxmjtnwEAP0VZzcGiei-183" style="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=center;spacingLeft=6;" vertex="1">
+            <mxGeometry height="36" width="221" x="315.5" y="460" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="e_60" plantUmlBaseStyle="endArrow=classic;endSize=8;strokeColor=#181818;align=center;curved=0;rounded=0;fontSize=11;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="" id="ldxmjtnwEAP0VZzcGiei-229">
+          <mxCell edge="1" parent="ldxmjtnwEAP0VZzcGiei-183" source="ldxmjtnwEAP0VZzcGiei-226" style="endArrow=classic;endSize=8;strokeColor=#181818;align=center;curved=0;rounded=0;fontSize=11;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="ldxmjtnwEAP0VZzcGiei-228">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="426" y="440" as="sourcePoint" />
+              <mxPoint x="426" y="460" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="forkbar_62" plantUmlBaseStyle="shape=rectangle;fillColor=#555555;strokeColor=#555555;align=center;" plantUmlBaseValue="" id="ldxmjtnwEAP0VZzcGiei-230">
+          <mxCell parent="ldxmjtnwEAP0VZzcGiei-183" style="shape=rectangle;fillColor=#555555;strokeColor=#555555;align=center;" vertex="1">
+            <mxGeometry height="6" width="562" x="145" y="516" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="e_63" plantUmlBaseStyle="endArrow=classic;endSize=8;strokeColor=#181818;align=center;entryX=0.5;entryY=0;entryDx=0;entryDy=0;curved=0;rounded=0;fontSize=11;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="" id="ldxmjtnwEAP0VZzcGiei-231">
+          <mxCell edge="1" parent="ldxmjtnwEAP0VZzcGiei-183" source="ldxmjtnwEAP0VZzcGiei-228" style="endArrow=classic;endSize=8;strokeColor=#181818;align=center;entryX=0.5;entryY=0;entryDx=0;entryDy=0;curved=0;rounded=0;fontSize=11;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="ldxmjtnwEAP0VZzcGiei-230">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="426" y="496" as="sourcePoint" />
+              <mxPoint x="426" y="516" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="e_64" plantUmlBaseStyle="endArrow=classic;endSize=8;strokeColor=#181818;align=center;exitX=0.237;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;curved=0;rounded=0;fontSize=11;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="" id="ldxmjtnwEAP0VZzcGiei-232">
+          <mxCell edge="1" parent="ldxmjtnwEAP0VZzcGiei-183" source="ldxmjtnwEAP0VZzcGiei-230" style="endArrow=classic;endSize=8;strokeColor=#181818;align=center;exitX=0.237;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;curved=0;rounded=0;fontSize=11;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="ldxmjtnwEAP0VZzcGiei-233">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="278" y="522" as="sourcePoint" />
+              <mxPoint x="278" y="542" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Gửi email và thông báo đến Quản lý IT" plantUmlId="action_65" plantUmlBaseStyle="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=center;spacingLeft=6;" plantUmlBaseValue="Gửi email và thông báo đến Quản lý IT" id="ldxmjtnwEAP0VZzcGiei-233">
+          <mxCell parent="ldxmjtnwEAP0VZzcGiei-183" style="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=center;spacingLeft=6;" vertex="1">
+            <mxGeometry height="36" width="242" x="157" y="542" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="e_66" plantUmlBaseStyle="endArrow=classic;endSize=8;strokeColor=#181818;align=center;exitX=0.724;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;curved=0;rounded=0;fontSize=11;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="" id="ldxmjtnwEAP0VZzcGiei-234">
+          <mxCell edge="1" parent="ldxmjtnwEAP0VZzcGiei-183" source="ldxmjtnwEAP0VZzcGiei-230" style="endArrow=classic;endSize=8;strokeColor=#181818;align=center;exitX=0.724;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;curved=0;rounded=0;fontSize=11;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="ldxmjtnwEAP0VZzcGiei-235">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="552" y="522" as="sourcePoint" />
+              <mxPoint x="552" y="542" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Gửi email và thông báo đến Người gửi yêu cầu" plantUmlId="action_67" plantUmlBaseStyle="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=center;spacingLeft=6;" plantUmlBaseValue="Gửi email và thông báo đến Người gửi yêu cầu" id="ldxmjtnwEAP0VZzcGiei-235">
+          <mxCell parent="ldxmjtnwEAP0VZzcGiei-183" style="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=center;spacingLeft=6;" vertex="1">
+            <mxGeometry height="36" width="286" x="409" y="542" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="e_68" plantUmlBaseStyle="endArrow=classic;endSize=8;strokeColor=#181818;align=center;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.237;entryY=0;entryDx=0;entryDy=0;curved=0;rounded=0;fontSize=11;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="" id="ldxmjtnwEAP0VZzcGiei-236">
+          <mxCell edge="1" parent="ldxmjtnwEAP0VZzcGiei-183" source="ldxmjtnwEAP0VZzcGiei-233" style="endArrow=classic;endSize=8;strokeColor=#181818;align=center;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.237;entryY=0;entryDx=0;entryDy=0;curved=0;rounded=0;fontSize=11;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="ldxmjtnwEAP0VZzcGiei-238">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="278" y="578" as="sourcePoint" />
+              <mxPoint x="278" y="598" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="e_69" plantUmlBaseStyle="endArrow=classic;endSize=8;strokeColor=#181818;align=center;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.724;entryY=0;entryDx=0;entryDy=0;curved=0;rounded=0;fontSize=11;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="" id="ldxmjtnwEAP0VZzcGiei-237">
+          <mxCell edge="1" parent="ldxmjtnwEAP0VZzcGiei-183" source="ldxmjtnwEAP0VZzcGiei-235" style="endArrow=classic;endSize=8;strokeColor=#181818;align=center;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.724;entryY=0;entryDx=0;entryDy=0;curved=0;rounded=0;fontSize=11;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="ldxmjtnwEAP0VZzcGiei-238">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="552" y="578" as="sourcePoint" />
+              <mxPoint x="552" y="598" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="joinbar_70" plantUmlBaseStyle="shape=rectangle;fillColor=#555555;strokeColor=#555555;align=center;" plantUmlBaseValue="" id="ldxmjtnwEAP0VZzcGiei-238">
+          <mxCell parent="ldxmjtnwEAP0VZzcGiei-183" style="shape=rectangle;fillColor=#555555;strokeColor=#555555;align=center;" vertex="1">
+            <mxGeometry height="6" width="562" x="145" y="598" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Hiển thị thông báo duyệt thành công" plantUmlId="action_71" plantUmlBaseStyle="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=center;spacingLeft=6;" plantUmlBaseValue="Hiển thị thông báo duyệt thành công" id="ldxmjtnwEAP0VZzcGiei-239">
+          <mxCell parent="ldxmjtnwEAP0VZzcGiei-183" style="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=center;spacingLeft=6;" vertex="1">
+            <mxGeometry height="36" width="237" x="307.5" y="624" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="e_72" plantUmlBaseStyle="endArrow=classic;endSize=8;strokeColor=#181818;align=center;exitX=0.5;exitY=1;exitDx=0;exitDy=0;curved=0;rounded=0;fontSize=11;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="" id="ldxmjtnwEAP0VZzcGiei-240">
+          <mxCell edge="1" parent="ldxmjtnwEAP0VZzcGiei-183" source="ldxmjtnwEAP0VZzcGiei-238" style="endArrow=classic;endSize=8;strokeColor=#181818;align=center;exitX=0.5;exitY=1;exitDx=0;exitDy=0;curved=0;rounded=0;fontSize=11;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="ldxmjtnwEAP0VZzcGiei-239">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="426" y="604" as="sourcePoint" />
+              <mxPoint x="426" y="624" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <mxCell id="ldxmjtnwEAP0VZzcGiei-267" edge="1" parent="ldxmjtnwEAP0VZzcGiei-183" source="ldxmjtnwEAP0VZzcGiei-241" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="ldxmjtnwEAP0VZzcGiei-243">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <UserObject label="Hoàn thành luồng phê duyệt Cấp 1" plantUmlId="action_74" plantUmlBaseStyle="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=center;spacingLeft=6;" plantUmlBaseValue="Hoàn thành luồng phê duyệt Cấp 1" id="ldxmjtnwEAP0VZzcGiei-241">
+          <mxCell parent="ldxmjtnwEAP0VZzcGiei-183" style="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=center;spacingLeft=6;" vertex="1">
+            <mxGeometry height="36" width="224" x="314" y="680" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="e_75" plantUmlBaseStyle="endArrow=classic;endSize=8;strokeColor=#181818;align=center;curved=0;rounded=0;fontSize=11;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="" id="ldxmjtnwEAP0VZzcGiei-242">
+          <mxCell edge="1" parent="ldxmjtnwEAP0VZzcGiei-183" source="ldxmjtnwEAP0VZzcGiei-239" style="endArrow=classic;endSize=8;strokeColor=#181818;align=center;curved=0;rounded=0;fontSize=11;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="ldxmjtnwEAP0VZzcGiei-241">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="426" y="660" as="sourcePoint" />
+              <mxPoint x="426" y="680" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="e_53" plantUmlBaseStyle="endArrow=classic;endSize=8;strokeColor=#181818;align=center;curved=0;rounded=0;fontSize=11;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="" id="ldxmjtnwEAP0VZzcGiei-223">
+          <mxCell edge="1" parent="ldxmjtnwEAP0VZzcGiei-183" source="ldxmjtnwEAP0VZzcGiei-221" style="endArrow=classic;endSize=8;strokeColor=#181818;align=center;curved=0;rounded=0;fontSize=11;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="ldxmjtnwEAP0VZzcGiei-222">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="294" y="474" as="sourcePoint" />
+              <mxPoint x="294" y="494" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <mxCell id="ldxmjtnwEAP0VZzcGiei-261" edge="1" parent="ldxmjtnwEAP0VZzcGiei-183" source="ldxmjtnwEAP0VZzcGiei-224" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.25;entryDx=0;entryDy=0;" target="ldxmjtnwEAP0VZzcGiei-226">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="266.40441176470586" y="420" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <UserObject label="Vô hiệu hóa thao tác và hiển thị lỗi" plantUmlId="action_27" plantUmlBaseStyle="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=center;spacingLeft=6;" plantUmlBaseValue="Vô hiệu hóa thao tác và hiển thị lỗi" id="ldxmjtnwEAP0VZzcGiei-204">
+          <mxCell parent="ldxmjtnwEAP0VZzcGiei-183" style="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=center;spacingLeft=6;" vertex="1">
+            <mxGeometry height="36" width="225" x="814" y="324" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="ldxmjtnwEAP0VZzcGiei-256" edge="1" parent="ldxmjtnwEAP0VZzcGiei-181" source="ldxmjtnwEAP0VZzcGiei-186" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="ldxmjtnwEAP0VZzcGiei-188">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <UserObject label="Không có quyền" plantUmlId="e_10" plantUmlBaseStyle="endArrow=classic;endSize=8;strokeColor=#181818;fontSize=11;align=center;exitX=0.5;exitY=1;exitDx=0;exitDy=0;curved=0;rounded=0;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="Không có quyền" id="ldxmjtnwEAP0VZzcGiei-191">
+          <mxCell edge="1" parent="ldxmjtnwEAP0VZzcGiei-181" source="ldxmjtnwEAP0VZzcGiei-190" style="endArrow=classic;endSize=8;strokeColor=#181818;fontSize=11;align=center;exitX=0;exitY=0.5;exitDx=0;exitDy=0;curved=0;rounded=0;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="ldxmjtnwEAP0VZzcGiei-192">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="840" y="234.71" />
+              </Array>
+              <mxPoint x="1098.5" y="245" as="sourcePoint" />
+              <mxPoint x="1098.5" y="265" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

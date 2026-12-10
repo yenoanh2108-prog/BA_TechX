@@ -1,0 +1,45 @@
+@startuml
+'------------------------------------------------------------------
+' PLANTUML SEQUENCE DIAGRAM - UC01: SUBMIT & VIEW EQUIPMENT REQUEST
+' Dự án: TechX Equipment Fulfillment System (Ver2)
+' Hướng dẫn: Copy toàn bộ mã này dán vào Draw.io (Arrange -> Insert -> Advanced -> PlantUML)
+'------------------------------------------------------------------
+
+autonumber
+actor "Member (Nhân viên)" as Member
+participant "UI (Web App)" as UI
+participant "Backend Service" as Backend
+database "Database (TechX DB)" as DB
+
+Member -> UI: 1. Bấm nút "Tạo Yêu Cầu Mới"
+activate UI
+UI -> Backend: 2. GetRequesterInfo & InventoryStock()
+activate Backend
+Backend -> DB: 3. Query Tồn kho & Thông tin User
+activate DB
+DB --> Backend: 4. Trả về Data (Stock, Profile, LM Info)
+deactivate DB
+Backend --> UI: 5. Render Form & Số lượng tồn kho sẵn có
+deactivate Backend
+
+Member -> UI: 6. Chọn mẫu máy, số lượng, ngày nhận & nhập lý do xin cấp
+Member -> UI: 7. Bấm nút "Gửi Yêu Cầu Cấp Phát"
+UI -> UI: 8. Validate Client-side (Độ dài lý do 10-500, ngày nhận, số lượng <= tồn kho)
+
+alt Dữ liệu không hợp lệ
+    UI --> Member: 9. Hiển thị cảnh báo lỗi màu đỏ trên Form
+else Dữ liệu hợp lệ
+    UI -> Backend: 10. submitEquipmentRequest(Payload)
+    activate Backend
+    Backend -> DB: 11. Sinh mã phiếu (REQYYYYMMDDxxxx) & Lưu phiếu (ST_PENDING_LM)
+    activate DB
+    DB --> Backend: 12. Xác nhận lưu CSDL thành công
+    deactivate DB
+    Backend -> DB: 13. Ghi vết Audit Log & Tạo Queue Notification cho Line Manager
+    Backend --> UI: 14. Trả về kết quả Thành công
+    deactivate Backend
+    UI --> Member: 15. Chuyển hướng sang Màn hình xác nhận Gửi thành công
+end
+deactivate UI
+
+@enduml

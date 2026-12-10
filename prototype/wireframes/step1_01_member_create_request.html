@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechX - Tạo Yêu Cầu Cấp Phát Thiết Bị</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-light: #eff6ff;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --dark: #0f172a;
+      --gray-800: #1e293b;
+      --gray-600: #475569;
+      --gray-400: #94a3b8;
+      --gray-200: #e2e8f0;
+      --gray-100: #f8fafc;
+      --white: #ffffff;
+      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+      --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+      --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
+
+    body {
+      background: #f1f5f9;
+      color: var(--dark);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: var(--white);
+      border-bottom: 1px solid var(--gray-200);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 1.25rem;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      background: linear-gradient(135deg, var(--primary), #3b82f6);
+      color: white;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+    }
+
+    .user-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 14px;
+      background: var(--gray-100);
+      border: 1px solid var(--gray-200);
+      border-radius: 50px;
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    .avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #3b82f6;
+      color: white;
+      display: grid;
+      place-items: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    /* Container */
+    .container {
+      max-width: 960px;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+      width: 100%;
+    }
+
+    /* Card */
+    .card {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--gray-200);
+      overflow: hidden;
+      margin-bottom: 2rem;
+    }
+
+    .card-header {
+      padding: 1.75rem 2rem;
+      background: linear-gradient(to right, #1e293b, #0f172a);
+      color: var(--white);
+    }
+
+    .card-header h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .card-header p {
+      color: var(--gray-400);
+      font-size: 0.9rem;
+    }
+
+    .card-body { padding: 2rem; }
+
+    .section-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--gray-800);
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-title::before {
+      content: '';
+      width: 4px;
+      height: 18px;
+      background: var(--primary);
+      border-radius: 4px;
+    }
+
+    /* Readonly Employee Info Box */
+    .employee-box {
+      background: var(--primary-light);
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 1.25rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .info-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .info-label {
+      font-size: 0.75rem;
+      color: var(--gray-600);
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .info-value {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--dark);
+    }
+
+    /* Add Item Form Box */
+    .add-item-box {
+      background: var(--gray-100);
+      border: 1px solid var(--gray-200);
+      border-radius: 10px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .form-grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+
+    .full-width { grid-column: 1 / -1; }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--gray-800);
+    }
+
+    select, input[type="text"], input[type="date"], textarea {
+      padding: 0.75rem 1rem;
+      border: 1px solid var(--gray-200);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      background: var(--white);
+      outline: none;
+      transition: all 0.2s;
+    }
+
+    select:focus, input:focus, textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    /* Red Italic Stock Display Under Droplist */
+    .stock-text-red {
+      color: #dc2626;
+      font-style: italic;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    .stock-error-msg {
+      color: var(--danger);
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-top: 4px;
+      display: none;
+    }
+
+    /* Quantity Control */
+    .qty-control {
+      display: flex;
+      align-items: center;
+      border: 1px solid var(--gray-200);
+      border-radius: 8px;
+      width: fit-content;
+      overflow: hidden;
+      background: white;
+    }
+    .qty-btn {
+      width: 36px; height: 38px;
+      background: var(--gray-100);
+      border: none; font-weight: 700; font-size: 1.1rem;
+      cursor: pointer;
+    }
+    .qty-input {
+      width: 50px; text-align: center; border: none !important; font-weight: 700;
+    }
+
+    .btn-add-item {
+      background: #059669;
+      color: white;
+      border: none;
+      padding: 0.75rem 1.25rem;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 1rem;
+      align-self: flex-start;
+    }
+    .btn-add-item:hover { background: #047857; }
+
+    /* Items Table */
+    .items-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 1.5rem;
+      font-size: 0.9rem;
+    }
+
+    .items-table th {
+      background: var(--gray-100);
+      padding: 0.75rem 1rem;
+      text-align: left;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--gray-600);
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--gray-200);
+    }
+
+    .items-table td {
+      padding: 0.9rem 1rem;
+      border-bottom: 1px solid var(--gray-200);
+      vertical-align: middle;
+    }
+
+    .btn-remove {
+      color: var(--danger);
+      background: #fee2e2;
+      border: none;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-remove:hover { background: var(--danger); color: white; }
+
+    /* Footer Buttons */
+    .card-footer {
+      padding: 1.25rem 2rem;
+      background: var(--gray-100);
+      border-top: 1px solid var(--gray-200);
+      display: flex;
+      justify-content: flex-end;
+      gap: 1rem;
+    }
+
+    .btn {
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-secondary { background: white; border: 1px solid var(--gray-200); color: var(--gray-600); }
+    .btn-primary { background: var(--primary); color: white; box-shadow: 0 2px 4px rgba(37,99,235,0.2); }
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    /* Toast */
+    .toast {
+      position: fixed; bottom: 2rem; right: 2rem;
+      background: var(--dark); color: white;
+      padding: 1rem 1.5rem; border-radius: 10px;
+      box-shadow: var(--shadow-lg); display: flex; align-items: center; gap: 12px;
+      transform: translateY(100px); opacity: 0; transition: all 0.3s ease; z-index: 100;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="brand">
+      <div class="brand-logo">T</div>
+      <span>TechX Equipment Portal</span>
+    </div>
+    <div class="user-pill">
+      <div class="avatar">A</div>
+      <span>Nguyễn Văn A (Nhân viên)</span>
+    </div>
+  </nav>
+
+  <!-- Main Container -->
+  <div class="container">
+    <div class="card">
+      
+      <!-- Card Header: Title exact match -->
+      <div class="card-header">
+        <h1>Tạo Yêu Cầu Cấp Phát Thiết Bị Mới</h1>
+        <p>Vui lòng chọn loại thiết bị và mẫu máy tiêu chuẩn công ty để khởi tạo phiếu đề xuất</p>
+      </div>
+
+      <div class="card-body">
+        
+        <!-- Employee Info -->
+        <div class="section-title">Thông tin người tạo (Tự động điền)</div>
+        <div class="employee-box">
+          <div class="info-item">
+            <span class="info-label">Mã Nhân Viên</span>
+            <span class="info-value">EMP1024</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Họ và Tên</span>
+            <span class="info-value">Nguyễn Văn A</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Phòng Ban</span>
+            <span class="info-value">Software Engineering</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Quản Lý Trực Tiếp (LM)</span>
+            <span class="info-value">LM005 - Nguyễn Văn B</span>
+          </div>
+        </div>
+
+        <!-- Add Items Section -->
+        <div class="section-title">Chọn trang thiết bị vào phiếu đề xuất</div>
+        
+        <div class="add-item-box">
+          <div class="form-grid-3">
+            
+            <!-- 1. Loại thiết bị + SLA -->
+            <div class="form-group">
+              <label for="equipType">Loại thiết bị & SLA xử lý tiêu chuẩn <span style="color:red">*</span></label>
+              <select id="equipType" onchange="updateModelDropdown()">
+                <option value="Laptop" selected>Laptop / Máy tính xách tay (SLA: 16h Working day)</option>
+                <option value="Monitor">Màn hình rời (SLA: 8h Working day)</option>
+                <option value="Accessory">Chuột & Bàn phím (SLA: 4h Working day)</option>
+                <option value="Headset">Tai nghe / Khác (SLA: 8h Working day)</option>
+              </select>
+            </div>
+
+            <!-- 2. Mẫu máy tiêu chuẩn + Stock info under droplist in RED ITALIC TEXT -->
+            <div class="form-group">
+              <label for="modelSelect">Mẫu máy tiêu chuẩn công ty TechX <span style="color:red">*</span></label>
+              <select id="modelSelect" onchange="handleModelChange()"></select>
+              
+              <!-- Under droplist stock count display in RED ITALIC TEXT -->
+              <div class="stock-text-red" id="stockTextRed">
+                * Số lượng tồn kho sẵn có: <span id="stockCountText">3</span> máy
+              </div>
+            </div>
+
+            <!-- 3. Số lượng cần xin cấp -->
+            <div class="form-group">
+              <label>Số lượng xin cấp <span style="color:red">*</span></label>
+              <div class="qty-control">
+                <button type="button" class="qty-btn" onclick="updateQty(-1)">-</button>
+                <input type="text" id="quantity" class="qty-input" value="1" readonly>
+                <button type="button" class="qty-btn" onclick="updateQty(1)">+</button>
+              </div>
+              <div class="stock-error-msg" id="stockErrorMsg">
+                Không được nhập quá số lượng tồn kho sẵn có (<span id="maxStockLimit">3</span>)!
+              </div>
+            </div>
+
+            <!-- 4. Ngày mong muốn nhận -->
+            <div class="form-group">
+              <label for="expectedDate">Ngày mong muốn nhận <span style="color:red">*</span></label>
+              <input type="date" id="expectedDate" value="2026-08-25">
+            </div>
+
+          </div>
+
+          <button type="button" class="btn-add-item" onclick="addItemToRequest()">
+            <span>Thêm Thiết Bị Vào Danh Sách</span>
+          </button>
+        </div>
+
+        <!-- Selected Items Table -->
+        <div class="section-title">Danh sách thiết bị đã chọn trong Phiếu đề xuất này (<span id="totalItemsCount">1</span>)</div>
+        
+        <table class="items-table" id="itemsTable">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Loại Thiết Bị & SLA</th>
+              <th>Mẫu / Cấu Hình Chi Tiết</th>
+              <th>Số Lượng</th>
+              <th>Ngày Cần</th>
+              <th>Thao Tác</th>
+            </tr>
+          </thead>
+          <tbody id="itemsTableBody">
+            <tr>
+              <td><strong>1</strong></td>
+              <td> Laptop <br><span style="font-size:0.75rem; color:var(--gray-600)">SLA: 16h Working day</span></td>
+              <td><strong>MacBook Pro M3 (16GB RAM / 512GB)</strong></td>
+              <td><strong style="color:var(--primary)">01</strong></td>
+              <td>25/08/2026</td>
+              <td><button class="btn-remove" onclick="removeItem(this)">Xóa</button></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- Reason for Request (BR02.4: Min 10 - Max 500 chars) -->
+        <div class="form-group full-width" style="margin-top:1rem">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <label for="reason">Lý do xin cấp phát <span style="color:red">*</span></label>
+            <span style="font-size:0.8rem; color:var(--gray-600);"><span id="charCount">102</span>/500 ký tự</span>
+          </div>
+          <textarea id="reason" required minlength="10" maxlength="500" oninput="updateCharCount()" placeholder="Nhập lý do cần xin cấp các thiết bị trên cho công việc (tối thiểu 10 ký tự, tối đa 500 ký tự)...">Cần cấp combo Laptop MacBook Pro M3 và thiết bị làm việc để đáp ứng môi trường lập trình dự án trọng điểm TechX Q3/2026.</textarea>
+          <div id="reasonErrorMsg" style="color:var(--danger); font-size:0.8rem; font-weight:700; margin-top:4px; display:none;">
+            * Lý do xin cấp phát không hợp lệ! Vui lòng nhập từ 10 đến 500 ký tự (hiện tại: <span id="currentLenText">0</span> ký tự).
+          </div>
+        </div>
+
+      </div>
+
+      <div class="card-footer">
+        <button type="button" class="btn btn-secondary" onclick="alert('Đã hủy thao tác')">Hủy bỏ</button>
+        <button type="button" class="btn btn-primary" onclick="submitRequest()">
+          <span> Gửi Yêu Cầu Cấp Phát (<span id="btnItemCount">1</span> Thiết Bị)</span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast">
+    <div style="background:var(--success); width:24px; height:24px; border-radius:50%; display:grid; place-items:center; font-size:0.8rem"></div>
+    <div>
+      <div style="font-weight:700">Khởi tạo thành công!</div>
+      <div style="font-size:0.85rem; color:#cbd5e1">Đang chuyển sang màn hình Xác nhận Đã Gửi Yêu Cầu...</div>
+    </div>
+  </div>
+
+  <script>
+    const catalogData = {
+      Laptop: [
+        { name: "MacBook Pro M3 (16GB RAM / 512GB SSD)", stock: 3 },
+        { name: "MacBook Air M2 (16GB RAM / 256GB SSD)", stock: 5 },
+        { name: "Dell XPS 15 9530 (i7 / 32GB RAM)", stock: 1 },
+        { name: "ThinkPad T14s Gen 4 (i5 / 16GB RAM)", stock: 4 }
+      ],
+      Monitor: [
+        { name: "Dell UltraSharp U2723QE 27 inch 4K", stock: 2 },
+        { name: "LG 27UP850-W 27 inch 4K IPS", stock: 4 },
+        { name: "Dell P2422H 24 inch Full HD", stock: 6 }
+      ],
+      Accessory: [
+        { name: "Bộ Logitech MX Keys S + MX Master 3S", stock: 8 },
+        { name: "Keychron K2 Wireless + Mouse Silent", stock: 5 }
+      ],
+      Headset: [
+        { name: "Tai nghe Sony WH-1000XM5", stock: 2 },
+        { name: "Tai nghe Jabra Evolve2 65 Flex", stock: 3 }
+      ]
+    };
+
+    const slaMap = {
+      Laptop: "16h Working day",
+      Monitor: "8h Working day",
+      Accessory: "4h Working day",
+      Headset: "8h Working day"
+    };
+
+    let addedItems = [
+      { type: "Laptop", sla: "16h Working day", name: "MacBook Pro M3 (16GB RAM / 512GB)", qty: 1, date: "25/08/2026" }
+    ];
+
+    function updateModelDropdown() {
+      const type = document.getElementById('equipType').value;
+      const select = document.getElementById('modelSelect');
+      select.innerHTML = '';
+
+      const items = catalogData[type] || [];
+      items.forEach(item => {
+        const opt = document.createElement('option');
+        opt.value = item.name;
+        opt.textContent = `${item.name}`;
+        opt.dataset.stock = item.stock;
+        select.appendChild(opt);
+      });
+
+      handleModelChange();
+    }
+
+    function handleModelChange() {
+      const select = document.getElementById('modelSelect');
+      const selectedOpt = select.options[select.selectedIndex];
+      const stock = selectedOpt ? parseInt(selectedOpt.dataset.stock) : 0;
+
+      // Update RED ITALIC TEXT under droplist
+      document.getElementById('stockCountText').innerText = stock;
+      document.getElementById('maxStockLimit').innerText = stock;
+      document.getElementById('quantity').value = 1;
+      
+      validateStock();
+    }
+
+    function updateQty(change) {
+      const input = document.getElementById('quantity');
+      let val = parseInt(input.value) + change;
+      if (val < 1) val = 1;
+      input.value = val;
+      validateStock();
+    }
+
+    function validateStock() {
+      const select = document.getElementById('modelSelect');
+      const selectedOpt = select.options[select.selectedIndex];
+      const maxStock = selectedOpt ? parseInt(selectedOpt.dataset.stock) : 0;
+      const currentQty = parseInt(document.getElementById('quantity').value);
+
+      const errorMsg = document.getElementById('stockErrorMsg');
+
+      if (currentQty > maxStock) {
+        errorMsg.style.display = 'block';
+        return false;
+      } else {
+        errorMsg.style.display = 'none';
+        return true;
+      }
+    }
+
+    function addItemToRequest() {
+      if (!validateStock()) {
+        alert('Không thể thêm! Số lượng nhập vượt quá tồn kho sẵn có.');
+        return;
+      }
+
+      const type = document.getElementById('equipType').value;
+      const model = document.getElementById('modelSelect').value;
+      const qty = parseInt(document.getElementById('quantity').value);
+      const date = document.getElementById('expectedDate').value;
+      const sla = slaMap[type];
+
+      addedItems.push({ type, sla, name: model, qty, date });
+      renderItemsTable();
+    }
+
+    function removeItem(btn) {
+      const row = btn.closest('tr');
+      const idx = Array.from(row.parentNode.children).indexOf(row);
+      addedItems.splice(idx, 1);
+      renderItemsTable();
+    }
+
+    function renderItemsTable() {
+      const tbody = document.getElementById('itemsTableBody');
+      tbody.innerHTML = '';
+
+      addedItems.forEach((item, index) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td><strong>${index + 1}</strong></td>
+          <td>${item.type}<br><span style="font-size:0.75rem; color:var(--gray-600)">SLA: ${item.sla}</span></td>
+          <td><strong>${item.name}</strong></td>
+          <td><strong style="color:var(--primary)">${item.qty < 10 ? '0' + item.qty : item.qty}</strong></td>
+          <td>${item.date}</td>
+          <td><button class="btn-remove" onclick="removeItem(this)">Xóa</button></td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      document.getElementById('totalItemsCount').innerText = addedItems.length;
+      document.getElementById('btnItemCount').innerText = addedItems.length;
+    }
+
+    function updateCharCount() {
+      const reasonVal = document.getElementById('reason').value.trim();
+      const len = reasonVal.length;
+      document.getElementById('charCount').innerText = len;
+      
+      const errorMsg = document.getElementById('reasonErrorMsg');
+      const currentLenText = document.getElementById('currentLenText');
+      
+      if (len < 10 || len > 500) {
+        errorMsg.style.display = 'block';
+        currentLenText.innerText = len;
+        document.getElementById('reason').style.borderColor = 'var(--danger)';
+        return false;
+      } else {
+        errorMsg.style.display = 'none';
+        document.getElementById('reason').style.borderColor = 'var(--gray-200)';
+        return true;
+      }
+    }
+
+    function submitRequest() {
+      if (addedItems.length === 0) {
+        alert('Vui lòng chọn ít nhất 1 thiết bị vào danh sách!');
+        return;
+      }
+
+      // BR02.4 Validation Check
+      if (!updateCharCount()) {
+        alert('Lý do xin cấp phát không hợp lệ! Vui lòng nhập độ dài từ 10 đến 500 ký tự.');
+        document.getElementById('reason').focus();
+        return;
+      }
+
+      const toast = document.getElementById('toast');
+      toast.classList.add('show');
+      setTimeout(() => {
+        toast.classList.remove('show');
+        // Redirect to success screen: step1_02_member_submitted_success.html
+        window.location.href = 'step1_02_member_submitted_success.html';
+      }, 1500);
+    }
+
+    window.onload = function() {
+      updateModelDropdown();
+      updateCharCount();
+    };
+  </script>
+</body>
+</html>

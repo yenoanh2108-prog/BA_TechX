@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechX - Chi Tiết Yêu Cầu Cấp Phát Thiết Bị #REQ20260820001</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-light: #eff6ff;
+      --success: #10b981;
+      --success-hover: #059669;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --purple: #8b5cf6;
+      --dark: #0f172a;
+      --gray-800: #1e293b;
+      --gray-600: #475569;
+      --gray-400: #94a3b8;
+      --gray-200: #e2e8f0;
+      --gray-100: #f8fafc;
+      --white: #ffffff;
+      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+      --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+      --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
+
+    body {
+      background: #f1f5f9;
+      color: var(--dark);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 100px;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: var(--white);
+      border-bottom: 1px solid var(--gray-200);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 1.25rem;
+    }
+
+    .brand-logo {
+      width: 38px; height: 38px;
+      background: linear-gradient(135deg, var(--primary), #3b82f6);
+      color: white; border-radius: 10px;
+      display: grid; place-items: center; font-weight: 900;
+    }
+
+    .manager-pill-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .manager-profile-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--primary-light);
+      border: 1px solid #bfdbfe;
+      padding: 6px 14px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+    }
+
+    .manager-avatar {
+      width: 30px; height: 30px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: white;
+      display: grid; place-items: center;
+      font-weight: 800; font-size: 0.8rem;
+    }
+
+    .btn-create-request {
+      background: #059669;
+      color: white;
+      padding: 8px 16px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 2px 4px rgba(5, 150, 105, 0.2);
+    }
+    .btn-create-request:hover { background: #047857; }
+
+    /* Container */
+    .container {
+      max-width: 1100px;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+      width: 100%;
+    }
+
+    /* Page Header */
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .page-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .code-badge {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--dark);
+    }
+
+    .status-pill {
+      padding: 6px 16px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .status-pending { background: #fef3c7; color: #b45309; border: 1px solid #fcd34d; }
+    .status-delegated { background: #fffbeb; color: #b45309; border: 1px solid #fcd34d; }
+    .status-approved { background: #dbeafe; color: #1e40af; }
+    .status-completed { background: #d1fae5; color: #047857; }
+    .status-rejected { background: #fee2e2; color: #b91c1c; }
+
+    /* 2 Columns Layout */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 1.5rem;
+    }
+
+    @media (max-width: 900px) {
+      .dashboard-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Cards */
+    .card {
+      background: var(--white);
+      border-radius: var(--radius);
+      border: 1px solid var(--gray-200);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+      margin-bottom: 1.5rem;
+    }
+
+    .card-body { padding: 1.5rem; }
+
+    .card-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--gray-800);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Requester Info Card */
+    .user-info-card {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem;
+      background: var(--gray-100);
+      border-radius: 10px;
+      margin-bottom: 1.5rem;
+    }
+
+    .user-avatar-lg {
+      width: 50px; height: 50px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+      color: white;
+      display: grid; place-items: center;
+      font-size: 1.25rem; font-weight: 800;
+    }
+
+    .user-details {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      flex: 1;
+      gap: 0.5rem;
+    }
+
+    .detail-item span:first-child {
+      font-size: 0.75rem;
+      color: var(--gray-600);
+      display: block;
+      font-weight: 600;
+    }
+
+    .detail-item span:last-child {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--dark);
+    }
+
+    /* Highlighted Reason Box */
+    .reason-highlight-box {
+      background: linear-gradient(to right, #eff6ff, #f0f9ff);
+      border-left: 4px solid var(--primary);
+      padding: 1.25rem;
+      border-radius: 8px;
+      margin-bottom: 1.5rem;
+    }
+
+    .reason-highlight-box h4 {
+      font-size: 0.85rem;
+      color: var(--primary);
+      text-transform: uppercase;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .reason-highlight-box p {
+      font-size: 0.95rem;
+      color: var(--gray-800);
+      font-style: italic;
+      line-height: 1.5;
+      font-weight: 500;
+    }
+
+    /* Equipment Specs Table */
+    .items-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .items-table th {
+      background: var(--gray-100);
+      padding: 0.75rem 1rem;
+      text-align: left;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--gray-600);
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--gray-200);
+    }
+
+    .items-table td {
+      padding: 0.9rem 1rem;
+      border-bottom: 1px solid var(--gray-200);
+      vertical-align: middle;
+    }
+
+    /* History Audit Table */
+    .history-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+
+    .history-table th {
+      background: #f1f5f9;
+      padding: 0.75rem 1rem;
+      text-align: left;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--gray-600);
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--gray-200);
+    }
+
+    .history-table td {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--gray-200);
+      vertical-align: top;
+    }
+
+    .action-tag {
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 4px;
+      display: inline-block;
+    }
+    .tag-created { background: #e0f2fe; color: #0369a1; }
+    .tag-delegated { background: #fef3c7; color: #b45309; }
+    .tag-approved { background: #d1fae5; color: #047857; }
+    .tag-rejected { background: #fee2e2; color: #b91c1c; }
+
+    /* Timeline Widget */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      position: relative;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 15px;
+      top: 10px;
+      bottom: 10px;
+      width: 2px;
+      background: var(--gray-200);
+    }
+
+    .timeline-step {
+      display: flex;
+      gap: 1rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .timeline-icon {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      display: grid; place-items: center;
+      font-size: 0.85rem; font-weight: 700;
+      background: var(--white);
+      border: 2px solid var(--gray-400);
+      color: var(--gray-600);
+    }
+
+    .timeline-step.completed .timeline-icon {
+      background: var(--success);
+      border-color: var(--success);
+      color: var(--white);
+    }
+
+    .timeline-step.active .timeline-icon {
+      background: var(--warning);
+      border-color: var(--warning);
+      color: var(--white);
+      box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.2);
+    }
+
+    .timeline-content { flex: 1; }
+
+    .timeline-title {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--dark);
+    }
+
+    .timeline-time {
+      font-size: 0.75rem;
+      color: var(--gray-600);
+      margin-top: 2px;
+    }
+
+    .btn-step-delegate {
+      background: #fffbeb;
+      color: #b45309;
+      border: 1px solid #fcd34d;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 0.725rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* SLA Counter Card */
+    .sla-card {
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      color: white;
+      padding: 1.25rem;
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+    }
+
+    .sla-timer {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #fcd34d;
+    }
+
+    /* Sticky Bottom Action Bar */
+    .action-bar {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: var(--white);
+      border-top: 1px solid var(--gray-200);
+      padding: 1rem 2rem;
+      box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.05);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 40;
+    }
+
+    .btn {
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer; border: none;
+    }
+    .btn-reject { background: #fee2e2; color: var(--danger); border: 1px solid #fca5a5; }
+    .btn-delegate { background: #fffbeb; color: #b45309; border: 1px solid #fcd34d; }
+    .btn-approve { background: var(--success); color: white; box-shadow: 0 4px 6px rgba(16, 185, 129, 0.25); }
+
+    /* Modals */
+    .modal-overlay {
+      position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(4px);
+      display: flex; place-items: center; justify-content: center;
+      z-index: 100; opacity: 0; pointer-events: none; transition: all 0.2s ease;
+    }
+    .modal-overlay.open { opacity: 1; pointer-events: auto; }
+    .modal { background: white; border-radius: var(--radius); width: 100%; max-width: 520px; padding: 2rem; }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="brand">
+      <div class="brand-logo">T</div>
+      <span>TechX Equipment Portal</span>
+    </div>
+
+    <div class="manager-pill-group">
+      <div class="manager-profile-pill">
+        <div class="manager-avatar">B</div>
+        <div>
+          <div style="font-weight:800; color:var(--dark)">Nguyễn Văn B</div>
+          <div style="font-size:0.75rem; color:var(--primary); font-weight:700">Trưởng Phòng Software Engineering (LM)</div>
+        </div>
+      </div>
+
+      <a href="screen1_create_request.html" class="btn-create-request">
+        <span>Tạo Yêu Cầu</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- Container -->
+  <div class="container">
+
+    <!-- Page Header -->
+    <div class="page-header">
+      <div class="page-title">
+        <span class="code-badge">TICKET #REQ20260820001</span>
+        <span class="status-pill status-pending" id="statusBadge">● Chờ duyệt Cấp 1 (Line Manager)</span>
+      </div>
+      <div style="font-size:0.85rem; color:var(--gray-600)">Ngày tạo: 20/08/2026 09:30</div>
+    </div>
+
+    <!-- 2 Column Layout -->
+    <div class="dashboard-grid">
+
+      <!-- LEFT COLUMN -->
+      <div class="main-column">
+
+        <!-- Requester Info -->
+        <div class="card">
+          <div class="card-body">
+            <div class="card-title">Thông tin nhân viên khởi tạo phiếu</div>
+            <div class="user-info-card">
+              <div class="user-avatar-lg">A</div>
+              <div class="user-details">
+                <div class="detail-item">
+                  <span>HỌ VÀ TÊN</span>
+                  <span>Nguyễn Văn A</span>
+                </div>
+                <div class="detail-item">
+                  <span>MÃ NHÂN VIÊN</span>
+                  <span>EMP1024</span>
+                </div>
+                <div class="detail-item">
+                  <span>PHÒNG BAN</span>
+                  <span>Software Engineering</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Highlighted Reason Box -->
+            <div class="reason-highlight-box">
+              <h4>LÝ DO XIN CẤP THIẾT BỊ </h4>
+              <p>"Cần cấp combo Laptop MacBook Pro M3 và màn hình rời 4K để đáp ứng môi trường lập trình dự án trọng điểm TechX Q3/2026."</p>
+            </div>
+
+            <!-- Requested Equipment Table -->
+            <div class="card-title">Danh sách trang thiết bị đề xuất (02 thiết bị)</div>
+            <table class="items-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Loại Thiết Bị & SLA</th>
+                  <th>Mẫu / Cấu Hình Chi Tiết</th>
+                  <th>Số Lượng</th>
+                  <th>Ngày Cần Nhận</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>1</strong></td>
+                  <td>Laptop <br><span style="font-size:0.75rem; color:var(--gray-600)">SLA: 16h Working day</span></td>
+                  <td><strong>MacBook Pro M3 (16GB RAM / 512GB SSD)</strong></td>
+                  <td><strong style="color:var(--primary)">01</strong></td>
+                  <td>25/08/2026</td>
+                </tr>
+                <tr>
+                  <td><strong>2</strong></td>
+                  <td>Màn hình rời <br><span style="font-size:0.75rem; color:var(--gray-600)">SLA: 8h Working day</span></td>
+                  <td><strong>Dell UltraSharp U2723QE 27 inch 4K</strong></td>
+                  <td><strong style="color:var(--primary)">01</strong></td>
+                  <td>25/08/2026</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <!-- History Audit Log Table -->
+            <div class="card-title" style="margin-top:1.5rem; justify-content:space-between">
+              <span>LỊCH SỬ THAO TÁC (HISTORY AUDIT LOG)</span>
+              <span style="font-size:0.75rem; color:var(--primary); font-weight:700">Tự động cập nhật real-time</span>
+            </div>
+            
+            <table class="history-table" id="historyTable">
+              <thead>
+                <tr>
+                  <th style="width:140px">Ngày Giờ</th>
+                  <th style="width:160px">Người Thao Tác</th>
+                  <th style="width:140px">Hành Động</th>
+                  <th>Ghi Chú & Chi Tiết (Người Nhận & Lý Do)</th>
+                </tr>
+              </thead>
+              <tbody id="historyTableBody">
+                <tr>
+                  <td><strong>20/08/2026 09:30</strong></td>
+                  <td>
+                    <div style="font-weight:700">Nguyễn Văn A</div>
+                    <div style="font-size:0.75rem; color:var(--gray-600)">Nhân viên (Member)</div>
+                  </td>
+                  <td><span class="action-tag tag-created">Khởi Tạo Ticket</span></td>
+                  <td>Tạo mới phiếu đề xuất cấp phát thiết bị MacBook Pro M3 + Màn Dell 4K</td>
+                </tr>
+              </tbody>
+            </table>
+
+          </div>
+        </div>
+
+      </div>
+
+      <!-- RIGHT COLUMN: Workflow 5 Steps Timeline Widget -->
+      <div class="sidebar-column">
+
+        <!-- SLA Card -->
+        <div class="sla-card">
+          <div>
+            <div style="font-size:0.75rem; font-weight:700; color:var(--gray-400)">SLA THỜI HẠN DỰ KIẾN DUYỆT</div>
+            <div style="font-size:0.85rem">Xử lý trước 21/08 17:00</div>
+          </div>
+          <div class="sla-timer">14h 30m</div>
+        </div>
+
+        <!-- Workflow Timeline Widget -->
+        <div class="card">
+          <div class="card-body">
+            <div class="card-title">TIẾN TRÌNH XỬ LÝ (5 BƯỚC)</div>
+            <div class="timeline">
+              <!-- Step 1 -->
+              <div class="timeline-step completed">
+                <div class="timeline-icon">1</div>
+                <div class="timeline-content">
+                  <div class="timeline-title">1. Tạo Yêu Cầu</div>
+                  <div class="timeline-time">Nguyễn Văn A • 20/08 09:30</div>
+                </div>
+              </div>
+
+              <!-- Step 2 -->
+              <div class="timeline-step active" id="step2">
+                <div class="timeline-icon">2</div>
+                <div class="timeline-content">
+                  <div class="timeline-title">2. Phê duyệt Cấp 1</div>
+                  <div class="timeline-time" id="step2Desc">Nguyễn Văn B • Đang chờ</div>
+                  
+                  <button type="button" class="btn-step-delegate" onclick="window.location.href='step2_03_lm_delegate_config.html'">
+                    <span>Chuyển đồng cấp</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Step 3 -->
+              <div class="timeline-step" id="step3">
+                <div class="timeline-icon">3</div>
+                <div class="timeline-content">
+                  <div class="timeline-title">3. Phê duyệt Cấp 2</div>
+                  <div class="timeline-time">Quản lý IT (IT001)</div>
+                </div>
+              </div>
+
+              <!-- Step 4 -->
+              <div class="timeline-step" id="step4">
+                <div class="timeline-icon">4</div>
+                <div class="timeline-content">
+                  <div class="timeline-title">4. Bàn giao thiết bị</div>
+                  <div class="timeline-time">IT Support Specialist</div>
+                </div>
+              </div>
+
+              <!-- Step 5 -->
+              <div class="timeline-step" id="step5">
+                <div class="timeline-icon">5</div>
+                <div class="timeline-content">
+                  <div class="timeline-title">5. Đã bàn giao (Hoàn thành)</div>
+                  <div class="timeline-time">Chưa hoàn thành</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Sticky Bottom Action Bar -->
+  <div class="action-bar" id="actionBar">
+    <div style="font-size:0.9rem; font-weight:600">
+      Thẩm quyền xử lý: <strong>Line Manager - Nguyễn Văn B </strong>
+    </div>
+    <div style="display:flex; gap:0.75rem">
+      <button class="btn btn-reject" onclick="openRejectModal()">Từ Chối Yêu Cầu</button>
+      <button class="btn btn-approve" onclick="handleApprove()">Đồng Ý Phê Duyệt</button>
+    </div>
+  </div>
+
+  <!-- POPUP MODAL 1: CHUYỂN ĐỒNG CẤP DUYỆT-->
+  <div class="modal-overlay" id="delegateModal">
+    <div class="modal">
+      <div style="font-size:1.15rem; font-weight:800; color:var(--dark); margin-bottom:0.5rem"> CHUYỂN ĐỒNG CẤP DUYỆT</div>
+      <div style="font-size:0.85rem; color:var(--gray-600); margin-bottom:1.25rem">
+        Ủy quyền phê duyệt Ticket #REQ20260820001 cho Quản lý Đồng cấp xử lý thay.
+      </div>
+
+      <form onsubmit="confirmDelegation(event)">
+        <div style="display:flex; flex-direction:column; gap:1.25rem">
+          <div>
+            <label style="display:block; font-size:0.85rem; font-weight:700; margin-bottom:6px">
+              1. Danh sách người đồng cấp duyệt <span style="color:red">*</span>
+            </label>
+            <select id="peerManagerSelect" style="width:100%; padding:0.75rem; border:1px solid #cbd5e1; border-radius:8px; font-size:0.9rem; outline:none" required>
+              <option value="Trần Thị C (Trưởng Phòng Product & QA)">Trần Thị C - Trưởng Phòng Product & QA (Đồng Cấp)</option>
+              <option value="Lê Văn D (Trưởng Phòng Infrastructure)">Lê Văn D - Trưởng Phòng Infrastructure (Đồng Cấp)</option>
+              <option value="Phạm Hoàng E (Trưởng Phòng Mobile Apps)">Phạm Hoàng E - Trưởng Phòng Mobile Apps (Đồng Cấp)</option>
+            </select>
+          </div>
+
+          <div>
+            <label style="display:block; font-size:0.85rem; font-weight:700; margin-bottom:6px">
+              2. Lý do chuyển đồng cấp <span style="color:red">*</span>
+            </label>
+            <textarea id="delegateReasonInput" style="width:100%; height:90px; padding:0.75rem; border:1px solid #cbd5e1; border-radius:8px; font-size:0.9rem; outline:none" placeholder="Nhập lý do chuyển cho Quản lý đồng cấp duyệt..." required>Trùng lịch họp HĐQT đột xuất đợt duyệt dự án Q3/2026.</textarea>
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; gap:1rem; margin-top:1.5rem">
+          <button type="button" class="btn" style="background:#e2e8f0; color:#475569" onclick="closeDelegateModal()">Hủy bỏ</button>
+          <button type="submit" class="btn btn-delegate" style="background:var(--warning); color:var(--dark); border:none">Xác Nhận Chuyển</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- POPUP MODAL 2: REJECT REASON -->
+  <div class="modal-overlay" id="rejectModal">
+    <div class="modal">
+      <div style="font-size:1.1rem; font-weight:800; color:var(--danger); margin-bottom:0.5rem">Từ Chối Ticket #REQ20260820001</div>
+      <div style="margin:1.25rem 0">
+        <label style="display:block; font-size:0.85rem; font-weight:700; margin-bottom:6px">
+          Nhập lý do từ chối (Bắt buộc) <span style="color:red">*</span>
+        </label>
+        <textarea id="rejectReasonInput" style="width:100%; height:100px; padding:10px; border:1px solid #cbd5e1; border-radius:8px" placeholder="Vui lòng nêu rõ lý do từ chối yêu cầu này..."></textarea>
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:1rem">
+        <button class="btn" style="background:#e2e8f0; color:#475569" onclick="closeRejectModal()">Hủy bỏ</button>
+        <button class="btn btn-reject" onclick="confirmReject()">Xác Nhận Từ Chối</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function openDelegateModal() {
+      window.location.href = 'step2_03_lm_delegate_config.html';
+    }
+
+    function closeDelegateModal() {
+      document.getElementById('delegateModal').classList.remove('open');
+    }
+
+    function addHistoryRow(time, actor, actionTag, actionClass, details) {
+      const tbody = document.getElementById('historyTableBody');
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td><strong>${time}</strong></td>
+        <td>${actor}</td>
+        <td><span class="action-tag ${actionClass}">${actionTag}</span></td>
+        <td>${details}</td>
+      `;
+      tbody.prepend(tr);
+    }
+
+    function confirmDelegation(e) {
+      e.preventDefault();
+      const peer = document.getElementById('peerManagerSelect').value;
+      const reason = document.getElementById('delegateReasonInput').value;
+      closeDelegateModal();
+
+      const nowStr = '21/08/2026 08:30';
+
+      const badge = document.getElementById('statusBadge');
+      badge.className = 'status-pill status-delegated';
+      badge.innerHTML = 'Đã chuyển đồng cấp duyệt (' + peer.split('-')[0] + ')';
+
+      document.getElementById('step2Desc').innerHTML = 'Đã chuyển đồng cấp cho: <strong style="color:var(--primary)">' + peer + '</strong>';
+
+      addHistoryRow(
+        nowStr,
+        '<div style="font-weight:700">Nguyễn Văn B</div><div style="font-size:0.75rem; color:var(--gray-600)">Line Manager (LM005)</div>',
+        'Chuyển Đồng Cấp',
+        'tag-delegated',
+        `<strong>Chuyển giao quyền duyệt cho:</strong> <span style="color:var(--primary); font-weight:700">${peer}</span><br><span style="font-style:italic; color:var(--gray-600)">Lý do: "${reason}"</span>`
+      );
+
+      alert(` ĐÃ CHUYỂN ĐỒNG CẤP DUYỆT THÀNH CÔNG!\n\nLịch sử thao tác (History Log) đã ghi nhận:\n- Người nhận duyệt: ${peer}\n- Lý do: ${reason}`);
+    }
+
+    function openRejectModal() {
+      document.getElementById('rejectModal').classList.add('open');
+    }
+
+    function closeRejectModal() {
+      document.getElementById('rejectModal').classList.remove('open');
+    }
+
+    function confirmReject() {
+      const reason = document.getElementById('rejectReasonInput').value.trim();
+      if (!reason) {
+        alert('Vui lòng nhập lý do từ chối!');
+        return;
+      }
+      closeRejectModal();
+
+      const nowStr = '21/08/2026 08:35';
+
+      const badge = document.getElementById('statusBadge');
+      badge.className = 'status-pill status-rejected';
+      badge.innerHTML = 'Đã từ chối';
+      document.getElementById('actionBar').style.display = 'none';
+
+      addHistoryRow(
+        nowStr,
+        '<div style="font-weight:700">Nguyễn Văn B</div><div style="font-size:0.75rem; color:var(--gray-600)">Line Manager (LM005)</div>',
+        'Từ Chối Yêu Cầu',
+        'tag-rejected',
+        `<strong>Từ chối duyệt Cấp 1.</strong><br><span style="font-style:italic; color:var(--danger)">Lý do từ chối: "${reason}"</span>`
+      );
+
+      alert('Yêu cầu Ticket #REQ20260820001 đã bị từ chối.');
+    }
+
+    function handleApprove() {
+      const nowStr = '21/08/2026 08:40';
+
+      const badge = document.getElementById('statusBadge');
+      badge.className = 'status-pill status-approved';
+      badge.innerHTML = '● Chờ duyệt Cấp 2 (IT Manager)';
+
+      document.getElementById('step2').className = 'timeline-step completed';
+      document.getElementById('step2').querySelector('.timeline-icon').innerHTML = '';
+      document.getElementById('step3').className = 'timeline-step active';
+
+      document.getElementById('actionBar').style.display = 'none';
+
+      addHistoryRow(
+        nowStr,
+        '<div style="font-weight:700">Nguyễn Văn B</div><div style="font-size:0.75rem; color:var(--gray-600)">Line Manager (LM005)</div>',
+        'Đã Duyệt Cấp 1',
+        'tag-approved',
+        `<strong>Đồng ý phê duyệt Cấp 1.</strong> Đã chuyển yêu cầu đến Quản lý IT (IT Manager) duyệt Cấp 2.`
+      );
+
+      alert(' ĐÃ DUYỆT CẤP 1! Lịch sử thao tác đã ghi nhận.');
+    }
+  </script>
+</body>
+</html>

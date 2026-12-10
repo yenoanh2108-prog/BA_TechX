@@ -1,0 +1,50 @@
+@startuml
+'------------------------------------------------------------------
+' PLANTUML ACTIVITY DIAGRAM (TỐI GIẢN - ÍT Ô) - UC02: APPROVE C1
+' Dự án: TechX Equipment Fulfillment System (Ver2)
+' Hướng dẫn: Copy toàn bộ mã này dán vào Draw.io (Arrange -> Insert -> Advanced -> PlantUML)
+'------------------------------------------------------------------
+
+skinparam ActivityFontSize 12
+skinparam ActivityBorderColor #0052CC
+skinparam ActivityBackgroundColor #F4F5F7
+skinparam SwimlaneBorderColor #A5ADBA
+skinparam SwimlaneTitleFontSize 13
+skinparam SwimlaneTitleFontAttribute bold
+
+|#EAE6FF| Người dùng (Line Manager / Delegate) |
+|#DEEBFF| Hệ thống (TechX System) |
+
+|Người dùng (Line Manager / Delegate)|
+start
+:Mở phiếu xin cấp chờ duyệt Cấp 1;
+
+|Hệ thống (TechX System)|
+if (Kiểm tra Quyền duyệt C1 (LM trực tiếp hoặc Active Delegate)?) then (Không có quyền)
+  :Hiển thị màn hình ở chế độ Read-only;
+  stop
+else (Có quyền hợp lệ)
+  |Người dùng (Line Manager / Delegate)|
+  if (Hành động duyệt phiếu?) then (Phê duyệt C1)
+    :Nhập ý kiến (nếu có) & Bấm nút "✓ Phê duyệt C1";
+    
+    |Hệ thống (TechX System)|
+    :Cập nhật trạng thái phiếu -> "2. Chờ duyệt Cấp 2";\n:Ghi Audit Log & Gửi thông báo tới IT Manager;
+    stop
+    
+  else (Từ chối C1)
+    |Người dùng (Line Manager / Delegate)|
+    :Nhập Lý do từ chối Cấp 1 (từ 10 đến 500 ký tự);
+    
+    |Hệ thống (TechX System)|
+    if (Lý do hợp lệ (>= 10 ký tự)?) then (Không)
+      :Báo lỗi "Lý do từ chối phải từ 10 đến 500 ký tự";
+      stop
+    else (Hợp lệ)
+      :Cập nhật trạng thái phiếu -> "Đã từ chối";\n:Ghi Audit Log & Gửi thông báo từ chối cho Requester;
+      stop
+    endif
+  endif
+endif
+
+@enduml

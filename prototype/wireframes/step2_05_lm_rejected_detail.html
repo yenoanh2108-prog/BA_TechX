@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechX - Chi Tiết Ticket Bị Từ Chối #REQ20260817001</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-light: #eff6ff;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --purple: #8b5cf6;
+      --dark: #0f172a;
+      --gray-800: #1e293b;
+      --gray-600: #475569;
+      --gray-400: #94a3b8;
+      --gray-200: #e2e8f0;
+      --gray-100: #f8fafc;
+      --white: #ffffff;
+      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+      --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+      --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
+
+    body {
+      background: #f1f5f9;
+      color: var(--dark);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 60px;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: var(--white);
+      border-bottom: 1px solid var(--gray-200);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky; top: 0; z-index: 50;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand {
+      display: flex; align-items: center; gap: 12px;
+      font-weight: 800; font-size: 1.25rem;
+    }
+
+    .brand-logo {
+      width: 38px; height: 38px;
+      background: linear-gradient(135deg, var(--danger), #b91c1c);
+      color: white; border-radius: 10px;
+      display: grid; place-items: center; font-weight: 900;
+    }
+
+    .nav-buttons { display: flex; gap: 10px; }
+
+    .btn-nav {
+      padding: 8px 16px; border-radius: 50px; font-size: 0.85rem; font-weight: 700;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 6px; border: none; cursor: pointer;
+    }
+    .btn-home { background: var(--gray-200); color: var(--dark); }
+    .btn-new { background: var(--primary); color: white; }
+
+    /* Container */
+    .container {
+      max-width: 1100px;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+      width: 100%;
+    }
+
+    /* Rejection Banner */
+    .rejection-banner {
+      background: linear-gradient(135deg, #ef4444, #b91c1c);
+      color: white; border-radius: var(--radius); padding: 1.75rem 2rem;
+      margin-bottom: 1.5rem; box-shadow: var(--shadow-md);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+    }
+
+    .banner-title { font-size: 1.5rem; font-weight: 800; display: flex; align-items: center; gap: 10px; }
+    .banner-sub { font-size: 0.9rem; opacity: 0.95; margin-top: 4px; }
+
+    /* Layout Grid */
+    .dashboard-grid {
+      display: grid; grid-template-columns: 1fr 340px; gap: 1.5rem;
+    }
+
+    @media (max-width: 900px) {
+      .dashboard-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Cards */
+    .card {
+      background: var(--white); border-radius: var(--radius); border: 1px solid var(--gray-200);
+      box-shadow: var(--shadow-md); overflow: hidden; margin-bottom: 1.5rem;
+    }
+
+    .card-body { padding: 1.5rem; }
+
+    .card-title {
+      font-size: 0.95rem; font-weight: 700; color: var(--gray-800); text-transform: uppercase;
+      letter-spacing: 0.5px; margin-bottom: 1rem; display: flex; align-items: center; gap: 8px;
+    }
+
+    /* Rejection Detail Box */
+    .rejection-detail-box {
+      background: #fef2f2;
+      border: 1px solid #fca5a5;
+      border-left: 4px solid var(--danger);
+      border-radius: 10px;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .rejection-box-title {
+      font-size: 0.85rem; font-weight: 800; color: #b91c1c; text-transform: uppercase; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 6px;
+    }
+
+    .rejection-text {
+      font-size: 0.95rem; color: #7f1d1d; font-style: italic; line-height: 1.5; font-weight: 600;
+    }
+
+    /* Requester Info */
+    .user-info-card {
+      display: flex; align-items: center; gap: 1rem; padding: 1rem;
+      background: var(--gray-100); border-radius: 10px; margin-bottom: 1.5rem;
+    }
+
+    .user-avatar-lg {
+      width: 50px; height: 50px; border-radius: 50%;
+      background: linear-gradient(135deg, #ef4444, #b91c1c); color: white;
+      display: grid; place-items: center; font-size: 1.25rem; font-weight: 800;
+    }
+
+    .user-details {
+      display: grid; grid-template-columns: repeat(3, 1fr); flex: 1; gap: 0.5rem;
+    }
+
+    .detail-item span:first-child { font-size: 0.75rem; color: var(--gray-600); display: block; font-weight: 600; }
+    .detail-item span:last-child { font-size: 0.9rem; font-weight: 700; color: var(--dark); }
+
+    /* Equipment Table */
+    .items-table {
+      width: 100%; border-collapse: collapse; font-size: 0.9rem; margin-bottom: 1.5rem;
+    }
+
+    .items-table th {
+      background: var(--gray-100); padding: 0.75rem 1rem; text-align: left;
+      font-size: 0.75rem; font-weight: 700; color: var(--gray-600);
+      text-transform: uppercase; border-bottom: 1px solid var(--gray-200);
+    }
+
+    .items-table td { padding: 0.9rem 1rem; border-bottom: 1px solid var(--gray-200); vertical-align: middle; }
+
+    /* History Table */
+    .history-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+
+    .history-table th {
+      background: #f1f5f9; padding: 0.75rem 1rem; text-align: left;
+      font-size: 0.75rem; font-weight: 700; color: var(--gray-600);
+      text-transform: uppercase; border-bottom: 1px solid var(--gray-200);
+    }
+
+    .history-table td { padding: 0.85rem 1rem; border-bottom: 1px solid var(--gray-200); vertical-align: top; }
+
+    .action-tag { font-size: 0.75rem; font-weight: 800; padding: 3px 8px; border-radius: 4px; display: inline-block; }
+    .tag-created { background: #e0f2fe; color: #0369a1; }
+    .tag-rejected { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
+
+    /* Timeline */
+    .timeline { display: flex; flex-direction: column; gap: 1.25rem; position: relative; }
+    .timeline::before { content: ''; position: absolute; left: 15px; top: 10px; bottom: 10px; width: 2px; background: var(--gray-200); }
+    .timeline-step { display: flex; gap: 1rem; position: relative; z-index: 1; }
+    .timeline-icon {
+      width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center;
+      font-size: 0.85rem; font-weight: 700; background: var(--white); border: 2px solid var(--gray-400); color: var(--gray-600);
+    }
+    .timeline-step.completed .timeline-icon { background: var(--success); border-color: var(--success); color: var(--white); }
+    .timeline-step.rejected .timeline-icon { background: var(--danger); border-color: var(--danger); color: var(--white); box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.2); }
+    .timeline-step.disabled { opacity: 0.5; }
+    .timeline-content { flex: 1; }
+    .timeline-title { font-size: 0.875rem; font-weight: 700; color: var(--dark); }
+    .timeline-time { font-size: 0.75rem; color: var(--gray-600); margin-top: 2px; }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="brand">
+      <div class="brand-logo"></div>
+      <span>TechX Rejection Log Portal</span>
+    </div>
+
+    <div class="nav-buttons">
+      <a href="screen1_create_request.html" class="btn-nav btn-new">Tạo Phiếu Mới Kèm Cấu Hình Khác</a>
+      <a href="screen3_request_list.html" class="btn-nav btn-home">Trở Về Danh Sách</a>
+    </div>
+  </nav>
+
+  <!-- Container -->
+  <div class="container">
+
+    <!-- Rejection Banner -->
+    <div class="rejection-banner">
+      <div>
+        <div class="banner-title">
+          <span>TICKET #REQ20260817001 - ĐÃ BỊ TỪ CHỐI</span>
+        </div>
+        <div class="banner-sub">
+          Yêu cầu cấp phát thiết bị đã bị từ chối bởi Line Manager / Quản lý IT. Vui lòng xem lý do chi tiết dưới đây.
+        </div>
+      </div>
+      <div>
+        <span style="background:rgba(255,255,255,0.2); padding:6px 14px; border-radius:50px; font-weight:800; font-size:0.85rem">
+          ĐÃ ĐÓNG TICKET (REJECTED)
+        </span>
+      </div>
+    </div>
+
+    <!-- 2 Column Layout -->
+    <div class="dashboard-grid">
+
+      <!-- LEFT COLUMN -->
+      <div class="main-column">
+
+        <!-- Requester Info Card -->
+        <div class="card">
+          <div class="card-body">
+            
+            <!-- HIGHLIGHTED REJECTION DETAIL BOX -->
+            <div class="rejection-detail-box">
+              <div class="rejection-box-title">
+                <span>CHI TIẾT LÝ DO TỪ CHỐI TỪ LINE MANAGER (CẤP 1)</span>
+              </div>
+              <div style="font-size:0.8rem; color:#991b1b; margin-bottom:6px">
+                Người từ chối: <strong>Nguyễn Văn B (Trưởng Phòng Software Engineering - LM005)</strong> • Thời gian: <strong>20/08/2026 14:15</strong>
+              </div>
+              <div class="rejection-text">
+                "Yêu cầu cấp mới MacBook Pro M3 vượt quá định mức ngân sách cấp phát cho vị trí Junior Tester (EMP1055). Phòng ban đề xuất nhân viên đăng ký mẫu máy tiêu chuẩn MacBook Air M2 hoặc ThinkPad T14s."
+              </div>
+            </div>
+
+            <!-- Requester Details -->
+            <div class="card-title">Thông tin nhân viên gửi yêu cầu</div>
+            <div class="user-info-card">
+              <div class="user-avatar-lg">K</div>
+              <div class="user-details">
+                <div class="detail-item">
+                  <span>HỌ VÀ TÊN</span>
+                  <span>Vũ Minh K</span>
+                </div>
+                <div class="detail-item">
+                  <span>MÃ NHÂN VIÊN</span>
+                  <span>EMP1055 (Junior Tester)</span>
+                </div>
+                <div class="detail-item">
+                  <span>PHÒNG BAN</span>
+                  <span>Software Engineering</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Requested Equipment Table -->
+            <div class="card-title">Danh sách thiết bị đề xuất bị từ chối</div>
+            <table class="items-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Loại Thiết Bị</th>
+                  <th>Mẫu / Cấu Hình Đã Xin Cấp</th>
+                  <th>SL Đề Xuất</th>
+                  <th>Trạng Thái Phê Duyệt</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>1</strong></td>
+                  <td>Laptop</td>
+                  <td><strong>MacBook Pro M3 (16GB RAM / 512GB SSD)</strong></td>
+                  <td><strong>01</strong></td>
+                  <td><span style="color:var(--danger); font-weight:800; font-size:0.8rem">Từ Chối (Vượt Định Mức)</span></td>
+                </tr>
+                <tr>
+                  <td><strong>2</strong></td>
+                  <td>Tai nghe</td>
+                  <td><strong>Tai nghe chống ồn Sony WH-1000XM5</strong></td>
+                  <td><strong>01</strong></td>
+                  <td><span style="color:var(--danger); font-weight:800; font-size:0.8rem">Từ Chối (Vượt Định Mức)</span></td>
+                </tr>
+              </tbody>
+            </table>
+
+            <!-- History Audit Log Table -->
+            <div class="card-title" style="margin-top:1.5rem; justify-content:space-between">
+              <span>LỊCH SỬ THAO TÁC XỬ LÝ (AUDIT LOG)</span>
+              <span style="font-size:0.75rem; color:var(--danger); font-weight:700">Đã dừng Ticket</span>
+            </div>
+            
+            <table class="history-table">
+              <thead>
+                <tr>
+                  <th style="width:140px">Ngày Giờ</th>
+                  <th style="width:160px">Người Thao Tác</th>
+                  <th style="width:140px">Hành Động</th>
+                  <th>Chi Tiết & Lý Do Từ Chối</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>20/08/2026 14:15</strong></td>
+                  <td>
+                    <div style="font-weight:700">Nguyễn Văn B</div>
+                    <div style="font-size:0.75rem; color:var(--gray-600)">Line Manager (LM005)</div>
+                  </td>
+                  <td><span class="action-tag tag-rejected">Từ Chối Cấp 1</span></td>
+                  <td>Line Manager từ chối duyệt phiếu.<br><span style="font-style:italic; color:var(--danger)">Lý do: "Vượt định mức cấp phát cho Junior Tester."</span></td>
+                </tr>
+                <tr>
+                  <td><strong>20/08/2026 09:30</strong></td>
+                  <td>
+                    <div style="font-weight:700">Vũ Minh K</div>
+                    <div style="font-size:0.75rem; color:var(--gray-600)">Nhân viên (EMP1055)</div>
+                  </td>
+                  <td><span class="action-tag tag-created">Khởi Tạo Ticket</span></td>
+                  <td>Tạo mới phiếu đề xuất cấp phát MacBook Pro M3 + Tai nghe Sony WH-1000XM5</td>
+                </tr>
+              </tbody>
+            </table>
+
+          </div>
+        </div>
+
+      </div>
+
+      <!-- RIGHT COLUMN: Workflow 5 Steps Timeline Widget (With Step 2 Red Rejection) -->
+      <div class="sidebar-column">
+
+        <div class="card">
+          <div class="card-body">
+            <div class="card-title" style="color:var(--danger)">ĐÃ DỪNG TẠI BƯỚC 2</div>
+            <div class="timeline">
+              <!-- Step 1 -->
+              <div class="timeline-step completed">
+                <div class="timeline-icon">1</div>
+                <div class="timeline-content">
+                  <div class="timeline-title">1. Tạo Yêu Cầu</div>
+                  <div class="timeline-time">Vũ Minh K • 20/08 09:30</div>
+                </div>
+              </div>
+
+              <!-- Step 2 (REJECTED HERE) -->
+              <div class="timeline-step rejected">
+                <div class="timeline-icon"></div>
+                <div class="timeline-content">
+                  <div class="timeline-title" style="color:var(--danger)">2. Phê duyệt Cấp 1 (TỪ CHỐI)</div>
+                  <div class="timeline-time" style="color:var(--danger); font-weight:700">Line Manager B bị từ chối • 20/08 14:15</div>
+                </div>
+              </div>
+
+              <!-- Step 3 (DISABLED) -->
+              <div class="timeline-step disabled">
+                <div class="timeline-icon">3</div>
+                <div class="timeline-content">
+                  <div class="timeline-title">3. Phê duyệt Cấp 2 (IT)</div>
+                  <div class="timeline-time">Đã dừng workflow</div>
+                </div>
+              </div>
+
+              <!-- Step 4 (DISABLED) -->
+              <div class="timeline-step disabled">
+                <div class="timeline-icon">4</div>
+                <div class="timeline-content">
+                  <div class="timeline-title">4. Bàn giao thiết bị</div>
+                  <div class="timeline-time">Đã dừng workflow</div>
+                </div>
+              </div>
+
+              <!-- Step 5 (DISABLED) -->
+              <div class="timeline-step disabled">
+                <div class="timeline-icon">5</div>
+                <div class="timeline-content">
+                  <div class="timeline-title">5. Đã bàn giao (Hoàn thành)</div>
+                  <div class="timeline-time">Đã dừng workflow</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</body>
+</html>

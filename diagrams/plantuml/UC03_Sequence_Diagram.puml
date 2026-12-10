@@ -1,0 +1,77 @@
+@startuml
+'------------------------------------------------------------------
+' PLANTUML SEQUENCE DIAGRAM (MỚI - BỎ MUA MỚI)
+' Use Case: UC03. Level 2 IT Approval & Allocation
+' Dự án: TechX Equipment Fulfillment System (Ver2)
+' Hướng dẫn: Copy toàn bộ mã này dán vào Draw.io (Arrange -> Insert -> Advanced -> PlantUML)
+'------------------------------------------------------------------
+
+autonumber
+actor "IT Manager (Quản lý IT)" as ITMgr
+participant "UI (Web App)" as UI
+participant "Backend Service" as Backend
+database "Database (TechX DB)" as DB
+
+ITMgr -> UI: 1. Mở Màn hình Chi tiết Phê duyệt Cấp 2 IT
+activate UI
+UI -> Backend: 2. getTicketDetailForITApproval(ticketId, userId)
+activate Backend
+Backend -> DB: 3. Query Ticket, IT Manager Role & Check Available Stock
+activate DB
+DB --> Backend: 4. Trả về Ticket Data, Role Status & Available Stock (StockQty)
+deactivate DB
+
+alt Không có quyền IT Manager hoặc Sai Trạng thái Phiếu
+    Backend --> UI: 5. Render Read-only View (Disable Action Form)
+    UI --> ITMgr: 6. Hiển thị thông tin phiếu ở chế độ chỉ đọc
+else Hợp lệ (Role IT Manager & State = ST_PENDING_IT)
+    alt Tồn kho hết hàng (StockQty == 0)
+        Backend --> UI: 7a. Lock Approve Button & Force Reject Mode (Reason = Out of Stock)
+        UI --> ITMgr: 8a. Cảnh báo hết kho, chỉ cho phép bấm "Từ chối IT"
+        ITMgr -> UI: 9a. Nhập diễn giải lý do từ chối (>= 10 ký tự) & Bấm "✕ Từ chối IT"
+        UI -> Backend: 10a. rejectTicketC2IT(ticketId, reasonCategory="Kho hết hàng", rejectReason)
+        activate Backend
+        Backend -> DB: 11a. Update State -> ST_REJECTED_IT & Audit Log
+        activate DB
+        DB --> Backend: 12a. Confirm Updated
+        deactivate DB
+        Backend -> DB: 13a. Queue Notification từ chối cho Requester & Line Manager
+        Backend --> UI: 14a. Trả về Từ chối Thành công
+        deactivate Backend
+        UI --> ITMgr: 15a. Hiển thị thông báo Từ chối ticket thành công
+
+    else Tồn kho còn hàng (StockQty > 0)
+        Backend --> UI: 7b. Render Approval Form (Assign IT Owner, Approve & Reject Buttons)
+        deactivate Backend
+
+        alt Hành động 1: Phê duyệt Cấp 2 IT
+            ITMgr -> UI: 8b. Phân công IT Support Owner & Bấm "✓ Phê duyệt Cấp 2 IT"
+            UI -> Backend: 9b. approveTicketC2IT(ticketId, assignedITOwnerId, note)
+            activate Backend
+            Backend -> DB: 10b. Update State -> ST_PENDING_HANDOVER & Reserve Inventory (Status = Reserved)
+            activate DB
+            DB --> Backend: 11b. Confirm Updated
+            deactivate DB
+            Backend -> DB: 12b. Ghi Audit Log & Queue Notification cho IT Support Owner & Requester
+            Backend --> UI: 13b. Trả về Phê duyệt Thành công
+            deactivate Backend
+            UI --> ITMgr: 14b. Hiển thị thông báo Phê duyệt Cấp 2 IT thành công
+
+        else Hành động 2: Từ chối Cấp 2 IT (Kỹ thuật/Nghiệp vụ)
+            ITMgr -> UI: 8c. Chọn lý do, nhập diễn giải (>= 10 ký tự) & Bấm "✕ Từ chối IT"
+            UI -> Backend: 9c. rejectTicketC2IT(ticketId, reasonCategory, rejectReason)
+            activate Backend
+            Backend -> DB: 10c. Update State -> ST_REJECTED_IT & Audit Log
+            activate DB
+            DB --> Backend: 11c. Confirm Updated
+            deactivate DB
+            Backend -> DB: 12c. Queue Notification từ chối cho Requester & Line Manager
+            Backend --> UI: 13c. Trả về Từ chối Thành công
+            deactivate Backend
+            UI --> ITMgr: 14c. Hiển thị thông báo Từ chối IT hoàn tất
+        end
+    end
+end
+deactivate UI
+
+@enduml

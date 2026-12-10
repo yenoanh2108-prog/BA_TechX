@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechX - Chi Tiết Bàn Giao & Tải Ảnh Biên Bản #REQ20260820001</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-light: #eff6ff;
+      --success: #10b981;
+      --success-hover: #059669;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --purple: #8b5cf6;
+      --dark: #0f172a;
+      --gray-800: #1e293b;
+      --gray-600: #475569;
+      --gray-400: #94a3b8;
+      --gray-200: #e2e8f0;
+      --gray-100: #f8fafc;
+      --white: #ffffff;
+      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+      --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+      --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
+
+    body {
+      background: #f1f5f9;
+      color: var(--dark);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 100px;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: var(--white);
+      border-bottom: 1px solid var(--gray-200);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky; top: 0; z-index: 50;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand {
+      display: flex; align-items: center; gap: 12px;
+      font-weight: 800; font-size: 1.25rem;
+    }
+
+    .brand-logo {
+      width: 38px; height: 38px;
+      background: linear-gradient(135deg, #059669, #10b981);
+      color: white; border-radius: 10px;
+      display: grid; place-items: center; font-weight: 900;
+    }
+
+    .manager-pill-group {
+      display: flex; align-items: center; gap: 12px;
+    }
+
+    .manager-profile-pill {
+      display: flex; align-items: center; gap: 10px;
+      background: #d1fae5; border: 1px solid #6ee7b7;
+      padding: 6px 14px; border-radius: 50px; font-size: 0.85rem;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1100px;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+      width: 100%;
+    }
+
+    /* Page Header */
+    .page-header {
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;
+    }
+
+    .code-badge { font-size: 1.5rem; font-weight: 800; color: var(--dark); }
+
+    .status-pill {
+      padding: 6px 16px; border-radius: 50px; font-size: 0.85rem; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .status-handover-pending { background: #e0e7ff; color: #3730a3; border: 1px solid #c7d2fe; }
+    .status-completed { background: #d1fae5; color: #047857; }
+
+    /* Layout Grid */
+    .dashboard-grid {
+      display: grid; grid-template-columns: 1fr 340px; gap: 1.5rem;
+    }
+
+    @media (max-width: 900px) {
+      .dashboard-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Cards */
+    .card {
+      background: var(--white); border-radius: var(--radius); border: 1px solid var(--gray-200);
+      box-shadow: var(--shadow-md); overflow: hidden; margin-bottom: 1.5rem;
+    }
+
+    .card-body { padding: 1.5rem; }
+
+    .card-title {
+      font-size: 0.95rem; font-weight: 700; color: var(--gray-800); text-transform: uppercase;
+      letter-spacing: 0.5px; margin-bottom: 1rem; display: flex; align-items: center; gap: 8px;
+    }
+
+    /* Requester Info */
+    .user-info-card {
+      display: flex; align-items: center; gap: 1rem; padding: 1rem;
+      background: var(--gray-100); border-radius: 10px; margin-bottom: 1.5rem;
+    }
+
+    .user-avatar-lg {
+      width: 50px; height: 50px; border-radius: 50%;
+      background: linear-gradient(135deg, #059669, #10b981); color: white;
+      display: grid; place-items: center; font-size: 1.25rem; font-weight: 800;
+    }
+
+    .user-details {
+      display: grid; grid-template-columns: repeat(3, 1fr); flex: 1; gap: 0.5rem;
+    }
+
+    .detail-item span:first-child { font-size: 0.75rem; color: var(--gray-600); display: block; font-weight: 600; }
+    .detail-item span:last-child { font-size: 0.9rem; font-weight: 700; color: var(--dark); }
+
+    /* IMAGE UPLOAD & HANDOVER NOTE SECTION (MAIN FEATURE REQUEST) */
+    .upload-section-card {
+      background: linear-gradient(to right, #ecfdf5, #f0fdf4);
+      border: 1px solid #a7f3d0;
+      border-left: 4px solid #059669;
+      border-radius: 10px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .upload-drag-area {
+      border: 2px dashed #059669;
+      background: white;
+      border-radius: 10px;
+      padding: 1.5rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      margin-bottom: 1.25rem;
+    }
+    .upload-drag-area:hover { background: #f0fdf4; }
+
+    .image-preview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .preview-card {
+      background: white;
+      border: 1px solid var(--gray-200);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .preview-img-placeholder {
+      height: 120px;
+      background: linear-gradient(135deg, #1e293b, #334155);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .preview-caption {
+      padding: 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--gray-800);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .btn-remove-img {
+      color: var(--danger); background: none; border: none; font-weight: 800; cursor: pointer;
+    }
+
+    /* Equipment Specs Table */
+    .items-table {
+      width: 100%; border-collapse: collapse; font-size: 0.9rem; margin-bottom: 1.5rem;
+    }
+
+    .items-table th {
+      background: var(--gray-100); padding: 0.75rem 1rem; text-align: left;
+      font-size: 0.75rem; font-weight: 700; color: var(--gray-600);
+      text-transform: uppercase; border-bottom: 1px solid var(--gray-200);
+    }
+
+    .items-table td { padding: 0.9rem 1rem; border-bottom: 1px solid var(--gray-200); vertical-align: middle; }
+
+    .asset-tag {
+      background: #eff6ff; color: var(--primary); padding: 3px 8px; border-radius: 4px; font-weight: 800; font-size: 0.8rem; border: 1px solid #bfdbfe;
+    }
+
+    /* History Table */
+    .history-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+
+    .history-table th {
+      background: #f1f5f9; padding: 0.75rem 1rem; text-align: left;
+      font-size: 0.75rem; font-weight: 700; color: var(--gray-600);
+      text-transform: uppercase; border-bottom: 1px solid var(--gray-200);
+    }
+
+    .history-table td { padding: 0.85rem 1rem; border-bottom: 1px solid var(--gray-200); vertical-align: top; }
+
+    .action-tag { font-size: 0.75rem; font-weight: 800; padding: 3px 8px; border-radius: 4px; display: inline-block; }
+    .tag-created { background: #e0f2fe; color: #0369a1; }
+    .tag-lm-approved { background: #d1fae5; color: #047857; }
+    .tag-it-approved { background: #f3e8ff; color: #6d28d9; }
+    .tag-handover-done { background: #d1fae5; color: #047857; }
+
+    /* Timeline */
+    .timeline { display: flex; flex-direction: column; gap: 1.25rem; position: relative; }
+    .timeline::before { content: ''; position: absolute; left: 15px; top: 10px; bottom: 10px; width: 2px; background: var(--gray-200); }
+    .timeline-step { display: flex; gap: 1rem; position: relative; z-index: 1; }
+    .timeline-icon {
+      width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center;
+      font-size: 0.85rem; font-weight: 700; background: var(--white); border: 2px solid var(--gray-400); color: var(--gray-600);
+    }
+    .timeline-step.completed .timeline-icon { background: var(--success); border-color: var(--success); color: var(--white); }
+    .timeline-step.active .timeline-icon { background: #059669; border-color: #059669; color: var(--white); box-shadow: 0 0 0 4px rgba(5, 150, 105, 0.2); }
+    .timeline-content { flex: 1; }
+    .timeline-title { font-size: 0.875rem; font-weight: 700; color: var(--dark); }
+    .timeline-time { font-size: 0.75rem; color: var(--gray-600); margin-top: 2px; }
+
+    /* Action Bar */
+    .action-bar {
+      position: fixed; bottom: 0; left: 0; right: 0; background: var(--white);
+      border-top: 1px solid var(--gray-200); padding: 1rem 2rem;
+      box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.05); display: flex;
+      justify-content: space-between; align-items: center; z-index: 40;
+    }
+
+    .btn { padding: 0.75rem 1.5rem; border-radius: 8px; font-weight: 700; font-size: 0.9rem; cursor: pointer; border: none; }
+    .btn-reject { background: #fee2e2; color: var(--danger); border: 1px solid #fca5a5; }
+    .btn-upload { background: #e0e7ff; color: #3730a3; border: 1px solid #c7d2fe; }
+    .btn-complete { background: #059669; color: white; box-shadow: 0 4px 6px rgba(5, 150, 105, 0.25); }
+    .btn-complete:hover { background: #047857; }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="brand">
+      <div class="brand-logo"></div>
+      <span>TechX IT Support Handover Portal</span>
+    </div>
+
+    <div class="manager-pill-group">
+      <div class="manager-profile-pill">
+        <div style="width:28px; height:28px; border-radius:50%; background:#059669; color:white; display:grid; place-items:center; font-weight:800; font-size:0.8rem">K</div>
+        <span>Nguyễn Hoàng K (Kỹ Thuật Viên IT Support - Handover Owner)</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Container -->
+  <div class="container">
+
+    <!-- Page Header -->
+    <div class="page-header">
+      <div class="page-title">
+        <span class="code-badge">TICKET #REQ20260820001</span>
+        <span class="status-pill status-handover-pending" id="statusBadge">● Đang ở Bước 4: Bàn giao thiết bị (IT Support)</span>
+      </div>
+      <div style="font-size:0.85rem; color:var(--gray-600)">Ngày nhận case: 21/08/2026 09:35</div>
+    </div>
+
+    <!-- 2 Column Layout -->
+    <div class="dashboard-grid">
+
+      <!-- LEFT COLUMN -->
+      <div class="main-column">
+
+        <!-- Requester & Location Info Card -->
+        <div class="card">
+          <div class="card-body">
+            <div class="card-title">Thông tin nhân viên & Địa điểm bàn giao</div>
+            <div class="user-info-card">
+              <div class="user-avatar-lg">A</div>
+              <div class="user-details">
+                <div class="detail-item">
+                  <span>NGƯỜI NHẬN MÁY</span>
+                  <span>Nguyễn Văn A (EMP1024)</span>
+                </div>
+                <div class="detail-item">
+                  <span>PHÒNG BAN</span>
+                  <span>Software Engineering</span>
+                </div>
+                <div class="detail-item">
+                  <span>ĐỊA ĐIỂM BÀN GIAO</span>
+                  <span style="color:#059669">Bàn A-102 (Tầng 4)</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- MAIN FEATURE: UPLOAD HANDOVER PHOTO & NOTE SECTION -->
+            <div class="upload-section-card">
+              <div style="font-size:0.9rem; font-weight:800; color:#047857; text-transform:uppercase; margin-bottom:0.75rem; display:flex; align-items:center; justify-content:space-between">
+                <span>TẢI HÌNH ẢNH THỰC TẾ & BIÊN BẢN BÀN GIAO CÓ CHỮ KÝ</span>
+                <span style="font-size:0.75rem; color:var(--gray-600); font-weight:600">Hỗ trợ JPG, PNG, PDF (Tối đa 10MB)</span>
+              </div>
+
+              <!-- Drag & Drop Upload Zone -->
+              <div class="upload-drag-area" onclick="triggerFileInput()">
+                <div style="font-size:2rem; margin-bottom:4px"></div>
+                <div style="font-weight:800; font-size:0.9rem; color:var(--dark)">Kéo & thả ảnh thực tế thiết bị hoặc file Biên bản có chữ ký tại đây</div>
+                <div style="font-size:0.8rem; color:var(--gray-600); margin-top:2px">hoặc click để chọn tệp từ máy tính</div>
+                <input type="file" id="handoverFileInput" style="display:none" multiple onchange="handleFileSelected(this)">
+              </div>
+
+              <!-- Live Image Preview Gallery Grid -->
+              <div style="font-size:0.8rem; font-weight:700; color:var(--dark); margin-bottom:8px">
+                HÌNH ẢNH / BIÊN BẢN ĐÃ TẢI LÊN (<span id="imgCount">2</span> TỆP)
+              </div>
+              <div class="image-preview-grid" id="imagePreviewGrid">
+                <!-- Sample Photo 1: Physical MacBook Pro photo -->
+                <div class="preview-card">
+                  <div class="preview-img-placeholder" style="background: linear-gradient(135deg, #059669, #047857)">
+                    <span style="font-size:1.5rem"></span>
+                    <span>Anh_Thuc_Te_MacBook.jpg</span>
+                  </div>
+                  <div class="preview-caption">
+                    <span>Laptop MacBook Pro M3</span>
+                    <button class="btn-remove-img" onclick="this.closest('.preview-card').remove(); updateImgCount();"></button>
+                  </div>
+                </div>
+
+                <!-- Sample Photo 2: Signed Receipt Form -->
+                <div class="preview-card">
+                  <div class="preview-img-placeholder" style="background: linear-gradient(135deg, #1e293b, #334155)">
+                    <span style="font-size:1.5rem"></span>
+                    <span>BienBan_BanGiao_KyTen.pdf</span>
+                  </div>
+                  <div class="preview-caption">
+                    <span>Biên bản đã ký tên</span>
+                    <button class="btn-remove-img" onclick="this.closest('.preview-card').remove(); updateImgCount();"></button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Handover Note Textarea -->
+              <div style="display:flex; flex-direction:column; gap:6px">
+                <label style="font-size:0.85rem; font-weight:700; color:var(--dark)">Ghi Chú Chi Tiết Bàn Giao Thực Tế (*)</label>
+                <textarea id="handoverNoteText" style="width:100%; height:80px; padding:10px; border:1px solid #a7f3d0; border-radius:8px; font-size:0.9rem; outline:none" placeholder="Ghi nhận tình trạng thiết bị khi giao...">Đã bàn giao đầy đủ 01 MacBook Pro M3 (Tag: AST-TECHX-2026-089) và 01 Màn Dell 4K (Tag: AST-TECHX-2026-112) tại bàn A-102. Nhân viên Nguyễn Văn A đã kiểm tra máy chạy tốt và ký biên bản nhận thiết bị.</textarea>
+              </div>
+            </div>
+
+            <!-- Equipment Specs & Serial Table -->
+            <div class="card-title">Thiết bị bàn giao & Mã tài sản cố định (Asset Tag)</div>
+            <table class="items-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Loại Thiết Bị</th>
+                  <th>Mẫu / Cấu Hình Chi Tiết</th>
+                  <th>Mã Tài Sản (Asset Tag)</th>
+                  <th>Số Serial Number</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>1</strong></td>
+                  <td>Laptop</td>
+                  <td><strong>MacBook Pro M3 (16GB RAM / 512GB)</strong></td>
+                  <td><span class="asset-tag">AST-TECHX-2026-089</span></td>
+                  <td><code style="font-weight:700; color:var(--dark)">C02FX901MD6M</code></td>
+                </tr>
+                <tr>
+                  <td><strong>2</strong></td>
+                  <td>Màn hình rời</td>
+                  <td><strong>Dell UltraSharp U2723QE 27 inch 4K</strong></td>
+                  <td><span class="asset-tag">AST-TECHX-2026-112</span></td>
+                  <td><code style="font-weight:700; color:var(--dark)">CN-045X9-74261</code></td>
+                </tr>
+              </tbody>
+            </table>
+
+            <!-- History Audit Log Table -->
+            <div class="card-title" style="margin-top:1.5rem; justify-content:space-between">
+              <span>LỊCH SỬ THAO TÁC XỬ LÝ (AUDIT LOG)</span>
+              <span style="font-size:0.75rem; color:#059669; font-weight:700">Tự động ghi nhận</span>
+            </div>
+            
+            <table class="history-table" id="historyTable">
+              <thead>
+                <tr>
+                  <th style="width:140px">Ngày Giờ</th>
+                  <th style="width:160px">Người Thao Tác</th>
+                  <th style="width:140px">Hành Động</th>
+                  <th>Chi Tiết & Biên Bản Bàn Giao</th>
+                </tr>
+              </thead>
+              <tbody id="historyTableBody">
+                <tr>
+                  <td><strong>21/08/2026 09:30</strong></td>
+                  <td>
+                    <div style="font-weight:700">Phạm Minh D</div>
+                    <div style="font-size:0.75rem; color:var(--gray-600)">Quản Lý IT (Line IT)</div>
+                  </td>
+                  <td><span class="action-tag tag-it-approved">Phân Bổ Bàn Giao</span></td>
+                  <td>Duyệt Cấp 2 IT & Phân bổ cho Nguyễn Hoàng K (IT Support) thực hiện bàn giao tại Bàn A-102.</td>
+                </tr>
+                <tr>
+                  <td><strong>21/08/2026 08:40</strong></td>
+                  <td>
+                    <div style="font-weight:700">Nguyễn Văn B</div>
+                    <div style="font-size:0.75rem; color:var(--gray-600)">Line Manager (LM005)</div>
+                  </td>
+                  <td><span class="action-tag tag-lm-approved">Đã Duyệt Cấp 1</span></td>
+                  <td>Đồng ý phê duyệt Cấp 1. Đã chuyển phiếu sang Quản lý IT.</td>
+                </tr>
+                <tr>
+                  <td><strong>20/08/2026 09:30</strong></td>
+                  <td>
+                    <div style="font-weight:700">Nguyễn Văn A</div>
+                    <div style="font-size:0.75rem; color:var(--gray-600)">Nhân viên (Member)</div>
+                  </td>
+                  <td><span class="action-tag tag-created">Khởi Tạo Ticket</span></td>
+                  <td>Tạo mới phiếu đề xuất cấp phát thiết bị MacBook Pro M3 + Màn Dell 4K</td>
+                </tr>
+              </tbody>
+            </table>
+
+          </div>
+        </div>
+
+      </div>
+
+      <!-- RIGHT COLUMN: Workflow Timeline 5 Steps -->
+      <div class="sidebar-column">
+
+        <div class="card">
+          <div class="card-body">
+            <div class="card-title">TIẾN TRÌNH XỬ LÝ (5 BƯỚC)</div>
+            <div class="timeline">
+              <!-- Step 1 -->
+              <div class="timeline-step completed">
+                <div class="timeline-icon">1</div>
+                <div class="timeline-content">
+                  <div class="timeline-title">1. Tạo Yêu Cầu</div>
+                  <div class="timeline-time">Nguyễn Văn A • 20/08 09:30</div>
+                </div>
+              </div>
+
+              <!-- Step 2 -->
+              <div class="timeline-step completed">
+                <div class="timeline-icon">2</div>
+                <div class="timeline-content">
+                  <div class="timeline-title">2. Phê duyệt Cấp 1</div>
+                  <div class="timeline-time">Nguyễn Văn B (LM) • 21/08 08:40</div>
+                </div>
+              </div>
+
+              <!-- Step 3 -->
+              <div class="timeline-step completed">
+                <div class="timeline-icon">3</div>
+                <div class="timeline-content">
+                  <div class="timeline-title">3. Phê duyệt Cấp 2 (IT)</div>
+                  <div class="timeline-time">Phạm Minh D (IT) • 21/08 09:30</div>
+                </div>
+              </div>
+
+              <!-- Step 4 -->
+              <div class="timeline-step active" id="step4">
+                <div class="timeline-icon">4</div>
+                <div class="timeline-content">
+                  <div class="timeline-title">4. Bàn giao thiết bị</div>
+                  <div class="timeline-time" style="color:#059669; font-weight:700">IT Support: Nguyễn Hoàng K (Đang giao)</div>
+                </div>
+              </div>
+
+              <!-- Step 5 -->
+              <div class="timeline-step" id="step5">
+                <div class="timeline-icon">5</div>
+                <div class="timeline-content">
+                  <div class="timeline-title">5. Đã bàn giao (Hoàn thành)</div>
+                  <div class="timeline-time" id="step5Desc">Chưa hoàn thành</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Sticky Bottom Action Bar for IT Support Owner -->
+  <div class="action-bar" id="actionBar">
+    <div style="font-size:0.9rem; font-weight:600">
+      Kỹ thuật viên bàn giao: <strong>Nguyễn Hoàng K (IT Support Specialist)</strong>
+    </div>
+    <div style="display:flex; gap:0.75rem">
+      <button class="btn btn-upload" onclick="triggerFileInput()">Tải Thêm Ảnh Biên Bản</button>
+      <button class="btn btn-complete" onclick="handleConfirmHandover()">XÁC NHẬN ĐÃ BÀN GIAO (HOÀN THÀNH STEP 5)</button>
+    </div>
+  </div>
+
+  <script>
+    function triggerFileInput() {
+      document.getElementById('handoverFileInput').click();
+    }
+
+    function handleFileSelected(input) {
+      if (input.files && input.files.length > 0) {
+        const grid = document.getElementById('imagePreviewGrid');
+        for (let i = 0; i < input.files.length; i++) {
+          const file = input.files[i];
+          const div = document.createElement('div');
+          div.className = 'preview-card';
+          div.innerHTML = `
+            <div class="preview-img-placeholder" style="background: linear-gradient(135deg, #0284c7, #0369a1)">
+              <span style="font-size:1.5rem"></span>
+              <span>${file.name}</span>
+            </div>
+            <div class="preview-caption">
+              <span>Ảnh chụp bàn giao</span>
+              <button class="btn-remove-img" onclick="this.closest('.preview-card').remove(); updateImgCount();"></button>
+            </div>
+          `;
+          grid.appendChild(div);
+        }
+        updateImgCount();
+        alert(`Đã tải lên ${input.files.length} ảnh/biên bản thành công!`);
+      }
+    }
+
+    function updateImgCount() {
+      const count = document.querySelectorAll('#imagePreviewGrid .preview-card').length;
+      document.getElementById('imgCount').innerText = count;
+    }
+
+    function addHistoryRow(time, actor, actionTag, actionClass, details) {
+      const tbody = document.getElementById('historyTableBody');
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td><strong>${time}</strong></td>
+        <td>${actor}</td>
+        <td><span class="action-tag ${actionClass}">${actionTag}</span></td>
+        <td>${details}</td>
+      `;
+      tbody.prepend(tr);
+    }
+
+    function handleConfirmHandover() {
+      const note = document.getElementById('handoverNoteText').value;
+      const imgCount = document.querySelectorAll('#imagePreviewGrid .preview-card').length;
+
+      if (imgCount === 0) {
+        alert('Vui lòng tải lên ít nhất 01 hình ảnh bàn giao thực tế hoặc file Biên bản trước khi chốt hoàn thành!');
+        return;
+      }
+
+      const nowStr = '21/08/2026 10:15';
+
+      const badge = document.getElementById('statusBadge');
+      badge.className = 'status-pill status-completed';
+      badge.innerHTML = 'ĐÃ BÀN GIAO THÀNH CÔNG (HOÀN THÀNH STEP 5)';
+
+      document.getElementById('step4').className = 'timeline-step completed';
+      document.getElementById('step4').querySelector('.timeline-icon').innerHTML = '';
+      document.getElementById('step5').className = 'timeline-step completed';
+      document.getElementById('step5').querySelector('.timeline-icon').innerHTML = '';
+      document.getElementById('step5Desc').innerHTML = 'Hoàn thành ngày 21/08 10:15';
+
+      document.getElementById('actionBar').style.display = 'none';
+
+      addHistoryRow(
+        nowStr,
+        '<div style="font-weight:700">Nguyễn Hoàng K</div><div style="font-size:0.75rem; color:var(--gray-600)">IT Support Specialist</div>',
+        'Hoàn Thành Bàn Giao',
+        'tag-handover-done',
+        `<strong>Đã bàn giao thực tế & tải lên ${imgCount} hình ảnh/biên bản thành công.</strong><br><span style="font-style:italic">Ghi chú bàn giao: "${note}"</span>`
+      );
+
+      alert(`CHÚC MỪNG! PHIẾU #REQ20260820001 ĐÃ BÀN GIAO THÀNH CÔNG (ĐÃ HOÀN THÀNH 5 BƯỚC)!\n\n- Đã ghi nhận ${imgCount} ảnh biên bản.\n- Ghi chú: ${note}`);
+    }
+  </script>
+</body>
+</html>

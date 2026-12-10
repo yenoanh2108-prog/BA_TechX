@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechX - Chi Tiết Ticket Bị IT Từ Chối #REQ20260814003</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-light: #eff6ff;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --purple: #8b5cf6;
+      --dark: #0f172a;
+      --gray-800: #1e293b;
+      --gray-600: #475569;
+      --gray-400: #94a3b8;
+      --gray-200: #e2e8f0;
+      --gray-100: #f8fafc;
+      --white: #ffffff;
+      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+      --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+      --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
+
+    body {
+      background: #f1f5f9;
+      color: var(--dark);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 60px;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: var(--white);
+      border-bottom: 1px solid var(--gray-200);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky; top: 0; z-index: 50;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand {
+      display: flex; align-items: center; gap: 12px;
+      font-weight: 800; font-size: 1.25rem;
+    }
+
+    .brand-logo {
+      width: 38px; height: 38px;
+      background: linear-gradient(135deg, var(--purple), #6d28d9);
+      color: white; border-radius: 10px;
+      display: grid; place-items: center; font-weight: 900;
+    }
+
+    .nav-buttons { display: flex; gap: 10px; }
+
+    .btn-nav {
+      padding: 8px 16px; border-radius: 50px; font-size: 0.85rem; font-weight: 700;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 6px; border: none; cursor: pointer;
+    }
+    .btn-home { background: var(--gray-200); color: var(--dark); }
+    .btn-suggest { background: var(--purple); color: white; }
+
+    /* Container */
+    .container {
+      max-width: 1100px;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+      width: 100%;
+    }
+
+    /* Rejection Banner */
+    .rejection-banner {
+      background: linear-gradient(135deg, #7c3aed, #4c1d95);
+      color: white; border-radius: var(--radius); padding: 1.75rem 2rem;
+      margin-bottom: 1.5rem; box-shadow: var(--shadow-md);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+    }
+
+    .banner-title { font-size: 1.5rem; font-weight: 800; display: flex; align-items: center; gap: 10px; }
+    .banner-sub { font-size: 0.9rem; opacity: 0.95; margin-top: 4px; }
+
+    /* Layout Grid */
+    .dashboard-grid {
+      display: grid; grid-template-columns: 1fr 340px; gap: 1.5rem;
+    }
+
+    @media (max-width: 900px) {
+      .dashboard-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Cards */
+    .card {
+      background: var(--white); border-radius: var(--radius); border: 1px solid var(--gray-200);
+      box-shadow: var(--shadow-md); overflow: hidden; margin-bottom: 1.5rem;
+    }
+
+    .card-body { padding: 1.5rem; }
+
+    .card-title {
+      font-size: 0.95rem; font-weight: 700; color: var(--gray-800); text-transform: uppercase;
+      letter-spacing: 0.5px; margin-bottom: 1rem; display: flex; align-items: center; gap: 8px;
+    }
+
+    /* LM Approved Banner */
+    .lm-approved-banner {
+      background: #d1fae5; border: 1px solid #6ee7b7; border-left: 4px solid var(--success);
+      padding: 1rem 1.25rem; border-radius: 8px; margin-bottom: 1.25rem;
+    }
+
+    /* Line IT Rejection Detail Box */
+    .it-rejection-detail-box {
+      background: #f3e8ff;
+      border: 1px solid #d8b4fe;
+      border-left: 4px solid var(--purple);
+      border-radius: 10px;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .rejection-box-title {
+      font-size: 0.85rem; font-weight: 800; color: #6d28d9; text-transform: uppercase; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 6px;
+    }
+
+    .rejection-text {
+      font-size: 0.95rem; color: #4c1d95; font-style: italic; line-height: 1.5; font-weight: 600;
+    }
+
+    /* Requester Info */
+    .user-info-card {
+      display: flex; align-items: center; gap: 1rem; padding: 1rem;
+      background: var(--gray-100); border-radius: 10px; margin-bottom: 1.5rem;
+    }
+
+    .user-avatar-lg {
+      width: 50px; height: 50px; border-radius: 50%;
+      background: linear-gradient(135deg, #8b5cf6, #6d28d9); color: white;
+      display: grid; place-items: center; font-size: 1.25rem; font-weight: 800;
+    }
+
+    .user-details {
+      display: grid; grid-template-columns: repeat(3, 1fr); flex: 1; gap: 0.5rem;
+    }
+
+    .detail-item span:first-child { font-size: 0.75rem; color: var(--gray-600); display: block; font-weight: 600; }
+    .detail-item span:last-child { font-size: 0.9rem; font-weight: 700; color: var(--dark); }
+
+    /* Equipment Table */
+    .items-table {
+      width: 100%; border-collapse: collapse; font-size: 0.9rem; margin-bottom: 1.5rem;
+    }
+
+    .items-table th {
+      background: var(--gray-100); padding: 0.75rem 1rem; text-align: left;
+      font-size: 0.75rem; font-weight: 700; color: var(--gray-600);
+      text-transform: uppercase; border-bottom: 1px solid var(--gray-200);
+    }
+
+    .items-table td { padding: 0.9rem 1rem; border-bottom: 1px solid var(--gray-200); vertical-align: middle; }
+
+    /* History Table */
+    .history-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+
+    .history-table th {
+      background: #f1f5f9; padding: 0.75rem 1rem; text-align: left;
+      font-size: 0.75rem; font-weight: 700; color: var(--gray-600);
+      text-transform: uppercase; border-bottom: 1px solid var(--gray-200);
+    }
+
+    .history-table td { padding: 0.85rem 1rem; border-bottom: 1px solid var(--gray-200); vertical-align: top; }
+
+    .action-tag { font-size: 0.75rem; font-weight: 800; padding: 3px 8px; border-radius: 4px; display: inline-block; }
+    .tag-created { background: #e0f2fe; color: #0369a1; }
+    .tag-lm-approved { background: #d1fae5; color: #047857; }
+    .tag-it-rejected { background: #f3e8ff; color: #6d28d9; border: 1px solid #d8b4fe; }
+
+    /* Timeline */
+    .timeline { display: flex; flex-direction: column; gap: 1.25rem; position: relative; }
+    .timeline::before { content: ''; position: absolute; left: 15px; top: 10px; bottom: 10px; width: 2px; background: var(--gray-200); }
+    .timeline-step { display: flex; gap: 1rem; position: relative; z-index: 1; }
+    .timeline-icon {
+      width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center;
+      font-size: 0.85rem; font-weight: 700; background: var(--white); border: 2px solid var(--gray-400); color: var(--gray-600);
+    }
+    .timeline-step.completed .timeline-icon { background: var(--success); border-color: var(--success); color: var(--white); }
+    .timeline-step.rejected .timeline-icon { background: var(--purple); border-color: var(--purple); color: var(--white); box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.25); }
+    .timeline-step.disabled { opacity: 0.5; }
+    .timeline-content { flex: 1; }
+    .timeline-title { font-size: 0.875rem; font-weight: 700; color: var(--dark); }
+    .timeline-time { font-size: 0.75rem; color: var(--gray-600); margin-top: 2px; }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="brand">
+      <div class="brand-logo">IT</div>
+      <span>TechX IT Rejection Detail Portal</span>
+    </div>
+
+    <div class="nav-buttons">
+      <a href="screen1_create_request.html" class="btn-nav btn-suggest">Chọn Máy Thay Thế Theo Gợi Ý IT</a>
+      <a href="screen6_request_list_rejected_ticket_by_IT.html" class="btn-nav btn-home">Trở Về Danh Sách IT Từ Chối</a>
+    </div>
+  </nav>
+
+  <!-- Container -->
+  <div class="container">
+
+    <!-- Rejection Banner -->
+    <div class="rejection-banner">
+      <div>
+        <div class="banner-title">
+          <span>TICKET #REQ20260814003 - TỪ CHỐI BỞI QUẢN LÝ IT</span>
+        </div>
+        <div class="banner-sub">
+          Phiếu đã được Line Manager Cấp 1 chấp thuận, nhưng bị Quản Lý IT từ chối duyệt Cấp 2 do vấn đề Tồn kho / Kỹ thuật.
+        </div>
+      </div>
+      <div>
+        <span style="background:rgba(255,255,255,0.2); padding:6px 14px; border-radius:50px; font-weight:800; font-size:0.85rem">
+          TỪ CHỐI CẤP 2 (LINE IT)
+        </span>
+      </div>
+    </div>
+
+    <!-- 2 Column Layout -->
+    <div class="dashboard-grid">
+
+      <!-- LEFT COLUMN -->
+      <div class="main-column">
+
+        <!-- Card Body -->
+        <div class="card">
+          <div class="card-body">
+            
+            <!-- Line Manager Approval Banner -->
+            <div class="lm-approved-banner">
+              <div style="font-weight:800; color:#047857; font-size:0.85rem; text-transform:uppercase; margin-bottom:2px">
+                ĐÃ ĐƯỢC LINE MANAGER DUYỆT CẤP 1
+              </div>
+              <div style="font-size:0.9rem; color:var(--dark)">
+                Line Manager <strong>Nguyễn Văn B (LM005)</strong> đã đồng ý duyệt Cấp 1 vào ngày <strong>14/08/2026 15:30</strong>.
+              </div>
+            </div>
+
+            <!-- HIGHLIGHTED LINE IT REJECTION DETAIL BOX -->
+            <div class="it-rejection-detail-box">
+              <div class="rejection-box-title">
+                <span>CHI TIẾT LÝ DO TỪ CHỐI TỪ QUẢN LÝ IT (LINE IT - CẤP 2)</span>
+              </div>
+              <div style="font-size:0.8rem; color:#6d28d9; margin-bottom:6px">
+                Người từ chối: <strong>Phạm Minh D (Quản Lý IT - Line IT)</strong> • Thời gian: <strong>15/08/2026 11:30</strong>
+              </div>
+              <div class="rejection-text">
+                "Hệ thống kho IT đã hết sạch dòng máy Server Portable Workstation 64GB và không có kế hoạch nhập bổ sung trong Quý 3/2026. Bộ phận IT đề xuất Nhân viên chuyển sang đăng ký tài khoản Cloud Lab Virtual Machine (64GB RAM) hoặc chọn mẫu Laptop Dell XPS 15."
+              </div>
+            </div>
+
+            <!-- Requester Details -->
+            <div class="card-title">Thông tin nhân viên gửi yêu cầu</div>
+            <div class="user-info-card">
+              <div class="user-avatar-lg">S</div>
+              <div class="user-details">
+                <div class="detail-item">
+                  <span>HỌ VÀ TÊN</span>
+                  <span>Đào Hoàng S</span>
+                </div>
+                <div class="detail-item">
+                  <span>MÃ NHÂN VIÊN</span>
+                  <span>EMP1039 (System Admin)</span>
+                </div>
+                <div class="detail-item">
+                  <span>PHÒNG BAN</span>
+                  <span>Infrastructure & DevOps</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Requested Equipment Table -->
+            <div class="card-title">Thiết bị đề xuất bị IT từ chối do hết kho</div>
+            <table class="items-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Loại Thiết Bị</th>
+                  <th>Mẫu / Cấu Hình Đã Xin Cấp</th>
+                  <th>SL Đề Xuất</th>
+                  <th>Tồn Kho IT Thực Tế</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>1</strong></td>
+                  <td>Workstation</td>
+                  <td><strong>Server Portable Workstation 64GB RAM</strong></td>
+                  <td><strong>01</strong></td>
+                  <td><span style="color:var(--danger); font-weight:800; font-size:0.8rem">Hết Kho (0 Máy Sẵn Có)</span></td>
+                </tr>
+              </tbody>
+            </table>
+
+            <!-- History Audit Log Table -->
+            <div class="card-title" style="margin-top:1.5rem; justify-content:space-between">
+              <span>LỊCH SỬ THAO TÁC XỬ LÝ (AUDIT LOG)</span>
+              <span style="font-size:0.75rem; color:var(--purple); font-weight:700">Từ chối tại Cấp 2 IT</span>
+            </div>
+            
+            <table class="history-table">
+              <thead>
+                <tr>
+                  <th style="width:140px">Ngày Giờ</th>
+                  <th style="width:160px">Người Thao Tác</th>
+                  <th style="width:140px">Hành Động</th>
+                  <th>Chi Tiết & Lý Do Từ Chối Kỹ Thuật IT</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>15/08/2026 11:30</strong></td>
+                  <td>
+                    <div style="font-weight:700">Phạm Minh D</div>
+                    <div style="font-size:0.75rem; color:var(--gray-600)">Quản Lý IT (Line IT)</div>
+                  </td>
+                  <td><span class="action-tag tag-it-rejected">IT Từ Chối Cấp 2</span></td>
+                  <td>Quản lý IT từ chối duyệt Cấp 2.<br><span style="font-style:italic; color:var(--purple)">Lý do: "Hết kho dòng Server Portable Workstation 64GB, gợi ý đổi sang Cloud Lab."</span></td>
+                </tr>
+                <tr>
+                  <td><strong>14/08/2026 15:30</strong></td>
+                  <td>
+                    <div style="font-weight:700">Nguyễn Văn B</div>
+                    <div style="font-size:0.75rem; color:var(--gray-600)">Line Manager (LM005)</div>
+                  </td>
+                  <td><span class="action-tag tag-lm-approved">Duyệt Cấp 1 LM</span></td>
+                  <td>Đồng ý duyệt Cấp 1 và chuyển sang Quản lý IT.</td>
+                </tr>
+                <tr>
+                  <td><strong>14/08/2026 10:00</strong></td>
+                  <td>
+                    <div style="font-weight:700">Đào Hoàng S</div>
+                    <div style="font-size:0.75rem; color:var(--gray-600)">System Admin (EMP1039)</div>
+                  </td>
+                  <td><span class="action-tag tag-created">Khởi Tạo Ticket</span></td>
+                  <td>Tạo mới phiếu đề xuất cấp Server Portable Workstation 64GB</td>
+                </tr>
+              </tbody>
+            </table>
+
+          </div>
+        </div>
+
+      </div>
+
+      <!-- RIGHT COLUMN: Workflow 5 Steps Timeline Widget (With Step 3 Purple Rejection) -->
+      <div class="sidebar-column">
+
+        <div class="card">
+          <div class="card-body">
+            <div class="card-title" style="color:var(--purple)">TỪ CHỐI TẠI BƯỚC 3 (IT)</div>
+            <div class="timeline">
+              <!-- Step 1 -->
+              <div class="timeline-step completed">
+                <div class="timeline-icon">1</div>
+                <div class="timeline-content">
+                  <div class="timeline-title">1. Tạo Yêu Cầu</div>
+                  <div class="timeline-time">Đào Hoàng S • 14/08 10:00</div>
+                </div>
+              </div>
+
+              <!-- Step 2 -->
+              <div class="timeline-step completed">
+                <div class="timeline-icon">2</div>
+                <div class="timeline-content">
+                  <div class="timeline-title">2. Phê duyệt Cấp 1</div>
+                  <div class="timeline-time">Nguyễn Văn B (LM) • 14/08 15:30</div>
+                </div>
+              </div>
+
+              <!-- Step 3 (REJECTED BY LINE IT HERE) -->
+              <div class="timeline-step rejected">
+                <div class="timeline-icon"></div>
+                <div class="timeline-content">
+                  <div class="timeline-title" style="color:var(--purple)">3. Phê duyệt Cấp 2 IT (TỪ CHỐI)</div>
+                  <div class="timeline-time" style="color:var(--purple); font-weight:700">Quản Lý IT Phạm Minh D từ chối • 15/08 11:30</div>
+                </div>
+              </div>
+
+              <!-- Step 4 (DISABLED) -->
+              <div class="timeline-step disabled">
+                <div class="timeline-icon">4</div>
+                <div class="timeline-content">
+                  <div class="timeline-title">4. Bàn giao thiết bị</div>
+                  <div class="timeline-time">Đã dừng workflow</div>
+                </div>
+              </div>
+
+              <!-- Step 5 (DISABLED) -->
+              <div class="timeline-step disabled">
+                <div class="timeline-icon">5</div>
+                <div class="timeline-content">
+                  <div class="timeline-title">5. Đã bàn giao (Hoàn thành)</div>
+                  <div class="timeline-time">Đã dừng workflow</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</body>
+</html>

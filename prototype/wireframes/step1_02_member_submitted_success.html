@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechX - Xác Nhận Đã Gửi Yêu Cầu Thành Công</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-light: #eff6ff;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --dark: #0f172a;
+      --gray-800: #1e293b;
+      --gray-600: #475569;
+      --gray-400: #94a3b8;
+      --gray-200: #e2e8f0;
+      --gray-100: #f8fafc;
+      --white: #ffffff;
+      --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+      --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
+
+    body {
+      background: #f1f5f9;
+      color: var(--dark);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: var(--white);
+      border-bottom: 1px solid var(--gray-200);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky; top: 0; z-index: 50;
+    }
+
+    .brand {
+      display: flex; align-items: center; gap: 12px;
+      font-weight: 800; font-size: 1.25rem;
+    }
+
+    .brand-logo {
+      width: 38px; height: 38px;
+      background: linear-gradient(135deg, var(--primary), #3b82f6);
+      color: white; border-radius: 10px;
+      display: grid; place-items: center; font-weight: 900;
+    }
+
+    .user-pill {
+      display: flex; align-items: center; gap: 10px;
+      padding: 6px 14px; background: var(--gray-100);
+      border: 1px solid var(--gray-200); border-radius: 50px;
+      font-size: 0.875rem; font-weight: 600;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 800px;
+      margin: 3rem auto;
+      padding: 0 1.5rem;
+      width: 100%;
+    }
+
+    /* Card */
+    .card {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--gray-200);
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .success-hero {
+      background: linear-gradient(135deg, #059669, #10b981);
+      color: white;
+      padding: 3rem 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .req-code-banner {
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(4px);
+      padding: 6px 18px;
+      border-radius: 50px;
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: 1px;
+    }
+
+    .card-body {
+      padding: 2rem;
+      text-align: left;
+    }
+
+    .summary-box {
+      background: var(--gray-100);
+      border: 1px solid var(--gray-200);
+      border-radius: 10px;
+      padding: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.6rem 0;
+      border-bottom: 1px dashed var(--gray-200);
+      font-size: 0.9rem;
+    }
+
+    .summary-row:last-child { border-bottom: none; }
+
+    .summary-label { color: var(--gray-600); font-weight: 600; }
+    .summary-value { font-weight: 700; color: var(--dark); }
+
+    /* Action Buttons */
+    .btn-group {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      margin-top: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 0.85rem 1.5rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s;
+    }
+
+    .btn-primary { background: var(--primary); color: white; border: none; }
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    .btn-secondary { background: white; border: 1px solid var(--gray-200); color: var(--gray-800); }
+    .btn-secondary:hover { background: var(--gray-100); }
+
+    .btn-success { background: #059669; color: white; border: none; }
+    .btn-success:hover { background: #047857; }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="brand">
+      <div class="brand-logo">T</div>
+      <span>TechX Equipment Portal</span>
+    </div>
+    <div class="user-pill">
+      <div class="avatar">A</div>
+      <span>Nguyễn Văn A (Nhân viên)</span>
+    </div>
+  </nav>
+
+  <!-- Container -->
+  <div class="container">
+    <div class="card">
+      
+      <!-- Hero Banner -->
+      <div class="success-hero">
+        <h1 style="font-size:1.6rem; font-weight:800">YÊU CẦU ĐÃ ĐƯỢC GỬI THÀNH CÔNG!</h1>
+        <div class="req-code-banner">MÃ YÊU CẦU: #REQ20260821001</div>
+        <p style="font-size:0.9rem; opacity:0.9">Hệ thống đã tiếp nhận dữ liệu và gửi thông báo cho Quản lý trực tiếp phê duyệt.</p>
+      </div>
+
+      <div class="card-body">
+        
+        <div style="font-weight:800; font-size:1rem; margin-bottom:1rem; color:var(--dark)">
+          BẢNG TÓM TẮT THÔNG TIN PHIẾU ĐÃ TẠO
+        </div>
+
+        <div class="summary-box">
+          <div class="summary-row">
+            <span class="summary-label">Người khởi tạo:</span>
+            <span class="summary-value">Nguyễn Văn A (EMP1024) • Software Engineering</span>
+          </div>
+          <div class="summary-row">
+            <span class="summary-label">Quản lý trực tiếp duyệt Cấp 1:</span>
+            <span class="summary-value" style="color:var(--primary)">LM005 - Nguyễn Văn B</span>
+          </div>
+          <div class="summary-row">
+            <span class="summary-label">Danh sách thiết bị xin cấp (02 món):</span>
+            <span class="summary-value">
+              1. MacBook Pro M3 (16GB RAM) x01 <br>
+              2. Dell UltraSharp U2723QE 4K x01
+            </span>
+          </div>
+          <div class="summary-row">
+            <span class="summary-label">Ngày mong muốn nhận:</span>
+            <span class="summary-value">25/08/2026</span>
+          </div>
+          <div class="summary-row">
+            <span class="summary-label">Trạng thái hiện tại:</span>
+            <span class="summary-value" style="color:#d97706">Chờ duyệt Cấp 1 (SLA xử lý: 16 giờ)</span>
+          </div>
+        </div>
+
+        <!-- Next Steps Timeline -->
+        <div style="font-weight:800; font-size:0.9rem; margin-bottom:0.75rem; color:var(--dark)">
+          TIẾN TRÌNH XỬ LÝ TIẾP THEO:
+        </div>
+        <div style="background:var(--primary-light); border:1px solid #bfdbfe; padding:1rem; border-radius:8px; font-size:0.85rem; color:var(--dark)">
+          <div style="margin-bottom:6px"><strong>Bước 1:</strong> Tạo yêu cầu & gửi dữ liệu — <span style="color:#059669; font-weight:700">Đã hoàn thành</span></div>
+          <div style="margin-bottom:6px"><strong>Bước 2:</strong> Nguyễn Văn B phê duyệt Cấp 1 — <span style="color:#d97706; font-weight:700">Đang xử lý (SLA 16h)</span></div>
+          <div style="margin-bottom:6px"><strong>Bước 3:</strong> Quản lý IT phê duyệt Cấp 2 & cấp từ kho — Đang chờ</div>
+          <div><strong>Bước 4 & 5:</strong> IT Support bàn giao & chốt hoàn thành — Đang chờ</div>
+        </div>
+
+        <!-- Action Navigation Buttons -->
+        <div class="btn-group">
+          <a href="step1_03_member_ticket_list.html" class="btn btn-secondary">
+            <span>Về Danh Sách Yêu Cầu</span>
+          </a>
+          <a href="step1_01_member_create_request.html" class="btn btn-success">
+            <span>Tạo Yêu Cầu Mới</span>
+          </a>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</body>
+</html>

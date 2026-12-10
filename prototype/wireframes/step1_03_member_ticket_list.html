@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechX - Giao Diện Member Xem Tiến Trình Ticket #REQ20260820001</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-light: #eff6ff;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --purple: #8b5cf6;
+      --dark: #0f172a;
+      --gray-800: #1e293b;
+      --gray-600: #475569;
+      --gray-400: #94a3b8;
+      --gray-200: #e2e8f0;
+      --gray-100: #f8fafc;
+      --white: #ffffff;
+      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+      --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+      --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
+
+    body {
+      background: #f1f5f9;
+      color: var(--dark);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: var(--white);
+      border-bottom: 1px solid var(--gray-200);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky; top: 0; z-index: 50;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand {
+      display: flex; align-items: center; gap: 12px;
+      font-weight: 800; font-size: 1.25rem;
+    }
+
+    .brand-logo {
+      width: 38px; height: 38px;
+      background: linear-gradient(135deg, var(--primary), #3b82f6);
+      color: white; border-radius: 10px;
+      display: grid; place-items: center; font-weight: 900;
+    }
+
+    .user-pill {
+      display: flex; align-items: center; gap: 10px;
+      padding: 6px 14px; background: var(--gray-100);
+      border: 1px solid var(--gray-200); border-radius: 50px;
+      font-size: 0.875rem; font-weight: 600;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1050px;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+      width: 100%;
+    }
+
+    /* Page Header */
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .code-badge { font-size: 1.5rem; font-weight: 800; color: var(--dark); }
+
+    .status-pill {
+      padding: 6px 16px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      background: #fef3c7; color: #b45309; border: 1px solid #fcd34d;
+    }
+
+    /* Layout Grid */
+    .member-grid {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 1.5rem;
+    }
+
+    @media (max-width: 900px) {
+      .member-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Cards */
+    .card {
+      background: var(--white);
+      border-radius: var(--radius);
+      border: 1px solid var(--gray-200);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+      margin-bottom: 1.5rem;
+    }
+
+    .card-body { padding: 1.5rem; }
+
+    .card-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--gray-800);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 1rem;
+      display: flex; align-items: center; gap: 8px;
+    }
+
+    /* Equipment Table */
+    .items-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .items-table th {
+      background: var(--gray-100);
+      padding: 0.75rem 1rem;
+      text-align: left;
+      font-size: 0.75rem; font-weight: 700; color: var(--gray-600);
+      text-transform: uppercase; border-bottom: 1px solid var(--gray-200);
+    }
+
+    .items-table td {
+      padding: 0.9rem 1rem;
+      border-bottom: 1px solid var(--gray-200);
+      vertical-align: middle;
+    }
+
+    /* History Audit Table */
+    .history-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+
+    .history-table th {
+      background: #f1f5f9;
+      padding: 0.75rem 1rem;
+      text-align: left;
+      font-size: 0.75rem; font-weight: 700; color: var(--gray-600);
+      text-transform: uppercase; border-bottom: 1px solid var(--gray-200);
+    }
+
+    .history-table td {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--gray-200);
+      vertical-align: top;
+    }
+
+    .action-tag {
+      font-size: 0.75rem; font-weight: 800; padding: 3px 8px; border-radius: 4px; display: inline-block;
+    }
+    .tag-created { background: #e0f2fe; color: #0369a1; }
+    .tag-delegated { background: #fef3c7; color: #b45309; }
+
+    /* Timeline Widget */
+    .timeline {
+      display: flex; flex-direction: column; gap: 1.25rem; position: relative;
+    }
+
+    .timeline::before {
+      content: ''; position: absolute; left: 15px; top: 10px; bottom: 10px; width: 2px; background: var(--gray-200);
+    }
+
+    .timeline-step { display: flex; gap: 1rem; position: relative; z-index: 1; }
+
+    .timeline-icon {
+      width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center;
+      font-size: 0.85rem; font-weight: 700; background: var(--white); border: 2px solid var(--gray-400); color: var(--gray-600);
+    }
+
+    .timeline-step.completed .timeline-icon { background: var(--success); border-color: var(--success); color: var(--white); }
+    .timeline-step.active .timeline-icon { background: var(--warning); border-color: var(--warning); color: var(--white); box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.2); }
+
+    .timeline-content { flex: 1; }
+    .timeline-title { font-size: 0.875rem; font-weight: 700; color: var(--dark); }
+    .timeline-time { font-size: 0.75rem; color: var(--gray-600); margin-top: 2px; }
+
+    /* Delegation Banner for Member */
+    .member-delegation-box {
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      border-left: 4px solid var(--warning);
+      padding: 1rem 1.25rem;
+      border-radius: 8px;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Buttons */
+    .btn-group {
+      display: flex; gap: 1rem; justify-content: flex-end; margin-top: 1.5rem;
+    }
+
+    .btn {
+      padding: 0.75rem 1.5rem; border-radius: 8px; font-weight: 700; font-size: 0.9rem; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; border: none;
+    }
+    .btn-primary { background: var(--primary); color: white; }
+    .btn-secondary { background: white; border: 1px solid var(--gray-200); color: var(--dark); }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="brand">
+      <div class="brand-logo">T</div>
+      <span>TechX Equipment Portal </span>
+    </div>
+    <div class="user-pill">
+      <div style="width:28px; height:28px; border-radius:50%; background:var(--primary); color:white; display:grid; place-items:center; font-weight:800; font-size:0.8rem">A</div>
+      <span>Nguyễn Văn A </span>
+    </div>
+  </nav>
+
+  <!-- Container -->
+  <div class="container">
+
+    <!-- Page Header -->
+    <div class="page-header">
+      <div>
+        <div style="font-size:0.8rem; font-weight:700; color:var(--gray-600)">THEO DÕI TIẾN TRÌNH YÊU CẦU CỦA TÔI</div>
+        <span class="code-badge">TICKET #REQ20260820001</span>
+      </div>
+      <div class="status-pill">Đang ở Bước 2: Phê duyệt Cấp 1</div>
+    </div>
+
+    <!-- Layout Grid -->
+    <div class="member-grid">
+
+      <!-- LEFT COLUMN -->
+      <div class="main-column">
+
+        <div class="card">
+          <div class="card-body">
+            
+            <!-- Delegation Info Banner for Member -->
+            <div class="member-delegation-box">
+              <div style="font-weight:800; color:#b45309; font-size:0.85rem; text-transform:uppercase; margin-bottom:4px">
+                THÔNG BÁO TIẾN TRÌNH DUYỆT TICKET
+              </div>
+              <div style="font-size:0.9rem; color:var(--dark)">
+                Line Manager Nguyễn Văn B đã chuyển giao quyền duyệt ticket này cho: <strong style="color:var(--primary)">Trần Thị C (Trưởng Phòng Product & QA)</strong> xử lý thay.
+              </div>
+              <div style="font-size:0.8rem; color:var(--gray-600); margin-top:2px; font-style:italic">
+                Lý do chuyển: "Trùng lịch họp HĐQT đột xuất đợt duyệt dự án Q3/2026"
+              </div>
+            </div>
+
+            <!-- Requested Equipment Table -->
+            <div class="card-title">Danh sách trang thiết bị bạn đã đề xuất (02 món)</div>
+            <table class="items-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Loại Thiết Bị & SLA</th>
+                  <th>Mẫu / Cấu Hình Chi Tiết</th>
+                  <th>Số Lượng</th>
+                  <th>Ngày Cần Nhận</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>1</strong></td>
+                  <td>Laptop <br><span style="font-size:0.75rem; color:var(--gray-600)">SLA: 16h Working day</span></td>
+                  <td><strong>MacBook Pro M3 (16GB RAM / 512GB SSD)</strong></td>
+                  <td><strong style="color:var(--primary)">01</strong></td>
+                  <td>25/08/2026</td>
+                </tr>
+                <tr>
+                  <td><strong>2</strong></td>
+                  <td>Màn hình rời <br><span style="font-size:0.75rem; color:var(--gray-600)">SLA: 8h Working day</span></td>
+                  <td><strong>Dell UltraSharp U2723QE 27 inch 4K</strong></td>
+                  <td><strong style="color:var(--primary)">01</strong></td>
+                  <td>25/08/2026</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <!-- Real-time History Table for Member -->
+            <div class="card-title" style="margin-top:1.5rem">LỊCH SỬ THAO TÁC XỬ LÝ (HISTORY AUDIT LOG)</div>
+            <table class="history-table">
+              <thead>
+                <tr>
+                  <th style="width:140px">Ngày Giờ</th>
+                  <th style="width:160px">Người Thao Tác</th>
+                  <th style="width:140px">Hành Động</th>
+                  <th>Chi Tiết Nguồn & Lý Do</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>21/08/2026 08:30</strong></td>
+                  <td>
+                    <div style="font-weight:700">Nguyễn Văn B</div>
+                    <div style="font-size:0.75rem; color:var(--gray-600)">Line Manager (LM005)</div>
+                  </td>
+                  <td><span class="action-tag tag-delegated">Chuyển Phê Duyệt </span></td>
+                  <td>
+                    <strong>Chuyển giao quyền duyệt cho:</strong> <span style="color:var(--primary); font-weight:700">Trần Thị C (Trưởng Phòng Product & QA)</span><br>
+                    <span style="font-style:italic; color:var(--gray-600)">Lý do: "Trùng lịch họp HĐQT đột xuất đợt duyệt dự án Q3/2026"</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>20/08/2026 09:30</strong></td>
+                  <td>
+                    <div style="font-weight:700">Nguyễn Văn A</div>
+                    <div style="font-size:0.75rem; color:var(--gray-600)">Nhân viên (Member)</div>
+                  </td>
+                  <td><span class="action-tag tag-created">Khởi Tạo Ticket</span></td>
+                  <td>Tạo mới phiếu đề xuất cấp phát thiết bị MacBook Pro M3 + Màn Dell 4K</td>
+                </tr>
+              </tbody>
+            </table>
+
+          </div>
+        </div>
+
+      </div>
+
+      <!-- RIGHT COLUMN: Workflow 5 Steps Progress for Member -->
+      <div class="sidebar-column">
+
+        <div class="card">
+          <div class="card-body">
+            <div class="card-title">TIẾN TRÌNH DUYỆT (5 BƯỚC)</div>
+            <div class="timeline">
+              <!-- Step 1 -->
+              <div class="timeline-step completed">
+                <div class="timeline-icon">1</div>
+                <div class="timeline-content">
+                  <div class="timeline-title">1. Tạo Yêu Cầu</div>
+                  <div class="timeline-time">Nguyễn Văn A • 20/08 09:30</div>
+                </div>
+              </div>
+
+              <!-- Step 2 -->
+              <div class="timeline-step active">
+                <div class="timeline-icon">2</div>
+                <div class="timeline-content">
+                  <div class="timeline-title">2. Phê duyệt Cấp 1</div>
+                  <div class="timeline-time" style="color:#b45309; font-weight:700">Đã chuyển phê duyệt cho Trần Thị C duyệt thay</div>
+                </div>
+              </div>
+
+              <!-- Step 3 -->
+              <div class="timeline-step">
+                <div class="timeline-icon">3</div>
+                <div class="timeline-content">
+                  <div class="timeline-title">3. Phê duyệt Cấp 2</div>
+                  <div class="timeline-time"> IT</div>
+                </div>
+              </div>
+
+              <!-- Step 4 -->
+              <div class="timeline-step">
+                <div class="timeline-icon">4</div>
+                <div class="timeline-content">
+                  <div class="timeline-title">4. Bàn giao thiết bị</div>
+                  <div class="timeline-time">IT Support Specialist</div>
+                </div>
+              </div>
+
+              <!-- Step 5 -->
+              <div class="timeline-step">
+                <div class="timeline-icon">5</div>
+                <div class="timeline-content">
+                  <div class="timeline-title">5. Đã bàn giao (Hoàn thành)</div>
+                  <div class="timeline-time">Chưa hoàn thành</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="btn-group">
+      <a href="screen3_request_list.html" class="btn btn-secondary">Về Danh Sách Yêu Cầu Của Tôi</a>
+      <a href="screen1_create_request.html" class="btn btn-primary">Tạo Yêu Cầu Mới</a>
+    </div>
+
+  </div>
+</body>
+</html>

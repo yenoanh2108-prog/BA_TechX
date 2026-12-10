@@ -1,0 +1,137 @@
+' ==============================================================================
+' PLANTUML SOURCE CODE FOR F3: APPROVE REQUEST C1
+' PROJECT: TECHX EQUIPMENT FULFILLMENT SYSTEM (9 FUNCTIONS MASTER CATALOG)
+' ==============================================================================
+
+' ------------------------------------------------------------------------------
+' 1. PLANTUML SWIMLANE ACTIVITY DIAGRAM (SƠ ĐỒ HOẠT ĐỘNG PHÂN LÀN 2 LÀN)
+' ------------------------------------------------------------------------------
+@startuml F3_Approve_Request_C1_Activity_Diagram
+title SƠ ĐỒ HOẠT ĐỘNG PHÂN LÀN - F3. APPROVE REQUEST C1 (PHÊ DUYỆT CẤP 1)
+
+skinparam ActivityBackgroundColor #FFFFFF
+skinparam ActivityBorderColor #1E293B
+skinparam ActivityFontName Arial
+skinparam ActivityFontSize 12
+skinparam DecisionBackgroundColor #FEF3C7
+skinparam DecisionBorderColor #D97706
+skinparam PartitionBorderColor #64748B
+skinparam PartitionBackgroundColor #F8FAFC
+
+|Người dùng (Actor)|
+start
+:1. Truy cập Màn hình Chi tiết phiếu;
+
+|Hệ thống (TechX System)|
+:2. Kiểm tra Quyền duyệt;
+
+if (Có quyền duyệt?) then (Không)
+  |Hệ thống (TechX System)|
+  :Hiển thị dạng Read-only;
+  |Người dùng (Actor)|
+  :Xem thông tin phiếu (Read-only);
+  stop
+else (Có)
+  |Hệ thống (TechX System)|
+  :3. Kiểm tra Hạn ủy quyền (Profile F9);
+  if (Profile F9 Active & Trong hạn?) then (Không)
+    |Hệ thống (TechX System)|
+    :Vô hiệu hóa nút duyệt & Báo lỗi;
+    |Người dùng (Actor)|
+    :Xem thông báo lỗi;
+    stop
+  else (Có / Direct LM)
+    |Hệ thống (TechX System)|
+    :4. Kiểm tra Trạng thái phiếu;
+    if (Trạng thái == '1. Chờ duyệt C1'?) then (Không)
+      |Hệ thống (TechX System)|
+      :Khóa chức năng & Báo lỗi;
+      |Người dùng (Actor)|
+      :Xem thông báo lỗi;
+      stop
+    else (Đúng)
+      |Hệ thống (TechX System)|
+      :Hiển thị Màn hình Chi tiết + Nút "✓ Phê duyệt C1";
+
+      |Người dùng (Actor)|
+      :5. Nhập Ý kiến phê duyệt (Optional);
+      :6. Bấm "✓ Phê duyệt C1";
+
+      |Hệ thống (TechX System)|
+      :7. Cập nhật Trạng thái phiếu & Ghi Audit Log;
+      :8. Gửi Thông báo & Email;
+      :9. Hiển thị thông báo thành công & Chuyển hướng;
+
+      |Người dùng (Actor)|
+      :Hoàn thành Phê duyệt Cấp 1;
+      stop
+    endif
+  endif
+endif
+@enduml
+
+
+' ------------------------------------------------------------------------------
+' 2. PLANTUML SEQUENCE DIAGRAM (SƠ ĐỒ TRÌNH TỰ TRUY VẤN VÀ DUYỆT)
+' ------------------------------------------------------------------------------
+@startuml F3_Approve_Request_C1_Sequence_Diagram
+autonumber
+title SƠ ĐỒ TRÌNH TỰ - F3. APPROVE REQUEST C1
+
+actor "Line Manager / Delegate" as User #EFF6FF
+participant "Frontend UI\n(scr_step2_lm_approve)" as UI #F8FAFC
+participant "Backend API" as API #FEF3C7
+participant "Auth & F9 Service" as Auth #FEF3C7
+database "Database (SQL)" as DB #FAF5FF
+participant "Notification Service" as Notif #FAF5FF
+actor "IT Manager (Cấp 2)" as IT #D1FAE5
+actor "Requester (Member)" as Member #DBEAFE
+
+== XÁC THỰC QUYỀN & TẢI DỮ LIỆU PHIẾU ==
+User -> UI: Truy cập link ticket #REQ-TECHX-2026-xxx
+UI -> API: GET /api/v1/tickets/{id}
+API -> Auth: Kiểm tra Quyền duyệt (Direct LM?)
+alt Không phải Direct LM
+    Auth -> Auth: Kiểm tra Profile F9 (Active & Trong hạn?)
+end
+
+alt Trường hợp 1: Không có quyền (Read-only)
+    Auth --> API: Result = READ_ONLY
+    API --> UI: HTTP 200 OK (ViewMode = READ_ONLY)
+    UI --> User: Hiển thị giao diện Read-only
+else Trường hợp 2: Profile F9 Hết hạn / Bị gỡ
+    Auth --> API: Result = DELEGATION_EXPIRED
+    API --> UI: HTTP 400 Bad Request ("Profile ủy quyền đã hết hạn")
+    UI --> User: Vô hiệu hóa nút duyệt & Báo lỗi
+else Trường hợp 3: Quyền hợp lệ
+    API -> DB: Query Trạng thái phiếu == '1. Chờ duyệt C1'
+    alt Trạng thái khác '1. Chờ duyệt C1'
+        DB --> API: Status Invalid
+        API --> UI: HTTP 400 Bad Request ("Phiếu đã được xử lý trước đó")
+        UI --> User: Khóa chức năng & Báo lỗi
+    else Trạng thái hợp lệ
+        DB --> API: Ticket Record OK
+        API --> UI: HTTP 200 OK (ViewMode = FULL_ACCESS)
+        UI --> User: Hiển thị Màn hình Chi tiết + Nút "✓ Phê duyệt C1"
+    end
+end
+
+== XỬ LÝ PHÊ DUYỆT & GỬI THÔNG BÁO ==
+User -> UI: Nhập Ý kiến phê duyệt (Optional, max 500 chars)
+User -> UI: Click nút "✓ Phê duyệt C1"
+UI -> API: POST /api/v1/tickets/{id}/approve-c1
+
+API -> DB: UPDATE Status = '2. Chờ duyệt C2' (Pending IT Approval)
+API -> DB: INSERT Audit_Logs (Approver, Role, Timestamp, Remark)
+DB --> API: Success
+
+API -> Notif: Trigger System Notifications & Email (Async)
+par Thông báo IT Manager
+    Notif -> IT: Send Email & In-App: "Có phiếu mới chờ bạn phê duyệt Cấp 2"
+and Thông báo Requester
+    Notif -> Member: Send Email & In-App: "Phiếu đã được Line Manager phê duyệt thành công"
+end
+
+API --> UI: HTTP 200 OK
+UI --> User: Hiển thị Toast "Phê duyệt C1 thành công!" & Redirect
+@enduml

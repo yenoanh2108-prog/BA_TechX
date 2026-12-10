@@ -1,0 +1,65 @@
+@startuml
+'------------------------------------------------------------------
+' PLANTUML SEQUENCE DIAGRAM - UC02: LEVEL 1 REQUEST APPROVAL
+' Dự án: TechX Equipment Fulfillment System (Ver2)
+' Hướng dẫn: Copy toàn bộ mã này dán vào Draw.io (Arrange -> Insert -> Advanced -> PlantUML)
+'------------------------------------------------------------------
+
+autonumber
+actor "Line Manager / Delegate" as Approver
+participant "UI (Web App)" as UI
+participant "Backend Service" as Backend
+database "Database (TechX DB)" as DB
+
+Approver -> UI: 1. Mở màn hình Chi tiết Phiếu chờ duyệt C1
+activate UI
+UI -> Backend: 2. getTicketDetailForApproval(ticketId, userId)
+activate Backend
+Backend -> DB: 3. Query Ticket, OrgChart & Active Delegation Profile (UC05)
+activate DB
+DB --> Backend: 4. Trả về Ticket Data & Auth Status (isAuthorized = true/false)
+deactivate DB
+
+alt Không có quyền duyệt (isAuthorized = false)
+    Backend --> UI: 5. Render Read-only View (Hidden Approve/Reject buttons)
+    UI --> Approver: 6. Hiển thị thông tin phiếu dạng Read-only
+else Có quyền duyệt hợp lệ (isAuthorized = true)
+    Backend --> UI: 7. Render Approval Form (Action Buttons: Approve C1, Reject C1)
+    deactivate Backend
+
+    alt Thao tác 1: Line Manager bấm Phê duyệt C1
+        Approver -> UI: 8a. Nhập ý kiến (Optional) & Bấm "✓ Phê duyệt C1"
+        UI -> Backend: 9a. approveTicketC1(ticketId, comment)
+        activate Backend
+        Backend -> DB: 10a. Validate State = ST_PENDING_LM & Update State -> ST_PENDING_IT
+        activate DB
+        DB --> Backend: 11a. Confirm Updated
+        deactivate DB
+        Backend -> DB: 12a. Ghi vết Audit Log & Queue Notification cho IT Manager & Requester
+        Backend --> UI: 13a. Trả về Phê duyệt Thành công
+        deactivate Backend
+        UI --> Approver: 14a. Hiển thị thông báo Phê duyệt C1 thành công
+
+    else Thao tác 2: Line Manager bấm Từ chối C1
+        Approver -> UI: 8b. Nhập Lý do từ chối & Bấm "✕ Từ chối"
+        UI -> UI: 9b. Validate Lý do từ chối (min 10 ký tự, max 500 ký tự)
+        
+        alt Lý do không hợp lệ (< 10 ký tự)
+            UI --> Approver: 10b. Hiển thị lỗi màu đỏ "Lý do từ chối phải từ 10 đến 500 ký tự"
+        else Lý do hợp lệ (>= 10 ký tự)
+            UI -> Backend: 11b. rejectTicketC1(ticketId, rejectReason)
+            activate Backend
+            Backend -> DB: 12b. Validate State = ST_PENDING_LM & Update State -> ST_REJECTED_LM
+            activate DB
+            DB --> Backend: 13b. Confirm Updated
+            deactivate DB
+            Backend -> DB: 14b. Ghi vết Audit Log & Queue Notification từ chối cho Requester
+            Backend --> UI: 15b. Trả về Từ chối Thành công
+            deactivate Backend
+            UI --> Approver: 16b. Hiển thị thông báo Từ chối phiếu hoàn tất
+        end
+    end
+end
+deactivate UI
+
+@enduml

@@ -1,0 +1,69 @@
+' ==============================================================================
+' PLANTUML ACTIVITY DIAGRAM FOR F9: SETUP APPROVAL DELEGATION PROFILE
+' PROJECT: TECHX EQUIPMENT FULFILLMENT SYSTEM
+' ACTOR: LINE MANAGER (LM)
+' ==============================================================================
+
+@startuml F9_Setup_Approval_Delegation_Profile_Activity_Diagram
+title SƠ ĐỒ HOẠT ĐỘNG PHÂN LÀN - F9. CẤU HÌNH ỦY QUYỀN PHÊ DUYỆT (SETUP DELEGATION PROFILE)
+
+skinparam ActivityBackgroundColor #FFFFFF
+skinparam ActivityBorderColor #1E293B
+skinparam ActivityFontName Arial
+skinparam ActivityFontSize 12
+skinparam DecisionBackgroundColor #FEF3C7
+skinparam DecisionBorderColor #D97706
+skinparam PartitionBorderColor #64748B
+skinparam PartitionBackgroundColor #F8FAFC
+
+|Line Manager (Actor)|
+start
+:1. Truy cập Màn hình Cấu hình Ủy quyền;
+
+|Hệ thống (TechX System)|
+:2. Tải Form Cấu hình & Danh sách Delegate gợi ý;
+
+|Line Manager (Actor)|
+:3. Chọn "Từ ngày" và "Đến ngày";
+:4. Chọn Người được ủy quyền (Delegate);
+:5. Chọn Lý do ủy quyền (Công tác / Nghỉ phép / Khác);
+if (Chọn lý do "Khác"?) then (Có)
+  :Nhập Giải trình chi tiết;
+endif
+:6. Bấm "Xác nhận ủy quyền";
+
+|Hệ thống (TechX System)|
+:7. Kiểm tra Điều kiện Ràng buộc;
+
+if (Tự ủy quyền cho chính mình?) then (Có)
+  :Báo lỗi "Không thể tự ủy quyền cho chính mình";
+  |Line Manager (Actor)|
+  :Xem thông báo lỗi;
+  stop
+else (Không)
+  |Hệ thống (TechX System)|
+  if (Từ ngày >= Today & Đến ngày >= Từ ngày?) then (Không)
+    :Báo lỗi "Khoảng thời gian ủy quyền không hợp lệ";
+    |Line Manager (Actor)|
+    :Xem thông báo lỗi;
+    stop
+  else (Hợp lệ)
+    |Hệ thống (TechX System)|
+    if (Lý do Khác & Giải trình < 10 ký tự?) then (Vi phạm)
+      :Báo lỗi "Vui lòng nhập giải trình tối thiểu 10 ký tự";
+      |Line Manager (Actor)|
+      :Xem thông báo lỗi;
+      stop
+    else (Đạt yêu cầu)
+      |Hệ thống (TechX System)|
+      :8. Lưu Profile Ủy quyền (Trạng thái Active / Scheduled);
+      :9. Gửi Thông báo & Email cho Delegate & Line Manager;
+      :10. Hiển thị thông báo thành công & Tải lại danh sách;
+
+      |Line Manager (Actor)|
+      :Hoàn thành Cấu hình Ủy quyền;
+      stop
+    endif
+  endif
+endif
+@enduml

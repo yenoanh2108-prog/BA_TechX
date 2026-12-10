@@ -1,0 +1,41 @@
+@startuml
+'------------------------------------------------------------------
+' PLANTUML ACTIVITY DIAGRAM (TỐI GIẢN - ÍT Ô) - UC01: SUBMIT REQUEST
+' Dự án: TechX Equipment Fulfillment System (Ver2)
+' Hướng dẫn: Copy toàn bộ mã này dán vào Draw.io (Arrange -> Insert -> Advanced -> PlantUML)
+'------------------------------------------------------------------
+
+skinparam ActivityFontSize 12
+skinparam ActivityBorderColor #0052CC
+skinparam ActivityBackgroundColor #F4F5F7
+skinparam SwimlaneBorderColor #A5ADBA
+skinparam SwimlaneTitleFontSize 13
+skinparam SwimlaneTitleFontAttribute bold
+
+|#EAE6FF| Người dùng (Member) |
+|#DEEBFF| Hệ thống (TechX System) |
+
+|Người dùng (Member)|
+start
+:Mở Form tạo mới yêu cầu cấp phát thiết bị;
+
+|Hệ thống (TechX System)|
+:Nạp tự động thông tin Nhân viên & Số lượng tồn kho;
+
+|Người dùng (Member)|
+:Chọn mẫu thiết bị, ngày nhận & nhập lý do xin cấp;
+:Bấm nút "Gửi Yêu Cầu Cấp Phát";
+
+|Hệ thống (TechX System)|
+if (Dữ liệu nhập hợp lệ? (Tồn kho, ngày cần, lý do 10-500 ký tự)) then (Không hợp lệ)
+  :Hiển thị thông báo lỗi màu đỏ trên Form;
+  stop
+else (Hợp lệ)
+  :Sinh Mã phiếu tự động REQYYYYMMDDxxxx;\n:Lưu phiếu trạng thái "1. Chờ duyệt Cấp 1";\n:Ghi Audit Log & Gửi thông báo cho Line Manager;
+  
+  |Người dùng (Member)|
+  :Chuyển sang màn hình Gửi yêu cầu thành công;
+  stop
+endif
+
+@enduml

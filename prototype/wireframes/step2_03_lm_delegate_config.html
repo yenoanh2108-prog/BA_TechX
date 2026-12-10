@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechX - Cấu Hình Ủy Quyền Phê Duyệt (Line Manager)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-light: #eff6ff;
+      --success: #10b981;
+      --success-hover: #059669;
+      --warning: #d97706;
+      --danger: #ef4444;
+      --dark: #0f172a;
+      --gray-800: #1e293b;
+      --gray-600: #475569;
+      --gray-400: #94a3b8;
+      --gray-200: #e2e8f0;
+      --gray-100: #f8fafc;
+      --white: #ffffff;
+      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+      --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+      --radius: 10px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
+
+    body {
+      background: #f1f5f9;
+      color: var(--dark);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 60px;
+    }
+
+    /* Header / Navbar */
+    .navbar {
+      background: var(--white);
+      border-bottom: 1px solid var(--gray-200);
+      padding: 0.875rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--gray-800);
+    }
+
+    .brand-logo {
+      width: 34px; height: 34px;
+      background: var(--primary);
+      color: white; border-radius: 8px;
+      display: grid; place-items: center; font-weight: 800; font-size: 0.9rem;
+    }
+
+    .user-profile-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--primary-light);
+      border: 1px solid #bfdbfe;
+      padding: 6px 14px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .user-avatar {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: white;
+      display: grid; place-items: center;
+      font-weight: 700; font-size: 0.75rem;
+    }
+
+    /* Container Layout */
+    .main-container {
+      max-width: 1000px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      width: 100%;
+    }
+
+    .page-header {
+      margin-bottom: 1.5rem;
+    }
+
+    .page-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--gray-800);
+    }
+
+    .page-subtitle {
+      font-size: 0.875rem;
+      color: var(--gray-600);
+      margin-top: 4px;
+    }
+
+    /* Card */
+    .card {
+      background: var(--white);
+      border-radius: var(--radius);
+      border: 1px solid var(--gray-200);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-section-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--gray-800);
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--gray-200);
+    }
+
+    /* Form Components */
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--gray-800);
+      margin-bottom: 8px;
+    }
+
+    .form-label .required {
+      color: var(--danger);
+      margin-left: 2px;
+    }
+
+    .form-control, .form-select {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid var(--gray-400);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      outline: none;
+      transition: all 0.2s;
+      background: var(--white);
+    }
+
+    .form-control:focus, .form-select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    /* Radio Tick Option Cards */
+    .radio-tick-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .radio-tick-card {
+      display: flex;
+      align-items: flex-start;
+      padding: 14px;
+      border: 1.5px solid var(--gray-200);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      background: var(--white);
+    }
+
+    .radio-tick-card:hover {
+      border-color: #93c5fd;
+      background: #f8fafc;
+    }
+
+    .radio-tick-card.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .radio-tick-card input[type="radio"] {
+      width: 16px; height: 16px;
+      accent-color: var(--primary);
+      margin-right: 10px;
+      margin-top: 2px;
+      cursor: pointer;
+    }
+
+    .radio-tick-content {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .radio-tick-title {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--gray-800);
+    }
+
+    .radio-tick-desc {
+      font-size: 0.78rem;
+      color: var(--gray-600);
+      margin-top: 4px;
+      line-height: 1.3;
+    }
+
+    /* Conditional Textarea Box */
+    .conditional-textarea-box {
+      margin-top: 12px;
+      display: none;
+    }
+
+    .conditional-textarea-box.active {
+      display: block;
+      animation: fadeIn 0.2s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Delegate User Cards */
+    .delegate-option-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .delegate-user-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      border: 1.5px solid var(--gray-200);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+      background: var(--white);
+    }
+
+    .delegate-user-card:hover {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .delegate-user-card input[type="radio"] {
+      accent-color: var(--primary);
+      width: 16px; height: 16px;
+      margin-right: 12px;
+    }
+
+    .delegate-user-info {
+      display: flex;
+      align-items: center;
+    }
+
+    .user-avatar-circle {
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      background: #e0e7ff;
+      color: #3730a3;
+      font-weight: 700;
+      display: grid; place-items: center;
+      font-size: 0.8rem;
+      margin-right: 12px;
+    }
+
+    .user-text-name {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--gray-800);
+    }
+
+    .user-text-role {
+      font-size: 0.78rem;
+      color: var(--gray-600);
+      margin-top: 2px;
+    }
+
+    .status-badge-active {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #d1fae5;
+      color: #047857;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 50px;
+    }
+
+    .status-badge-active::before {
+      content: '';
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: #10b981;
+    }
+
+    /* Action Buttons */
+    .btn-action-group {
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+      margin-top: 2rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--gray-200);
+    }
+
+    .btn {
+      padding: 10px 22px;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--white);
+      border: 1px solid var(--gray-400);
+      color: var(--gray-800);
+    }
+
+    .btn-secondary:hover {
+      background: var(--gray-100);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="brand">
+      <div class="brand-logo">TX</div>
+      <span>TechX Workspace</span>
+    </div>
+    <div class="user-profile-pill">
+      <div class="user-avatar">LM</div>
+      <div>
+        <div style="color: var(--gray-800);">LM005 - Nguyễn Văn B</div>
+        <div style="font-size: 0.75rem; color: var(--gray-600); font-weight: 500;">Engineering Manager</div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Container -->
+  <div class="main-container">
+    
+    <div class="page-header">
+      <h1 class="page-title">Thiết Lập Ủy Quyền Phê Duyệt (Line Manager)</h1>
+      <p class="page-subtitle">Cấu hình người duyệt thay thế trong thời gian đi công tác hoặc nghỉ phép</p>
+    </div>
+
+    <!-- Main Card Form -->
+    <div class="card">
+      
+      <div class="card-section-title">
+        Thông Tin Cấu Hình Ủy Quyền
+      </div>
+
+      <form id="delegateForm" onsubmit="handleFormSubmit(event)">
+
+        <!-- 1. Date Range -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem;" class="form-group">
+          <div>
+            <label class="form-label">Thời gian ủy quyền từ ngày <span class="required">*</span></label>
+            <input type="date" class="form-control" id="startDate" value="2026-09-08" required>
+          </div>
+          <div>
+            <label class="form-label">Đến hết ngày <span class="required">*</span></label>
+            <input type="date" class="form-control" id="endDate" value="2026-09-15" required>
+          </div>
+        </div>
+
+        <!-- 2. Select Candidate -->
+        <div class="form-group">
+          <label class="form-label">Chọn Người duyệt thay thế (Delegate) <span class="required">*</span></label>
+          <p style="font-size: 0.8rem; color: var(--gray-600); margin-bottom: 10px;">
+            Danh sách nhân sự hợp lệ theo sơ đồ tổ chức (Phó phòng, LM2 đồng cấp, Director) đang ở trạng thái Active:
+          </p>
+
+          <div class="delegate-option-list">
+            
+            <!-- Candidate 1: Deputy Manager -->
+            <label class="delegate-user-card">
+              <div class="delegate-user-info">
+                <input type="radio" name="selectedDelegate" value="DEP001" checked>
+                <div class="user-avatar-circle">LH</div>
+                <div>
+                  <div class="user-text-name">Lê Văn Hùng (DEP001)</div>
+                  <div class="user-text-role">Phó phòng Software Engineering</div>
+                </div>
+              </div>
+              <span class="status-badge-active">Active</span>
+            </label>
+
+            <!-- Candidate 2: Peer LM2 -->
+            <label class="delegate-user-card">
+              <div class="delegate-user-info">
+                <input type="radio" name="selectedDelegate" value="LM002">
+                <div class="user-avatar-circle">LM</div>
+                <div>
+                  <div class="user-text-name">Lê Thi Mai (LM002)</div>
+                  <div class="user-text-role">Head of Product Management (LM2 Đồng cấp)</div>
+                </div>
+              </div>
+              <span class="status-badge-active">Active</span>
+            </label>
+
+            <!-- Candidate 3: Director -->
+            <label class="delegate-user-card">
+              <div class="delegate-user-info">
+                <input type="radio" name="selectedDelegate" value="EMP1003">
+                <div class="user-avatar-circle" style="background: #fae8ff; color: #6b21a8;">PN</div>
+                <div>
+                  <div class="user-text-name">Phạm Hoàng Nam (EMP1003)</div>
+                  <div class="user-text-role">Director of Product &amp; Engineering (Sếp trực tiếp)</div>
+                </div>
+              </div>
+              <span class="status-badge-active">Active</span>
+            </label>
+
+          </div>
+        </div>
+
+        <!-- 3. Delegation Reason (Radio Tick Options) -->
+        <div class="form-group">
+          <label class="form-label">Lý do ủy quyền (Đánh dấu chọn) <span class="required">*</span></label>
+          
+          <div class="radio-tick-group">
+
+            <!-- Option 1: Business Trip -->
+            <label class="radio-tick-card selected" id="cardReasonTrip" onclick="selectReasonCard('trip')">
+              <input type="radio" name="delegationReason" id="reasonTrip" value="Business Trip" checked onchange="toggleReasonTextarea()">
+              <div class="radio-tick-content">
+                <div class="radio-tick-title">Đi công tác (Business Trip)</div>
+                <div class="radio-tick-desc">Ủy quyền trong thời gian đi công tác</div>
+              </div>
+            </label>
+
+            <!-- Option 2: On Leave -->
+            <label class="radio-tick-card" id="cardReasonLeave" onclick="selectReasonCard('leave')">
+              <input type="radio" name="delegationReason" id="reasonLeave" value="On Leave" onchange="toggleReasonTextarea()">
+              <div class="radio-tick-content">
+                <div class="radio-tick-title">Nghỉ phép (On Leave)</div>
+                <div class="radio-tick-desc">Ủy quyền trong thời gian nghỉ phép</div>
+              </div>
+            </label>
+
+            <!-- Option 3: Other -->
+            <label class="radio-tick-card" id="cardReasonOther" onclick="selectReasonCard('other')">
+              <input type="radio" name="delegationReason" id="reasonOther" value="Other" onchange="toggleReasonTextarea()">
+              <div class="radio-tick-content">
+                <div class="radio-tick-title">Khác (Other)</div>
+                <div class="radio-tick-desc">Lý do đặc thù khác (cần nhập chi tiết)</div>
+              </div>
+            </label>
+
+          </div>
+
+          <!-- Conditional Textarea Box (BR09.3: Min 10 - Max 500 chars) -->
+          <div class="conditional-textarea-box" id="otherReasonBox">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top: 10px;">
+              <label class="form-label" style="margin:0">Diễn giải lý do chi tiết (BR09.3) <span class="required">*</span></label>
+              <span style="font-size:0.8rem; color:var(--gray-600);"><span id="charCount">0</span>/500 ký tự</span>
+            </div>
+            <textarea class="form-control" id="otherReasonText" rows="3" minlength="10" maxlength="500" oninput="updateReasonCharCount()" placeholder="Nhập diễn giải lý do cụ thể (tối thiểu 10 ký tự, tối đa 500 ký tự)..." style="margin-top:6px"></textarea>
+            <div id="reasonLenError" style="color:var(--danger); font-size:0.8rem; font-weight:700; margin-top:4px; display:none;">
+              * Diễn giải lý do không hợp lệ! Vui lòng nhập từ 10 đến 500 ký tự (hiện tại: <span id="currentReasonLen">0</span> ký tự).
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="btn-action-group">
+          <button type="button" class="btn btn-secondary" onclick="window.location.href='step2_02_lm_approve_detail.html'">Hủy bỏ</button>
+          <button type="submit" class="btn btn-primary">Xác nhận ủy quyền</button>
+        </div>
+
+      </form>
+
+    </div>
+
+  </div>
+
+  <script>
+    function updateReasonCharCount() {
+      const isOther = document.getElementById('reasonOther').checked;
+      if (!isOther) return true;
+
+      const val = document.getElementById('otherReasonText').value.trim();
+      const len = val.length;
+      document.getElementById('charCount').innerText = len;
+
+      const errorMsg = document.getElementById('reasonLenError');
+      const currentReasonLen = document.getElementById('currentReasonLen');
+
+      if (len < 10 || len > 500) {
+        errorMsg.style.display = 'block';
+        currentReasonLen.innerText = len;
+        document.getElementById('otherReasonText').style.borderColor = 'var(--danger)';
+        return false;
+      } else {
+        errorMsg.style.display = 'none';
+        document.getElementById('otherReasonText').style.borderColor = 'var(--gray-400)';
+        return true;
+      }
+    }
+
+    function toggleReasonTextarea() {
+      const isOther = document.getElementById('reasonOther').checked;
+      const box = document.getElementById('otherReasonBox');
+      const text = document.getElementById('otherReasonText');
+
+      if (isOther) {
+        box.classList.add('active');
+        text.required = true;
+        updateReasonCharCount();
+      } else {
+        box.classList.remove('active');
+        text.required = false;
+        text.value = '';
+        document.getElementById('reasonLenError').style.display = 'none';
+        document.getElementById('otherReasonText').style.borderColor = 'var(--gray-400)';
+      }
+    }
+
+    function selectReasonCard(type) {
+      document.getElementById('cardReasonTrip').classList.remove('selected');
+      document.getElementById('cardReasonLeave').classList.remove('selected');
+      document.getElementById('cardReasonOther').classList.remove('selected');
+
+      if (type === 'trip') {
+        document.getElementById('reasonTrip').checked = true;
+        document.getElementById('cardReasonTrip').classList.add('selected');
+      } else if (type === 'leave') {
+        document.getElementById('reasonLeave').checked = true;
+        document.getElementById('cardReasonLeave').classList.add('selected');
+      } else if (type === 'other') {
+        document.getElementById('reasonOther').checked = true;
+        document.getElementById('cardReasonOther').classList.add('selected');
+      }
+      toggleReasonTextarea();
+    }
+
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      const reasonVal = document.querySelector('input[name="delegationReason"]:checked').value;
+      const delegateVal = document.querySelector('input[name="selectedDelegate"]:checked').value;
+      
+      // BR09.3 Length Constraint Validation
+      if (reasonVal === 'Other' && !updateReasonCharCount()) {
+        alert('Diễn giải lý do chi tiết không hợp lệ! Vui lòng nhập độ dài từ 10 đến 500 ký tự (BR09.3).');
+        document.getElementById('otherReasonText').focus();
+        return;
+      }
+
+      let msg = "CẤU HÌNH ỦY QUYỀN THÀNH CÔNG!\n\n";
+      msg += "- Người duyệt thay thế (Delegate): " + delegateVal + "\n";
+      msg += "- Lý do ủy quyền: " + reasonVal + "\n";
+      if (reasonVal === 'Other') {
+        msg += "- Diễn giải chi tiết: " + document.getElementById('otherReasonText').value + "\n";
+      }
+      msg += "\nHệ thống đã lưu thông tin và quay về trang Chi Tiết Phê Duyệt!";
+      alert(msg);
+      window.location.href = 'step2_02_lm_approve_detail.html';
+    }
+  </script>
+
+</body>
+</html>

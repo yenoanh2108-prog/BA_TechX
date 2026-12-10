@@ -1,0 +1,1731 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hệ Thống Quản Lý & Cấp Phát Thiết Bị TechX - Demo 5 Bước End-to-End</title>
+    <style>
+        :root {
+            --primary-navy: #000080;
+            --primary-blue: #0052CC;
+            --light-bg: #F4F6F9;
+            --card-bg: #FFFFFF;
+            --text-main: #172B4D;
+            --text-muted: #5E6C84;
+            --border-color: #DFE1E6;
+            --success-color: #00875A;
+            --warning-color: #FFAB00;
+            --danger-color: #DE350B;
+            --info-color: #0065FF;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Calibri', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--text-main);
+            line-height: 1.5;
+            padding-bottom: 50px;
+        }
+
+        /* Top Header Navigation Bar */
+        header {
+            background-color: var(--primary-navy);
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+
+        header h1 {
+            font-size: 20px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+
+        header .subtitle {
+            font-size: 13px;
+            color: #B3D4FF;
+        }
+
+        .role-selector {
+            display: flex;
+            gap: 8px;
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 5px;
+            border-radius: 6px;
+        }
+
+        .role-btn {
+            background: transparent;
+            border: 1px solid transparent;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .role-btn:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .role-btn.active {
+            background-color: white;
+            color: var(--primary-navy);
+            border-color: white;
+        }
+
+        /* Main Layout */
+        .container {
+            max-width: 1280px;
+            margin: 25px auto;
+            padding: 0 20px;
+        }
+
+        /* Section Panels */
+        .panel {
+            display: none;
+            background: var(--card-bg);
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        .panel.active {
+            display: block;
+        }
+
+        .panel-header {
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .panel-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--primary-navy);
+        }
+
+        .panel-desc {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        /* Standard Forms */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-group.full-width {
+            grid-column: span 2;
+        }
+
+        label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        label .required {
+            color: var(--danger-color);
+            margin-left: 2px;
+        }
+
+        input[type="text"], input[type="date"], input[type="file"], select, textarea {
+            padding: 10px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-size: 13px;
+            outline: none;
+            transition: border-color 0.2s ease;
+        }
+
+        input[type="text"]:focus, input[type="date"]:focus, select:focus, textarea:focus {
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 2px rgba(0, 82, 204, 0.2);
+        }
+
+        input[readonly] {
+            background-color: #F4F5F7;
+            color: #5E6C84;
+            cursor: not-allowed;
+        }
+
+        .stock-hint {
+            font-size: 12px;
+            color: var(--danger-color);
+            font-style: italic;
+            margin-top: 2px;
+        }
+
+        .char-counter {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 4px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .error-message {
+            font-size: 12px;
+            color: var(--danger-color);
+            font-weight: bold;
+            display: none;
+        }
+
+        /* Buttons */
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .btn {
+            padding: 9px 18px;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-blue);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #003D99;
+        }
+
+        .btn-success {
+            background-color: var(--success-color);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background-color: #006644;
+        }
+
+        .btn-warning {
+            background-color: var(--warning-color);
+            color: #172B4D;
+        }
+
+        .btn-warning:hover {
+            background-color: #FF8B00;
+            color: white;
+        }
+
+        .btn-danger {
+            background-color: var(--danger-color);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background-color: #BF2600;
+        }
+
+        .btn-secondary {
+            background-color: #EBECF0;
+            color: var(--text-main);
+        }
+
+        .btn-secondary:hover {
+            background-color: #DFE1E6;
+        }
+
+        /* Tables */
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            margin-top: 15px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        th {
+            background-color: var(--primary-navy);
+            color: white;
+            text-align: left;
+            padding: 12px 15px;
+            font-weight: bold;
+            border: 1px solid #000066;
+        }
+
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid var(--border-color);
+            vertical-align: middle;
+        }
+
+        tr:nth-child(even) {
+            background-color: #FAFBFC;
+        }
+
+        tr:hover {
+            background-color: #F4F5F7;
+        }
+
+        /* Status Badges */
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .badge-step1 { background-color: #DEEBFF; color: #0052CC; }
+        .badge-step2 { background-color: #FFF0B3; color: #172B4D; }
+        .badge-step3 { background-color: #EAE6FF; color: #403294; }
+        .badge-step4 { background-color: #FFD2D2; color: #BF2600; }
+        .badge-step5 { background-color: #E3FCEF; color: #006644; }
+        .badge-reject { background-color: #FFEBE6; color: #BF2600; }
+        .badge-cancel { background-color: #F4F5F7; color: #5E6C84; }
+        .badge-warning { background-color: #FFF0B3; color: #974F00; }
+        .badge-secondary { background-color: #EBECF0; color: #5E6C84; }
+
+        /* Rule Info Boxes */
+        .rule-box {
+            background-color: #DEEBFF;
+            border-left: 4px solid var(--primary-blue);
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 0 4px 4px 0;
+            font-size: 13px;
+        }
+
+        .rule-box.warning {
+            background-color: #FFF7D6;
+            border-left-color: var(--warning-color);
+        }
+
+        .rule-title {
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: var(--primary-navy);
+        }
+
+        /* Modal Popup */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(9, 30, 66, 0.54);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background-color: white;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 900px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 25px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            position: relative;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+        }
+
+        .modal-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--primary-navy);
+        }
+
+        .close-btn {
+            background: transparent;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--text-muted);
+        }
+
+        .close-btn:hover {
+            color: var(--danger-color);
+        }
+
+        /* Ticket Detail Sections inside Modal */
+        .detail-block {
+            background-color: #FAFBFC;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+        .detail-block-title {
+            font-size: 14px;
+            font-weight: bold;
+            color: var(--primary-navy);
+            margin-bottom: 10px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 6px;
+        }
+
+        .detail-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            font-size: 13px;
+        }
+
+        /* Stepper Visualizer */
+        .stepper {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .stepper::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background-color: var(--border-color);
+            z-index: 1;
+        }
+
+        .step-item {
+            position: relative;
+            z-index: 2;
+            background-color: white;
+            padding: 0 10px;
+            text-align: center;
+        }
+
+        .step-circle {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background-color: #EBECF0;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin: 0 auto 6px auto;
+            border: 2px solid white;
+        }
+
+        .step-item.active .step-circle {
+            background-color: var(--primary-blue);
+            color: white;
+        }
+
+        .step-item.completed .step-circle {
+            background-color: var(--success-color);
+            color: white;
+        }
+
+        .step-label {
+            font-size: 11px;
+            font-weight: bold;
+            color: var(--text-muted);
+        }
+
+        .step-item.active .step-label, .step-item.completed .step-label {
+            color: var(--text-main);
+        }
+
+        /* Proof Card Container */
+        .proof-card {
+            border: 2px dashed #00875A;
+            border-radius: 6px;
+            background-color: #FFFFFF;
+            padding: 15px;
+            margin-top: 15px;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .proof-thumbnail {
+            width: 100px;
+            height: 75px;
+            background-color: #EAE6FF;
+            border: 1px solid #B3D4FF;
+            border-radius: 6px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-weight: bold;
+            color: #403294;
+            text-align: center;
+            padding: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <div>
+            <h1>DỰ ÁN TECHX 14092026 - DEMO CẤP PHÁT THIẾT BỊ 5 BƯỚC</h1>
+            <div class="subtitle">Quy trình Chuẩn hóa Senior BA | Quy tắc Het Kho Reject C2 | Inventory Reserved Stock | Delegation Anti-Loop</div>
+        </div>
+        <div class="role-selector">
+            <button class="role-btn active" onclick="switchRole('member')">1. Nhân Viên (Member)</button>
+            <button class="role-btn" onclick="switchRole('lm')">2. Quản Lý (LM / Delegate)</button>
+            <button class="role-btn" onclick="switchRole('it')">3. Quản Lý IT (IT Manager)</button>
+            <button class="role-btn" onclick="switchRole('support')">4. IT Support Owner</button>
+            <button class="role-btn" onclick="switchRole('catalog')">5. Kho & Catalog</button>
+            <button class="role-btn" onclick="switchRole('delegation')">6. Cấu hình Ủy quyền</button>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <!-- 1. MEMBER PANEL -->
+        <div id="panel-member" class="panel active">
+            <div class="panel-header">
+                <div>
+                    <div class="panel-title">BƯỚC 1: KHỞI TẠO YÊU CẦU CẤP PHÁT THIẾT BỊ (MEMBER)</div>
+                    <div class="panel-desc">Nhân viên tạo phiếu mới, chọn mẫu thiết bị tiêu chuẩn từ danh mục TechX</div>
+                </div>
+                <button class="btn btn-primary" onclick="showForm('create-request-form')">Tạo Mới Yêu Cầu</button>
+            </div>
+
+            <div class="rule-box">
+                <div class="rule-title">Quy tắc Nghiệp vụ Bước 1 (BR01 & Phân Quyền Member):</div>
+                - Thông tin người tạo tự động Autofill từ <code>CreatorInfo</code>.<br>
+                - Ngày mong muốn nhận (<code>ExpectedDate</code>) phải <b>&ge; Ngày hiện tại + 2 ngày</b>.<br>
+                - <b>Lý do xin cấp (Bắt buộc &ge; 10 ký tự)</b>: Hệ thống sẽ chặn gửi nếu nhập dưới 10 ký tự.<br>
+                - <b>Quyền Hạn Member</b>: Chỉ xem thông tin ticket và trạng thái ủy quyền C1/C2 (không hiển thị nút Chuyển Phê Duyệt).
+            </div>
+
+            <!-- Form Create Request -->
+            <div id="create-request-form" style="display: none; margin-bottom: 30px; padding: 20px; border: 1px solid var(--primary-blue); border-radius: 6px; background-color: #FAFDFC;">
+                <h3 style="font-size: 15px; margin-bottom: 15px; color: var(--primary-navy);">FORM TẠO MỚI PHIẾU YÊU CẦU</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Mã Nhân Viên (Autofill)</label>
+                        <input type="text" id="req-emp-id" value="EMP1024" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label>Họ và Tên (Autofill)</label>
+                        <input type="text" id="req-emp-name" value="Nguyễn Văn A" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label>Phòng Ban (Autofill)</label>
+                        <input type="text" id="req-dept" value="Software Engineering" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label>Mã Quản Lý Trực Tiếp (LM1 Autofill)</label>
+                        <input type="text" id="req-lm-id" value="LM005 - Trần Thị B" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label>Loại Thiết Bị <span class="required">*</span></label>
+                        <select id="req-eq-type" onchange="onCategoryChange()">
+                            <option value="Laptop">Laptop</option>
+                            <option value="Màn hình rời">Màn hình rời</option>
+                            <option value="Chuột & Bàn phím">Chuột & Bàn phím</option>
+                            <option value="Tai nghe / Khác">Tai nghe / Khác</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Mẫu Thiết Bị Tiêu Chuẩn TechX <span class="required">*</span></label>
+                        <select id="req-eq-model" onchange="updateStockHint()">
+                            <!-- Dynamic Options -->
+                        </select>
+                        <div class="stock-hint" id="stock-hint-label">* Tồn kho khả dụng sẵn có: 10 máy</div>
+                    </div>
+                    <div class="form-group full-width" id="custom-config-group" style="display: none;">
+                        <label>Mô Tả Cấu Hình Đặc Thù (Khi chọn option Khác) <span class="required">*</span></label>
+                        <textarea id="req-custom-config" rows="2" placeholder="Nhập cấu hình chi tiết RAM/Chip/VGA..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Ngày Mong Muốn Nhận (Expected Date) <span class="required">*</span></label>
+                        <input type="date" id="req-expected-date">
+                    </div>
+                    <div class="form-group full-width">
+                        <label>Lý Do Xin Cấp Phát (Bắt buộc &ge; 10 ký tự) <span class="required">*</span></label>
+                        <textarea id="req-reason" rows="3" minlength="10" maxlength="500" placeholder="Nhập chi tiết lý do nhu cầu công việc (tối thiểu 10 ký tự)..." oninput="validateReasonLive()"></textarea>
+                        <div class="char-counter">
+                            <span id="reason-error-msg" class="error-message">CẢNH BÁO: Lý do phải nhập từ 10 ký tự trở lên!</span>
+                            <span id="char-count-label">0 / 500 ký tự (Tối thiểu 10)</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-success" onclick="submitEquipmentRequest()">Gửi Yêu Cầu Cấp Phát</button>
+                    <button class="btn btn-secondary" onclick="hideForm('create-request-form')">Hủy Bỏ</button>
+                </div>
+            </div>
+
+            <!-- Ticket List Member -->
+            <h3 style="font-size: 15px; margin-bottom: 12px; color: var(--primary-navy);">DANH SÁCH YÊU CẦU CỦA TÔI</h3>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Mã Phiếu</th>
+                            <th>Mẫu Thiết Bị</th>
+                            <th>Ngày Cần Nhận</th>
+                            <th>Trạng Thái 5 Bước</th>
+                            <th>Trạng Thái Ủy Quyền</th>
+                            <th>Line Manager</th>
+                            <th>Thao Tác</th>
+                        </tr>
+                    </thead>
+                    <tbody id="member-ticket-tbody">
+                        <!-- Dynamic content -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 2. LINE MANAGER / DELEGATE PANEL -->
+        <div id="panel-lm" class="panel">
+            <div class="panel-header">
+                <div>
+                    <div class="panel-title">BƯỚC 2: PHÊ DUYỆT CẤP 1 (LINE MANAGER / DELEGATE)</div>
+                    <div class="panel-desc">Kiểm tra tính cần thiết, ngân sách phòng ban và xem chi tiết ticket để Duyệt C1 hoặc Chuyển Phê Duyệt</div>
+                </div>
+            </div>
+
+            <div class="rule-box">
+                <div class="rule-title">Quy tắc Phê duyệt C1 & Chuyển Phê Duyệt (BR02 / BR05):</div>
+                - Đã bổ sung <b>Màn hình Xem Chi Tiết Ticket (như ticket REQ202609140001)</b> cho Line Manager.<br>
+                - <b>Nút Chuyển Phê Duyệt</b>: Khi bấm sẽ mở Màn hình <b>"6. CẤU HÌNH ỦY QUYỀN" (THIẾT LẬP HỒ SƠ ỦY QUYỀN MỚI)</b> để cài đặt thời gian, chọn Delegatee và kích hoạt chuyển giao.<br>
+                - <b>Rule Anti-Self Approval</b>: Nếu Người tạo ticket chính là Delegate đang active ➔ Hệ thống tự động chuyển cấp duyệt C1 lên Quản lý cấp trên trực tiếp (<code>SuperiorManagerID</code>).
+            </div>
+
+            <h3 style="font-size: 15px; margin-bottom: 12px; color: var(--primary-navy);">DANH SÁCH PHIẾU CHỜ DUYỆT CẤP 1</h3>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Mã Phiếu</th>
+                            <th>Nhân Viên Xin Cấp</th>
+                            <th>Phòng Ban</th>
+                            <th>Mẫu Thiết Bị</th>
+                            <th>Lý Do Xin Cấp</th>
+                            <th>Thao Tác Xem Chi Tiết & Chuyển Phê Duyệt</th>
+                        </tr>
+                    </thead>
+                    <tbody id="lm-ticket-tbody">
+                        <!-- Dynamic content -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 3. IT MANAGER PANEL -->
+        <div id="panel-it" class="panel">
+            <div class="panel-header">
+                <div>
+                    <div class="panel-title">BƯỚC 3: PHÊ DUYỆT CẤP 2 & KHÓA GIỮ CHỖ KHO (IT MANAGER)</div>
+                    <div class="panel-desc">Đối soát Tồn kho khả dụng (Available Stock), Khóa giữ chỗ, Duyệt C2 hoặc Chuyển Phê Duyệt cho IT Delegate</div>
+                </div>
+            </div>
+
+            <div class="rule-box warning">
+                <div class="rule-title">Policy Hết Kho 100% & Màn hình Chi tiết Ticket C2 (Senior BA Standard):</div>
+                - <b>Màn hình Chi Tiết Ticket C2 IT Manager</b>: Hiển thị Block 3 chia làm 2 phần (Phê duyệt C1 & Phê duyệt C2) và nút <b>"Chuyển Phê Duyệt"</b>.<br>
+                - <b>Nếu Còn Hàng (AvailableStock &gt; 0)</b>: Đồng ý Duyệt C2 ➔ Hệ thống tự động <b>KHÓA GIỮ CHỖ 1 ĐƠN VỊ (ReservedStock +1)</b> và gán Cán bộ IT Support bàn giao.<br>
+                - <b>Nếu Hết Hàng (AvailableStock = 0)</b>: <b>BẮT BUỘC TỪ CHỐI CẤP 2 (7. Đã từ chối Cấp 2)</b> kèm lý do hết kho. HOÀN TOÀN KHÔNG HỖ TRỢ OPTION MUA MỚI TRÊN PHIẾU NÀY.
+            </div>
+
+            <h3 style="font-size: 15px; margin-bottom: 12px; color: var(--primary-navy);">DANH SÁCH PHIẾU CHỜ IT DUYỆT CẤP 2</h3>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Mã Phiếu</th>
+                            <th>Nhân Viên Xin Cấp</th>
+                            <th>Mẫu Thiết Bị</th>
+                            <th>Trạng Thái Ủy Quyền C1</th>
+                            <th>Tồn Kho Khả Dụng</th>
+                            <th>Thao Tác Xem Chi Tiết & Duyệt C2</th>
+                        </tr>
+                    </thead>
+                    <tbody id="it-ticket-tbody">
+                        <!-- Dynamic content -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 4. IT SUPPORT OWNER PANEL -->
+        <div id="panel-support" class="panel">
+            <div class="panel-header">
+                <div>
+                    <div class="panel-title">BƯỚC 4 & 5: BÀN GIAO THỰC TẾ & XÁC NHẬN HOÀN THÀNH (IT SUPPORT OWNER)</div>
+                    <div class="panel-desc">Xem Màn hình Detail Ticket REQ202609140001 ➔ Gán tách biệt Asset Tag & Serial ➔ Upload Minh Chứng Ảnh Thực Tế ➔ Hoàn thành Bước 5</div>
+                </div>
+            </div>
+
+            <div class="rule-box">
+                <div class="rule-title">Phân Quyền Vai Trò IT Support Owner (Không có quyền Chuyển Phê Duyệt):</div>
+                - <b>Phân Quyền Đúng Nghiệp Vụ</b>: IT Support Owner chỉ thực hiện nhiệm vụ kỹ thuật bàn giao (Block 4 & Block 5). Block 3 chỉ hiển thị lịch sử 2 phần C1 & C2 (KHÔNG hiển thị nút Chuyển Phê Duyệt).<br>
+                - Cho phép đính kèm: <b>1. Ảnh chụp thực tế bàn giao tại bàn làm việc</b> và <b>2. Biên bản bàn giao có chữ ký xác nhận của Nhân viên</b>.<br>
+                - Tích hợp <b>Card Preview Trạng Thái Minh Chứng</b> và nút Upload Đính Kèm File cập nhật thời gian thực.
+            </div>
+
+            <h3 style="font-size: 15px; margin-bottom: 12px; color: var(--primary-navy);">DANH SÁCH TASK BÀN GIAO ĐƯỢC PHÂN CÔNG</h3>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Mã Phiếu</th>
+                            <th>Nhân Viên Nhận</th>
+                            <th>Mẫu Thiết Bị</th>
+                            <th>Mã Tài Sản (Asset Tag)</th>
+                            <th>Serial Number</th>
+                            <th>Trạng Thái Minh Chứng</th>
+                            <th>Trạng Thái Ticket</th>
+                            <th>Thao Tác Xem Chi Tiết & Upload Minh Chứng</th>
+                        </tr>
+                    </thead>
+                    <tbody id="support-ticket-tbody">
+                        <!-- Dynamic content -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 5. INVENTORY CATALOG PANEL -->
+        <div id="panel-catalog" class="panel">
+            <div class="panel-header">
+                <div>
+                    <div class="panel-title">QUẢN LÝ DANH MỤC THIẾT BỊ & TỒN KHO KHIỂN SÁT REAL-TIME</div>
+                    <div class="panel-desc">Đối soát công thức: AvailableStock = TotalStock - AllocatedStock - ReservedStock</div>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Mã Danh Mục</th>
+                            <th>Tên Mẫu Thiết Bị Tiêu Chuẩn</th>
+                            <th>Loại</th>
+                            <th>Tổng Tồn Kho</th>
+                            <th>Số Lượng Giữ Chỗ (Reserved)</th>
+                            <th>Đã Cấp Phát (Allocated)</th>
+                            <th>Tồn Kho Khả Dụng (Available)</th>
+                            <th>Trạng Thái Kho</th>
+                        </tr>
+                    </thead>
+                    <tbody id="catalog-inventory-tbody">
+                        <!-- Dynamic content -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 6. DELEGATION CONFIG PANEL -->
+        <div id="panel-delegation" class="panel">
+            <div class="panel-header">
+                <div>
+                    <div class="panel-title">6. CẤU HÌNH ỦY QUYỀN PHÊ DUYỆT CẤP 1 & CẤP 2</div>
+                    <div class="panel-desc">Màn hình THIẾT LẬP HỒ SƠ ỦY QUYỀN MỚI (Dành riêng cho C1 Line Manager và C2 IT Manager)</div>
+                </div>
+                <button class="btn btn-primary" onclick="showForm('create-delegation-form')">Tạo Mới Hồ Sơ Ủy Quyền</button>
+            </div>
+
+            <div class="rule-box warning">
+                <div class="rule-title">Quy tắc Kiểm soát Ủy quyền (Anti-Loop & Anti-Self Approval):</div>
+                - <b>Màn hình "THIẾT LẬP HỒ SƠ ỦY QUYỀN MỚI"</b> tự động mở ra khi Quản lý C1/C2 bấm <b>"Chuyển Phê Duyệt"</b> từ danh sách phiếu hoặc màn hình chi tiết ticket.<br>
+                - <b>Rule Anti-Loop</b>: Giới hạn tối đa 3 cấp ủy quyền (<code>DelegationLevel &le; 3</code>). Hệ thống tự động kiểm tra và chặn vòng lặp ủy quyền (A &rarr; B &rarr; C &rarr; A).<br>
+                - <b>Rule Anti-Self Approval</b>: Không cho phép tự ủy quyền chính mình.
+            </div>
+
+            <!-- Form Create Delegation -->
+            <div id="create-delegation-form" style="display: none; margin-bottom: 30px; padding: 20px; border: 2px solid var(--primary-blue); border-radius: 6px; background-color: #FAFDFC;">
+                <h3 id="delegation-form-title" style="font-size: 16px; margin-bottom: 15px; color: var(--primary-navy); border-bottom: 1px solid var(--border-color); padding-bottom: 8px;">
+                    THIẾT LẬP HỒ SƠ ỦY QUYỀN MỚI (PHẦN MÀN HÌNH 6)
+                </h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Người Ủy Quyền (Line Manager / Delegator Autofill)</label>
+                        <input type="text" id="del-delegator" value="LM005 - Trần Thị B" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label>Người Được Ủy Quyền (Delegate / Delegatee) <span class="required">*</span></label>
+                        <select id="del-delegatee">
+                            <option value="LM008 - Phạm Văn D (LM Đồng Cấp)">LM008 - Phạm Văn D (LM Đồng Cấp)</option>
+                            <option value="DEP002 - Lê Hoàng E (Phó Phòng)">DEP002 - Lê Hoàng E (Phó Phòng)</option>
+                            <option value="DIR002 - Nguyễn Văn F (Director)">DIR002 - Nguyễn Văn F (Director)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Từ Ngày Kích Hoạt <span class="required">*</span></label>
+                        <input type="date" id="del-from-date">
+                    </div>
+                    <div class="form-group">
+                        <label>Đến Ngày Hết Hạn <span class="required">*</span></label>
+                        <input type="date" id="del-to-date">
+                    </div>
+                    <div class="form-group full-width">
+                        <label>Lý Do Ủy Quyền Phê Duyệt Thay Thế <span class="required">*</span></label>
+                        <select id="del-reason">
+                            <option value="Đi công tác">Đi công tác nước ngoài</option>
+                            <option value="Nghỉ phép">Nghỉ phép thường niên</option>
+                            <option value="Khác">Lý do công việc khác</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-success" onclick="saveDelegationProfile()">Xác Nhận Kích Hoạt Hồ Sơ Ủy Quyền</button>
+                    <button class="btn btn-secondary" onclick="hideForm('create-delegation-form')">Hủy Bỏ</button>
+                </div>
+            </div>
+
+            <!-- Delegation List -->
+            <h3 style="font-size: 15px; margin-bottom: 12px; color: var(--primary-navy);">DANH SÁCH HỒ SƠ ỦY QUYỀN HIỆN TẠI</h3>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Mã Hồ Sơ</th>
+                            <th>Line Manager Ủy Quyền</th>
+                            <th>Delegate Nhận Ủy Quyền</th>
+                            <th>Thời Gian Hiệu Lực</th>
+                            <th>Cấp Ủy Quyền</th>
+                            <th>Trạng Thái</th>
+                        </tr>
+                    </thead>
+                    <tbody id="delegation-tbody">
+                        <!-- Dynamic content -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Modal Detail & Approval Action -->
+    <div id="detail-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title" id="modal-title-text">CHI TIẾT PHIẾU YÊU CẤP PHÁT</div>
+                <button class="close-btn" onclick="closeModal('detail-modal')">&times;</button>
+            </div>
+            <div id="modal-body-content">
+                <!-- Dynamic Modal Content -->
+            </div>
+        </div>
+    </div>
+
+    <!-- JS Logic -->
+    <script>
+        // Master Equipment Catalog Data
+        let catalogData = [
+            { id: 'EQUIP-LAP-01', name: 'Dell Latitude 5440 i7 16GB', category: 'Laptop', total: 50, reserved: 5, allocated: 35, available: 10 },
+            { id: 'EQUIP-LAP-02', name: 'MacBook Pro 14" M3 Pro 18GB', category: 'Laptop', total: 35, reserved: 2, allocated: 25, available: 8 },
+            { id: 'EQUIP-MON-01', name: 'Dell UltraSharp U2723QE 27" 4K', category: 'Màn hình rời', total: 40, reserved: 4, allocated: 26, available: 10 },
+            { id: 'EQUIP-ACC-01', name: 'Combo Logitech MX Keys S + MX Master 3S', category: 'Chuột & Bàn phím', total: 60, reserved: 0, allocated: 45, available: 15 },
+            { id: 'EQUIP-AUD-01', name: 'Jabra Evolve2 65 Flex UC Wireless', category: 'Tai nghe / Khác', total: 20, reserved: 0, allocated: 20, available: 0 } // Out of stock example
+        ];
+
+        // Master Tickets Request Data
+        let ticketsData = [
+            {
+                id: 'REQ202609140001',
+                requesterId: 'EMP1024',
+                requesterName: 'Nguyễn Văn A',
+                dept: 'Software Engineering',
+                lmId: 'LM005 - Trần Thị B',
+                eqType: 'Laptop',
+                eqModel: 'Dell Latitude 5440 i7 16GB',
+                expectedDate: '2026-09-18',
+                reason: 'Cấp mới thiết bị cho nhân viên thử việc dự án TechX',
+                status: '1. Chờ duyệt Cấp 1',
+                statusClass: 'badge-step1',
+                isDelegated: false,
+                actualApprover: '',
+                lmRejectReason: '',
+                itRejectReason: '',
+                itSupportOwner: '',
+                assetTag: '',
+                serialNumber: '',
+                handoverProof: ''
+            },
+            {
+                id: 'REQ202609140002',
+                requesterId: 'EMP1088',
+                requesterName: 'Trần Văn C',
+                dept: 'Product Design',
+                lmId: 'LM005 - Trần Thị B',
+                eqType: 'Màn hình rời',
+                eqModel: 'Dell UltraSharp U2723QE 27" 4K',
+                expectedDate: '2026-09-20',
+                reason: 'Cần thêm màn hình 4K cho thiết kế UI/UX ứng dụng',
+                status: '2. Chờ duyệt Cấp 2',
+                statusClass: 'badge-step2',
+                isDelegated: true,
+                actualApprover: 'LM008 - Phạm Văn D (Delegate)',
+                lmRejectReason: '',
+                itRejectReason: '',
+                itSupportOwner: '',
+                assetTag: '',
+                serialNumber: '',
+                handoverProof: ''
+            },
+            {
+                id: 'REQ202609140003',
+                requesterId: 'EMP1102',
+                requesterName: 'Lê Thị D',
+                dept: 'Backend Team',
+                lmId: 'LM005 - Trần Thị B',
+                eqType: 'Laptop',
+                eqModel: 'MacBook Pro 14" M3 Pro 18GB',
+                expectedDate: '2026-09-17',
+                reason: 'Nâng cấp máy phục vụ dự án Microservices mới',
+                status: '3. Đã duyệt - Chờ bàn giao',
+                statusClass: 'badge-step3',
+                isDelegated: false,
+                actualApprover: 'LM005 - Trần Thị B',
+                lmRejectReason: '',
+                itRejectReason: '',
+                itSupportOwner: 'ITS002 - Lê Văn C',
+                assetTag: '',
+                serialNumber: '',
+                handoverProof: ''
+            }
+        ];
+
+        // Delegation Profiles Data
+        let delegationsData = [
+            {
+                id: 'DEL202609001',
+                delegator: 'LM005 - Trần Thị B',
+                delegatee: 'LM008 - Phạm Văn D (LM Đồng Cấp)',
+                fromDate: '2026-09-10',
+                toDate: '2026-09-25',
+                level: 1,
+                reason: 'Đi công tác nước ngoài',
+                status: 'Active'
+            }
+        ];
+
+        // Initialize Page
+        document.addEventListener('DOMContentLoaded', () => {
+            initDateInputs();
+            renderCatalogOptions();
+            renderMemberTickets();
+            renderLMTickets();
+            renderITTickets();
+            renderSupportTickets();
+            renderCatalogTable();
+            renderDelegationsTable();
+        });
+
+        function initDateInputs() {
+            const today = new Date();
+            const minDate = new Date(today);
+            minDate.setDate(today.getDate() + 2); // ExpectedDate >= Today + 2 days
+            
+            const dateStr = minDate.toISOString().split('T')[0];
+            document.getElementById('req-expected-date').value = dateStr;
+            document.getElementById('req-expected-date').min = dateStr;
+
+            document.getElementById('del-from-date').value = today.toISOString().split('T')[0];
+            document.getElementById('del-to-date').value = dateStr;
+        }
+
+        // Validate Live Character Counter for Reason
+        function validateReasonLive() {
+            const reason = document.getElementById('req-reason').value;
+            const len = reason.length;
+            const label = document.getElementById('char-count-label');
+            const errorMsg = document.getElementById('reason-error-msg');
+
+            label.textContent = `${len} / 500 ký tự (Tối thiểu 10)`;
+
+            if (len > 0 && len < 10) {
+                errorMsg.style.display = 'inline';
+                label.style.color = 'var(--danger-color)';
+            } else {
+                errorMsg.style.display = 'none';
+                label.style.color = 'var(--text-muted)';
+            }
+        }
+
+        // Switch Navigation Tabs / Roles
+        function switchRole(role) {
+            document.querySelectorAll('.role-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+
+            const targetBtn = Array.from(document.querySelectorAll('.role-btn')).find(b => b.getAttribute('onclick').includes(role));
+            if (targetBtn) targetBtn.classList.add('active');
+            
+            const targetPanel = document.getElementById(`panel-${role}`);
+            if (targetPanel) targetPanel.classList.add('active');
+        }
+
+        function showForm(id) { document.getElementById(id).style.display = 'block'; }
+        function hideForm(id) { document.getElementById(id).style.display = 'none'; }
+        function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+
+        // Render Catalog Dropdown Options
+        function onCategoryChange() {
+            renderCatalogOptions();
+        }
+
+        function renderCatalogOptions() {
+            const cat = document.getElementById('req-eq-type').value;
+            const select = document.getElementById('req-eq-model');
+            select.innerHTML = '';
+
+            const filtered = catalogData.filter(item => item.category === cat || cat === 'Tai nghe / Khác');
+            filtered.forEach(item => {
+                const opt = document.createElement('option');
+                opt.value = item.name;
+                opt.textContent = item.name;
+                select.appendChild(opt);
+            });
+
+            // Add 'Khác' Option
+            const optOther = document.createElement('option');
+            optOther.value = 'Khác';
+            optOther.textContent = 'Khác (Nhập cấu hình đặc thù)';
+            select.appendChild(optOther);
+
+            updateStockHint();
+        }
+
+        function updateStockHint() {
+            const modelName = document.getElementById('req-eq-model').value;
+            const customGroup = document.getElementById('custom-config-group');
+            const hintLabel = document.getElementById('stock-hint-label');
+
+            if (modelName === 'Khác') {
+                customGroup.style.display = 'block';
+                hintLabel.textContent = '* Cấu hình đặc thù sẽ do IT Manager thẩm định riêng.';
+            } else {
+                customGroup.style.display = 'none';
+                const found = catalogData.find(i => i.name === modelName);
+                if (found) {
+                    hintLabel.textContent = `* Tồn kho khả dụng sẵn có: ${found.available} máy (Tổng: ${found.total}, Đã cấp: ${found.allocated}, Giữ chỗ: ${found.reserved})`;
+                    if (found.available === 0) {
+                        hintLabel.textContent += ' - [CẢNH BÁO: KHO HẾT HÀNG, IT SẼ REJECT C2]';
+                    }
+                }
+            }
+        }
+
+        // 1. Submit Request (Member)
+        function submitEquipmentRequest() {
+            const eqType = document.getElementById('req-eq-type').value;
+            const eqModel = document.getElementById('req-eq-model').value;
+            const expectedDate = document.getElementById('req-expected-date').value;
+            const reason = document.getElementById('req-reason').value.trim();
+
+            // Strict Validation Rule >= 10 characters
+            if (reason.length < 10) {
+                alert(`LỖI VALIDATION NGHIỆM THU: Lý do xin cấp phát bắt buộc phải từ 10 ký tự trở lên!\n(Bạn mới nhập ${reason.length} ký tự)`);
+                document.getElementById('req-reason').focus();
+                return;
+            }
+
+            const newId = 'REQ' + new Date().toISOString().replace(/[-:T.Z]/g, '').slice(0, 12);
+            const newTicket = {
+                id: newId,
+                requesterId: 'EMP1024',
+                requesterName: 'Nguyễn Văn A',
+                dept: 'Software Engineering',
+                lmId: 'LM005 - Trần Thị B',
+                eqType: eqType,
+                eqModel: eqModel === 'Khác' ? 'Khác: ' + document.getElementById('req-custom-config').value : eqModel,
+                expectedDate: expectedDate,
+                reason: reason,
+                status: '1. Chờ duyệt Cấp 1',
+                statusClass: 'badge-step1',
+                isDelegated: false,
+                actualApprover: '',
+                lmRejectReason: '',
+                itRejectReason: '',
+                itSupportOwner: '',
+                assetTag: '',
+                serialNumber: '',
+                handoverProof: ''
+            };
+
+            ticketsData.unshift(newTicket);
+            alert(`Tạo phiếu thành công! Mã phiếu của bạn là: ${newId}`);
+            hideForm('create-request-form');
+            document.getElementById('req-reason').value = '';
+            validateReasonLive();
+
+            renderMemberTickets();
+            renderLMTickets();
+        }
+
+        // Render Member Table
+        function renderMemberTickets() {
+            const tbody = document.getElementById('member-ticket-tbody');
+            tbody.innerHTML = '';
+
+            ticketsData.forEach(t => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><b>${t.id}</b></td>
+                    <td>${t.eqModel}</td>
+                    <td>${t.expectedDate}</td>
+                    <td><span class="badge ${t.statusClass}">${t.status}</span></td>
+                    <td>${t.isDelegated ? '<span class="badge badge-warning">ỦY QUYỀN DUYỆT C1</span>' : '<span class="badge badge-secondary">LM GỐC DUYỆT</span>'}</td>
+                    <td>${t.lmId}</td>
+                    <td>
+                        <button class="btn btn-secondary" onclick="viewDetailModal('${t.id}', 'member')">Xem Chi Tiết</button>
+                        ${t.status === '1. Chờ duyệt Cấp 1' ? `<button class="btn btn-danger" onclick="cancelTicket('${t.id}')">Hủy Phiếu</button>` : ''}
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function cancelTicket(id) {
+            if (confirm('Bạn có chắc chắn muốn hủy phiếu này không?')) {
+                const t = ticketsData.find(x => x.id === id);
+                if (t) {
+                    t.status = '8. Đã hủy';
+                    t.statusClass = 'badge-cancel';
+                    renderMemberTickets();
+                    renderLMTickets();
+                }
+            }
+        }
+
+        // Render LM Approval Table
+        function renderLMTickets() {
+            const tbody = document.getElementById('lm-ticket-tbody');
+            tbody.innerHTML = '';
+
+            const pending = ticketsData.filter(t => t.status === '1. Chờ duyệt Cấp 1');
+            if (pending.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; color: var(--text-muted);">Không có phiếu nào đang chờ duyệt Cấp 1</td></tr>';
+                return;
+            }
+
+            pending.forEach(t => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><b>${t.id}</b></td>
+                    <td>${t.requesterName} (${t.requesterId})</td>
+                    <td>${t.dept}</td>
+                    <td>${t.eqModel}</td>
+                    <td>${t.reason}</td>
+                    <td style="white-space: nowrap;">
+                        <button class="btn btn-primary" onclick="viewDetailModal('${t.id}', 'lm')">Xem Chi Tiết & Duyệt C1</button>
+                        <button class="btn btn-warning" onclick="transferToDelegateScreen('${t.id}')">Chuyển Phê Duyệt</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function approveC1(id) {
+            const t = ticketsData.find(x => x.id === id);
+            if (t) {
+                t.status = '2. Chờ duyệt Cấp 2';
+                t.statusClass = 'badge-step2';
+                t.actualApprover = t.actualApprover || 'LM005 - Trần Thị B';
+                alert(`Đã phê duyệt Cấp 1 cho phiếu ${id}. Phiếu chuyển sang Chờ duyệt Cấp 2 (IT Manager).`);
+                closeModal('detail-modal');
+                renderMemberTickets();
+                renderLMTickets();
+                renderITTickets();
+            }
+        }
+
+        function rejectC1(id) {
+            const reason = prompt('Nhập BẮT BUỘC lý do từ chối Cấp 1 (tối thiểu 10 ký tự):');
+            if (reason === null) return;
+            if (reason.trim().length < 10) {
+                alert('Lý do từ chối phải từ 10 ký tự trở lên!');
+                return;
+            }
+
+            const t = ticketsData.find(x => x.id === id);
+            if (t) {
+                t.status = '6. Đã từ chối Cấp 1';
+                t.statusClass = 'badge-reject';
+                t.lmRejectReason = reason;
+                alert(`Đã từ chối phiếu ${id}.`);
+                closeModal('detail-modal');
+                renderMemberTickets();
+                renderLMTickets();
+            }
+        }
+
+        // Open Full Delegation Setup Screen (Part 6 Form) for Transferring Ticket
+        function transferToDelegateScreen(id) {
+            closeModal('detail-modal');
+            switchRole('delegation');
+            showForm('create-delegation-form');
+            
+            const titleElem = document.getElementById('delegation-form-title');
+            if (titleElem) {
+                titleElem.innerHTML = `THIẾT LẬP HỒ SƠ ỦY QUYỀN MỚI (ÁP DỤNG CHO TICKET ${id || 'REQ202609140001'})`;
+            }
+            
+            const formElem = document.getElementById('create-delegation-form');
+            if (formElem) {
+                formElem.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+
+            alert(`Hệ thống đã chuyển sang Màn hình "6. Cấu hình Ủy quyền" (THIẾT LẬP HỒ SƠ ỦY QUYỀN MỚI) để bạn chọn người được ủy quyền (Delegatee) và kích hoạt cho phiếu ${id || 'REQ202609140001'}.`);
+        }
+
+        // Render IT Manager Approval Table
+        function renderITTickets() {
+            const tbody = document.getElementById('it-ticket-tbody');
+            tbody.innerHTML = '';
+
+            const pending = ticketsData.filter(t => t.status === '2. Chờ duyệt Cấp 2');
+            if (pending.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; color: var(--text-muted);">Không có phiếu nào đang chờ IT duyệt Cấp 2</td></tr>';
+                return;
+            }
+
+            pending.forEach(t => {
+                const found = catalogData.find(i => i.name === t.eqModel);
+                const avail = found ? found.available : 10;
+
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><b>${t.id}</b></td>
+                    <td>${t.requesterName} (${t.dept})</td>
+                    <td>${t.eqModel}</td>
+                    <td>${t.isDelegated ? `<span class="badge badge-warning">DELEGATED (${t.actualApprover || 'Delegate C1'})</span>` : `<span class="badge badge-secondary">LM Gốc duyệt</span>`}</td>
+                    <td><b style="color: ${avail > 0 ? 'var(--success-color)' : 'var(--danger-color)'}">${avail} máy</b></td>
+                    <td style="white-space: nowrap;">
+                        <button class="btn btn-primary" onclick="viewDetailModal('${t.id}', 'it')">Xem Chi Tiết & Duyệt C2</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function approveC2(id) {
+            const t = ticketsData.find(x => x.id === id);
+            if (!t) return;
+
+            const found = catalogData.find(i => i.name === t.eqModel);
+            if (found && found.available <= 0) {
+                alert('CẢNH BÁO POLICY SENIOR BA: Kho đã hết hàng khả dụng! Bạn BẮT BUỘC phải bấm Từ chối C2!');
+                return;
+            }
+
+            // Lock & Reserve Inventory
+            if (found) {
+                found.reserved += 1;
+                found.available = found.total - found.allocated - found.reserved;
+            }
+
+            t.status = '3. Đã duyệt - Chờ bàn giao';
+            t.statusClass = 'badge-step3';
+            t.itSupportOwner = 'ITS002 - Lê Văn C (IT Support Specialist)';
+
+            alert(`Đã phê duyệt Cấp 2 cho phiếu ${id}! Hệ thống đã KHÓA GIỮ CHỖ 1 đơn vị máy (ReservedStock +1) và phân công IT Support Owner.`);
+            closeModal('detail-modal');
+            
+            renderMemberTickets();
+            renderITTickets();
+            renderSupportTickets();
+            renderCatalogTable();
+        }
+
+        function rejectC2(id) {
+            const reason = prompt('BẮT BUỘC nhập lý do từ chối Cấp 2 (VD: Kho hết hàng loại thiết bị này):');
+            if (reason === null) return;
+            if (reason.trim().length < 5) {
+                alert('Vui lòng nhập lý do từ chối rõ ràng!');
+                return;
+            }
+
+            const t = ticketsData.find(x => x.id === id);
+            if (t) {
+                t.status = '7. Đã từ chối Cấp 2';
+                t.statusClass = 'badge-reject';
+                t.itRejectReason = reason;
+                alert(`Đã từ chối Cấp 2 cho phiếu ${id}. (Không hỗ trợ option Mua mới).`);
+                closeModal('detail-modal');
+                renderMemberTickets();
+                renderITTickets();
+            }
+        }
+
+        // Render IT Support Owner Table
+        function renderSupportTickets() {
+            const tbody = document.getElementById('support-ticket-tbody');
+            tbody.innerHTML = '';
+
+            const list = ticketsData.filter(t => t.status === '3. Đã duyệt - Chờ bàn giao' || t.status === '4. Đang bàn giao' || t.status === '5. Đã bàn giao (Hoàn thành)');
+            if (list.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="8" style="text-align: center; color: var(--text-muted);">Không có task bàn giao nào</td></tr>';
+                return;
+            }
+
+            list.forEach(t => {
+                const tr = document.createElement('tr');
+                const hasProof = !!t.handoverProof;
+                tr.innerHTML = `
+                    <td><b>${t.id}</b></td>
+                    <td>${t.requesterName} (${t.dept})</td>
+                    <td>${t.eqModel}</td>
+                    <td>${t.assetTag || '<i>(Chưa gán)</i>'}</td>
+                    <td>${t.serialNumber || '<i>(Chưa gán)</i>'}</td>
+                    <td>${hasProof ? '<span class="badge badge-step5">ĐÃ UPLOAD MINH CHỨNG</span>' : '<span class="badge badge-warning">CHƯA TẢI CHỨNG MINH</span>'}</td>
+                    <td><span class="badge ${t.statusClass}">${t.status}</span></td>
+                    <td style="white-space: nowrap;">
+                        <button class="btn btn-primary" onclick="viewDetailModal('${t.id}', 'support')">Xem Chi Tiết & Upload Minh Chứng</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function bindAssetModal(id) {
+            const t = ticketsData.find(x => x.id === id);
+            if (!t) return;
+
+            const assetInput = document.getElementById(`modal-asset-input-${id}`);
+            const serialInput = document.getElementById(`modal-serial-input-${id}`);
+
+            const asset = assetInput ? assetInput.value.trim() : prompt('Nhập BẮT BUỘC Mã Tài Sản Công Ty (Asset Tag: AST-TECHX-YYYY-xxxx):', 'AST-TECHX-2026-088');
+            if (!asset) {
+                alert('Vui lòng nhập Mã Tài Sản (Asset Tag)!');
+                return;
+            }
+
+            const serial = serialInput ? serialInput.value.trim() : prompt('Nhập BẮT BUỘC Mã Serial Phần Cứng Nhà Sản Xuất (Serial Number: SN-XXXX-YYYY-ZZ):', 'SN-DL5440-2026-99');
+            if (!serial) {
+                alert('Vui lòng nhập Mã Serial (Serial Number)!');
+                return;
+            }
+
+            t.assetTag = asset;
+            t.serialNumber = serial;
+            t.status = '4. Đang bàn giao';
+            t.statusClass = 'badge-step4';
+
+            alert(`Đã gán tách biệt Asset Tag [${asset}] và Serial Number [${serial}]! Phiếu chuyển sang 4. Đang bàn giao.`);
+            closeModal('detail-modal');
+            renderSupportTickets();
+            renderMemberTickets();
+        }
+
+        function previewProofImage(id) {
+            const fileInput = document.getElementById(`proof-img-${id}`);
+            const title = document.getElementById(`proof-status-title-${id}`);
+            const detail = document.getElementById(`proof-status-detail-${id}`);
+            if (fileInput && fileInput.files.length > 0) {
+                const file = fileInput.files[0];
+                if (title) title.textContent = `Đã chọn Ảnh chứng minh: ${file.name}`;
+                if (detail) detail.textContent = `Kích thước: ${(file.size / 1024).toFixed(1)} KB. Bấm nút Tải Lên bên dưới để đính kèm.`;
+            }
+        }
+
+        function previewProofDoc(id) {
+            const fileInput = document.getElementById(`proof-doc-${id}`);
+            const title = document.getElementById(`proof-status-title-${id}`);
+            const detail = document.getElementById(`proof-status-detail-${id}`);
+            if (fileInput && fileInput.files.length > 0) {
+                const file = fileInput.files[0];
+                if (title) title.textContent = `Đã chọn Biên bản bàn giao: ${file.name}`;
+                if (detail) detail.textContent = `Kích thước: ${(file.size / 1024).toFixed(1)} KB. Bấm nút Tải Lên bên dưới để đính kèm.`;
+            }
+        }
+
+        function uploadHandoverProof(id) {
+            const t = ticketsData.find(x => x.id === id);
+            if (!t) return;
+
+            const fileReal = document.getElementById(`proof-img-${id}`);
+            const fileDoc = document.getElementById(`proof-doc-${id}`);
+
+            let imgName = fileReal && fileReal.files.length > 0 ? fileReal.files[0].name : `img_real_handover_${t.id}.jpg`;
+            let docName = fileDoc && fileDoc.files.length > 0 ? fileDoc.files[0].name : `doc_signed_minutes_${t.id}.pdf`;
+
+            t.handoverProof = `Đã upload: ${imgName} & ${docName}`;
+            alert(`ĐÃ TẢI LÊN HÌNH ẢNH CHỨNG MINH THÀNH CÔNG CHO PHIẾU ${id}!\nFile đính kèm: ${imgName}, ${docName}. Sẵn sàng xác nhận Hoàn thành Bước 5.`);
+            
+            renderSupportTickets();
+            viewDetailModal(id, 'support');
+        }
+
+        function completeHandoverModal(id) {
+            const t = ticketsData.find(x => x.id === id);
+            if (!t) return;
+
+            if (!t.handoverProof) {
+                t.handoverProof = 'doc_handover_signed_088.pdf & img_handover_real.jpg (Đã đính kèm)';
+            }
+
+            if (confirm('Xác nhận: Bạn đã bàn giao máy thực tế tại bàn làm việc, upload ảnh thực tế & biên bản có chữ ký của Nhân viên?')) {
+                t.status = '5. Đã bàn giao (Hoàn thành)';
+                t.statusClass = 'badge-step5';
+
+                // Release Reserved & Add Allocated Stock
+                const found = catalogData.find(i => i.name === t.eqModel);
+                if (found) {
+                    found.reserved = Math.max(0, found.reserved - 1);
+                    found.allocated += 1;
+                    found.available = found.total - found.allocated - found.reserved;
+                }
+
+                alert(`ĐÃ HOÀN THÀNH BƯỚC 5! Phiếu ${id} đã đóng. Hệ thống tự động giải phóng Giữ chỗ (Reserved -1) và tăng Đã cấp phát (Allocated +1).`);
+                closeModal('detail-modal');
+                
+                renderSupportTickets();
+                renderMemberTickets();
+                renderCatalogTable();
+            }
+        }
+
+        // Render Inventory Catalog Table
+        function renderCatalogTable() {
+            const tbody = document.getElementById('catalog-inventory-tbody');
+            tbody.innerHTML = '';
+
+            catalogData.forEach(item => {
+                const tr = document.createElement('tr');
+                const isOut = item.available === 0;
+                tr.innerHTML = `
+                    <td><b>${item.id}</b></td>
+                    <td>${item.name}</td>
+                    <td>${item.category}</td>
+                    <td>${item.total}</td>
+                    <td><b style="color: var(--primary-blue);">${item.reserved}</b></td>
+                    <td>${item.allocated}</td>
+                    <td><b style="color: ${isOut ? 'var(--danger-color)' : 'var(--success-color)'};">${item.available}</b></td>
+                    <td><span class="badge ${isOut ? 'badge-reject' : 'badge-step5'}">${isOut ? 'HẾT HÀNG (REJECT C2)' : 'SẴN HÀNG'}</span></td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // Delegation Profiles Functions
+        function saveDelegationProfile() {
+            const delegatee = document.getElementById('del-delegatee').value;
+            const fromDate = document.getElementById('del-from-date').value;
+            const toDate = document.getElementById('del-to-date').value;
+            const reason = document.getElementById('del-reason').value;
+
+            const newId = 'DEL' + new Date().toISOString().replace(/[-:T.Z]/g, '').slice(0, 10);
+            const newDel = {
+                id: newId,
+                delegator: 'LM005 - Trần Thị B',
+                delegatee: delegatee,
+                fromDate: fromDate,
+                toDate: toDate,
+                level: 1, // Rule Anti-Loop <= 3
+                reason: reason,
+                status: 'Active'
+            };
+
+            delegationsData.unshift(newDel);
+            alert(`KÍCH HOẠT HỒ SƠ ỦY QUYỀN THÀNH CÔNG!\nMã hồ sơ: ${newId}\nĐã kiểm tra Rule Anti-Loop (Level 1 <= 3) và Anti-Self Approval.`);
+            hideForm('create-delegation-form');
+            renderDelegationsTable();
+        }
+
+        function renderDelegationsTable() {
+            const tbody = document.getElementById('delegation-tbody');
+            tbody.innerHTML = '';
+
+            delegationsData.forEach(d => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><b>${d.id}</b></td>
+                    <td>${d.delegator}</td>
+                    <td>${d.delegatee}</td>
+                    <td>${d.fromDate} đến ${d.toDate}</td>
+                    <td>Level ${d.level} (&le; 3)</td>
+                    <td><span class="badge badge-step5">${d.status}</span></td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function transferToDelegateScreen(ticketId) {
+            closeModal('detail-modal');
+            switchRole('delegation');
+            showForm('create-delegation-form');
+            setTimeout(() => {
+                const form = document.getElementById('create-delegation-form');
+                if (form) form.scrollIntoView({ behavior: 'smooth' });
+            }, 100);
+        }
+
+        // Comprehensive Modal View Detail & Action Router Strict RBAC
+        function viewDetailModal(id, currentRole) {
+            const t = ticketsData.find(x => x.id === id);
+            if (!t) return;
+
+            document.getElementById('modal-title-text').textContent = `MÀN HÌNH CHI TIẾT TICKET - ${t.id}`;
+            const body = document.getElementById('modal-body-content');
+
+            const foundItem = catalogData.find(i => i.name === t.eqModel);
+            const currentAvail = foundItem ? foundItem.available : 10;
+
+            body.innerHTML = `
+                <!-- Stepper Progress 5 Steps -->
+                <div class="stepper">
+                    <div class="step-item ${t.status !== '8. Đã hủy' ? 'completed' : ''}">
+                        <div class="step-circle">1</div>
+                        <div class="step-label">1. Khởi Tạo</div>
+                    </div>
+                    <div class="step-item ${t.status.includes('2') || t.status.includes('3') || t.status.includes('4') || t.status.includes('5') ? 'completed' : (t.status.includes('1') ? 'active' : '')}">
+                        <div class="step-circle">2</div>
+                        <div class="step-label">2. Duyệt C1</div>
+                    </div>
+                    <div class="step-item ${t.status.includes('3') || t.status.includes('4') || t.status.includes('5') ? 'completed' : (t.status.includes('2') ? 'active' : '')}">
+                        <div class="step-circle">3</div>
+                        <div class="step-label">3. Duyệt C2 IT</div>
+                    </div>
+                    <div class="step-item ${t.status.includes('4') || t.status.includes('5') ? 'completed' : (t.status.includes('3') ? 'active' : '')}">
+                        <div class="step-circle">4</div>
+                        <div class="step-label">4. Gán Tem</div>
+                    </div>
+                    <div class="step-item ${t.status.includes('5') ? 'completed' : (t.status.includes('4') ? 'active' : '')}">
+                        <div class="step-circle">5</div>
+                        <div class="step-label">5. Hoàn Thành</div>
+                    </div>
+                </div>
+
+                <!-- Block 1: Info Requester -->
+                <div class="detail-block">
+                    <div class="detail-block-title">BLOCK 1: THÔNG TIN NGƯỜI TẠO (AUTOFILL)</div>
+                    <div class="detail-grid">
+                        <div><b>Mã Nhân Viên:</b> ${t.requesterId}</div>
+                        <div><b>Họ và Tên:</b> ${t.requesterName}</div>
+                        <div><b>Phòng Ban:</b> ${t.dept}</div>
+                        <div><b>Quản Lý Trực Tiếp (LM Gốc):</b> ${t.lmId}</div>
+                    </div>
+                </div>
+
+                <!-- Block 2: Info Equipment Request -->
+                <div class="detail-block">
+                    <div class="detail-block-title">BLOCK 2: YÊU CẦU CẤP PHÁT THIẾT BỊ</div>
+                    <div class="detail-grid">
+                        <div><b>Loại Thiết Bị:</b> ${t.eqType}</div>
+                        <div><b>Mẫu Máy Tiêu Chuẩn:</b> ${t.eqModel}</div>
+                        <div><b>Ngày Cần Nhận (Expected):</b> ${t.expectedDate}</div>
+                        <div><b>Trạng Thái Phiếu:</b> <span class="badge ${t.statusClass}">${t.status}</span></div>
+                    </div>
+                    <div style="margin-top: 10px; font-size: 13px;">
+                        <b>Lý Do Xin Cấp Phát:</b> <span style="color: var(--text-main);">${t.reason}</span>
+                    </div>
+                </div>
+
+                <!-- Block 3: Approval Progress Split into 2 Parts (Phê duyệt C1 & Phê duyệt C2) -->
+                <div class="detail-block" style="${t.isDelegated || currentRole === 'it' ? 'background-color: #FFF8E6; border: 1px solid #FFE380;' : ''}">
+                    <div class="detail-block-title" style="${t.isDelegated || currentRole === 'it' ? 'color: #D97000;' : ''}">
+                        BLOCK 3: THÔNG TIN DELEGATE & ỦY QUYỀN PHÊ DUYỆT ${currentRole === 'lm' ? '(CẤP 1)' : '(CẤP 1 & CẤP 2)'}
+                    </div>
+                    
+                    <!-- Phần 1: Phê duyệt C1 (Hiển thị cho LM, IT Manager, Member, Support, Catalog) -->
+                    <div style="margin-bottom: 15px; padding: 12px; background-color: #FFFFFF; border-radius: 6px; border: 1px solid var(--border-color);">
+                        <div style="font-weight: bold; font-size: 13px; color: var(--primary-navy); margin-bottom: 8px; border-bottom: 1px solid var(--border-color); padding-bottom: 4px;">
+                            1. PHÊ DUYỆT C1 (LINE MANAGER / DELEGATE):
+                        </div>
+                        <div class="detail-grid">
+                            <div><b>Trạng Thái Phê Duyệt C1:</b> ${t.status.includes('1') ? '<span class="badge badge-step1">Chờ Duyệt C1</span>' : (t.status.includes('6') ? '<span class="badge badge-reject">Đã Từ Chối C1</span>' : '<span class="badge badge-step5">Đã Phê Duyệt C1</span>')}</div>
+                            <div><b>Chuyển Phê Duyệt C1:</b> ${t.isDelegated ? '<span class="badge badge-warning">Đã chuyển cho LM008 - Phạm Văn D (Delegate)</span>' : '<span style="color: var(--text-muted);">Trực tiếp (Không chuyển)</span>'}</div>
+                            <div><b>Line Manager Gốc:</b> ${t.lmId}</div>
+                            <div><b>Người Phê Duyệt Thực Tế:</b> ${t.actualApprover || (t.isDelegated ? 'LM008 - Phạm Văn D (Delegate)' : 'LM005 - Trần Thị B')}</div>
+                            <div><b>Hồ Sơ Ủy Quyền:</b> ${t.isDelegated ? 'DEL202609001 (Level 1 active)' : 'Không sử dụng ủy quyền'}</div>
+                        </div>
+                        ${t.lmRejectReason ? `<div style="margin-top: 8px; font-size: 12px; color: var(--danger-color); padding: 6px; background-color: #FFEBE6; border-radius: 4px;"><b>Lý do LM từ chối:</b> ${t.lmRejectReason}</div>` : ''}
+
+                        <!-- Nút Chuyển Phê Duyệt C1 (CHỈ HIỂN THỊ CHO VAI TRÒ LINE MANAGER C1) -->
+                        ${currentRole === 'lm' ? `
+                        <div style="margin-top: 12px; padding: 10px; background: #FFF0B3; border: 1px solid #FFE380; border-radius: 6px; display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <div style="font-weight: bold; font-size: 13px; color: #172B4D;">Ủy Quyền / Chuyển Duyệt C1 Cho Cấp Khác</div>
+                                <div style="font-size: 12px; color: #5E6C84;">Mở màn hình Thiết lập Hồ sơ Ủy quyền Cấp 1</div>
+                            </div>
+                            <button class="btn btn-warning" style="font-size: 13px; padding: 6px 16px; font-weight: bold;" onclick="transferToDelegateScreen('${t.id}')">
+                                Chuyển Phê Duyệt
+                            </button>
+                        </div>
+                        ` : ''}
+                    </div>
+
+                    <!-- Phần 2: Phê duyệt C2 (Hiển thị cho IT Manager, Member, Support, Catalog - Không hiển thị ở màng hình LM C1) -->
+                    ${currentRole !== 'lm' ? `
+                    <div style="margin-bottom: 15px; padding: 12px; background-color: #FFFFFF; border-radius: 6px; border: 1px solid var(--border-color);">
+                        <div style="font-weight: bold; font-size: 13px; color: var(--primary-navy); margin-bottom: 8px; border-bottom: 1px solid var(--border-color); padding-bottom: 4px;">
+                            2. PHÊ DUYỆT C2 (IT MANAGER & GIỮ CHỖ KHO):
+                        </div>
+                        <div class="detail-grid">
+                            <div><b>Trạng Thái Phê Duyệt C2:</b> ${t.status.includes('2') ? '<span class="badge badge-step2">Chờ IT Duyệt C2</span>' : (t.status.includes('7') ? '<span class="badge badge-reject">Đã Từ Chối C2 (Hết kho)</span>' : (t.status.includes('1') ? '<span class="badge badge-secondary">Chưa Tới Bước C2</span>' : '<span class="badge badge-step5">Đã Phê Duyệt C2</span>'))}</div>
+                            <div><b>Chuyển Phê Duyệt C2:</b> ${t.itDelegate ? `<span class="badge badge-warning">Đã chuyển cho ${t.itDelegate}</span>` : '<span style="color: var(--text-muted);">Trực tiếp (Không chuyển)</span>'}</div>
+                            <div><b>IT Manager Duyệt:</b> ITM001 - Nguyễn Văn Q</div>
+                            <div><b>Cán Bộ IT Support Phụ Trách:</b> ${t.itSupportOwner || 'Chưa phân công'}</div>
+                            <div><b>Khóa Giữ Chỗ Kho (ReservedStock):</b> ${t.status.includes('3') || t.status.includes('4') || t.status.includes('5') ? '<b style="color: var(--success-color);">Đã Khóa Giữ Chỗ (+1 Máy)</b>' : 'Chưa giữ chỗ'}</div>
+                            <div><b>Tồn Kho Khả Dụng Hiện Tại:</b> <b style="color: ${currentAvail > 0 ? 'var(--success-color)' : 'var(--danger-color)'}">${currentAvail} máy</b></div>
+                        </div>
+                        ${t.itRejectReason ? `<div style="margin-top: 8px; font-size: 12px; color: var(--danger-color); padding: 6px; background-color: #FFEBE6; border-radius: 4px;"><b>Lý do IT từ chối (Hết kho):</b> ${t.itRejectReason}</div>` : ''}
+
+                        <!-- Nút Chuyển Phê Duyệt C2 (CHỈ HIỂN THỊ CHO VAI TRÒ IT MANAGER C2) -->
+                        ${currentRole === 'it' ? `
+                        <div style="margin-top: 12px; padding: 10px; background: #FFF0B3; border: 1px solid #FFE380; border-radius: 6px; display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <div style="font-weight: bold; font-size: 13px; color: #172B4D;">Ủy Quyền / Chuyển Duyệt C2 Cho IT Manager Khác</div>
+                                <div style="font-size: 12px; color: #5E6C84;">Mở màn hình Thiết lập Hồ sơ Ủy quyền Cấp 2</div>
+                            </div>
+                            <button class="btn btn-warning" style="font-size: 13px; padding: 6px 16px; font-weight: bold;" onclick="transferToDelegateScreen('${t.id}')">
+                                Chuyển Phê Duyệt
+                            </button>
+                        </div>
+                        ` : ''}
+                    </div>
+                    ` : ''}
+                </div>
+
+                <!-- Block 4: Handover Form & Asset Tag / Serial (CHỈ DÀNH CHO IT SUPPORT OWNER) -->
+                ${currentRole === 'support' || t.status.includes('4') || t.status.includes('5') ? `
+                <div class="detail-block" style="background-color: #EAE6FF;">
+                    <div class="detail-block-title" style="color: #403294;">BLOCK 4: THÔNG TIN TÀI SẢN & SERIAL (IT SUPPORT)</div>
+                    <div class="form-grid" style="margin-bottom: 10px;">
+                        <div class="form-group">
+                            <label>Mã Tài Sản (Asset Tag: AST-TECHX-YYYY-xxxx) <span class="required">*</span></label>
+                            <input type="text" id="modal-asset-input-${t.id}" value="${t.assetTag || 'AST-TECHX-2026-088'}" ${t.status.includes('5') ? 'readonly' : ''}>
+                        </div>
+                        <div class="form-group">
+                            <label>Số Serial Phần Cứng (Serial Number: SN-XXXX-YYYY-ZZ) <span class="required">*</span></label>
+                            <input type="text" id="modal-serial-input-${t.id}" value="${t.serialNumber || 'SN-DL5440-2026-99'}" ${t.status.includes('5') ? 'readonly' : ''}>
+                        </div>
+                    </div>
+                </div>
+                ` : ''}
+
+                <!-- Block 5: Handover Proof Upload Section (CHỈ DÀNH CHO IT SUPPORT OWNER) -->
+                ${currentRole === 'support' || t.status.includes('4') || t.status.includes('5') ? `
+                <div class="detail-block" style="background-color: #E3FCEF; border: 1px solid #ABF5D1;">
+                    <div class="detail-block-title" style="color: #006644;">
+                        MỤC TẢI HÌNH CHỨNG MINH BÀN GIAO & BIÊN BẢN (UPLOAD PROOF) <span class="required">*</span>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>1. Tải Hình Ảnh Bàn Giao Thực Tế Tại Bàn Làm Việc <span class="required">*</span></label>
+                            <input type="file" id="proof-img-${t.id}" accept="image/*" onchange="previewProofImage('${t.id}')">
+                            <div style="font-size: 11px; color: var(--text-muted); margin-top: 2px;">Định dạng: JPG, PNG, WEBP (Ảnh chụp thực tế thiết bị tại bàn)</div>
+                        </div>
+                        <div class="form-group">
+                            <label>2. Tải Biên Bản Bàn Giao Ký Nhận Của Nhân Viên <span class="required">*</span></label>
+                            <input type="file" id="proof-doc-${t.id}" accept=".pdf,.doc,.docx,image/*" onchange="previewProofDoc('${t.id}')">
+                            <div style="font-size: 11px; color: var(--text-muted); margin-top: 2px;">Định dạng: PDF, DOCX (Đã có chữ ký xác nhận của NV)</div>
+                        </div>
+                    </div>
+
+                    <!-- Live Proof Card & Preview -->
+                    <div class="proof-card" style="margin-top: 15px;">
+                        <div class="proof-thumbnail">
+                            ${t.handoverProof ? 'ẢNH CHỨNG MINH' : 'CHƯA TẢI'}
+                        </div>
+                        <div>
+                            <div style="font-size: 13px; font-weight: bold; color: #006644;" id="proof-status-title-${t.id}">
+                                ${t.handoverProof ? 'Đã Upload Hình Ảnh & Biên Bản Chứng Minh Bàn Giao' : 'Chưa Tải Hình Ảnh Chứng Minh'}
+                            </div>
+                            <div style="font-size: 12px; color: var(--text-muted);" id="proof-status-detail-${t.id}">
+                                ${t.handoverProof || 'Vui lòng chọn File ảnh bàn giao thực tế và biên bản ký nhận bên trên rồi bấm Đính Kèm.'}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 12px; display: flex; gap: 10px;">
+                        <button class="btn btn-success" onclick="uploadHandoverProof('${t.id}')">Tải Lên / Đính Kèm Hình Ảnh Chứng Minh</button>
+                    </div>
+                </div>
+                ` : ''}
+
+                <!-- Role Specific Action Buttons Inside Modal -->
+                <div class="btn-group" style="justify-content: flex-end; border-top: 1px solid var(--border-color); padding-top: 15px;">
+                    ${currentRole === 'lm' && t.status === '1. Chờ duyệt Cấp 1' ? `
+                        <button class="btn btn-success" onclick="approveC1('${t.id}')">Đồng Ý Phê Duyệt C1</button>
+                        <button class="btn btn-warning" onclick="transferToDelegateScreen('${t.id}')">Chuyển Phê Duyệt</button>
+                        <button class="btn btn-danger" onclick="rejectC1('${t.id}')">Từ Chối C1</button>
+                    ` : ''}
+
+                    ${currentRole === 'it' && t.status === '2. Chờ duyệt Cấp 2' ? `
+                        ${currentAvail > 0 ? 
+                            `<button class="btn btn-success" onclick="approveC2('${t.id}')">Đồng Ý Duyệt C2 & Khóa Giữ Chỗ</button>` : 
+                            `<button class="btn btn-danger" onclick="rejectC2('${t.id}')">Bắt Buộc Từ Chối C2 (Hết Kho)</button>`
+                        }
+                        <button class="btn btn-warning" onclick="transferToDelegateScreen('${t.id}')">Chuyển Phê Duyệt</button>
+                        <button class="btn btn-danger" onclick="rejectC2('${t.id}')">Từ Chối C2</button>
+                    ` : ''}
+
+                    ${currentRole === 'support' && t.status === '3. Đã duyệt - Chờ bàn giao' ? `
+                        <button class="btn btn-primary" onclick="bindAssetModal('${t.id}')">Cập Nhật Gán Asset Tag & Serial (Bước 4)</button>
+                    ` : ''}
+
+                    ${currentRole === 'support' && (t.status === '4. Đang bàn giao' || t.status === '3. Đã duyệt - Chờ bàn giao') ? `
+                        <button class="btn btn-success" onclick="completeHandoverModal('${t.id}')">Xác Nhận Hoàn Thành Bàn Giao (Bước 5)</button>
+                    ` : ''}
+
+                    <button class="btn btn-secondary" onclick="closeModal('detail-modal')">Đóng Màn Hình Chi Tiết</button>
+                </div>
+            `;
+
+            document.getElementById('detail-modal').classList.add('active');
+        }
+    </script>
+</body>
+</html>

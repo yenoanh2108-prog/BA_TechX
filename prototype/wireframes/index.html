@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechX Equipment Fulfillment - UI/UX Wireframe Portal (Ver2 - 9 Functions)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen p-6 md:p-10">
+    <div class="max-w-6xl mx-auto space-y-8">
+        
+        <!-- Header -->
+        <header class="border-b border-slate-800 pb-6 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+            <div>
+                <div class="inline-flex items-center gap-2 px-3 py-1 bg-blue-500/10 border border-blue-500/20 rounded-full text-blue-400 text-xs font-semibold uppercase tracking-wider mb-2">
+                    Official UI/UX Wireframes Ver2
+                </div>
+                <h1 class="text-3xl font-bold text-white tracking-tight">TechX Equipment Fulfillment System</h1>
+                <p class="text-slate-400 text-sm mt-1">Cổng điều hướng 16 Màn hình UI/UX chuẩn cho Quy trình 5 Bước & 9 Chức năng (F1 - F9)</p>
+            </div>
+            <div class="bg-slate-800 border border-slate-700 px-4 py-3 rounded-xl text-right">
+                <span class="text-xs text-slate-400 block">Thư mục lưu trữ:</span>
+                <code class="text-xs font-mono text-emerald-400">..\tech X ver 2\UI UX tech X\</code>
+            </div>
+        </header>
+
+        <!-- Stats Overview -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div class="bg-slate-800/50 border border-slate-800 p-4 rounded-xl">
+                <span class="text-xs text-slate-400 font-medium">Quy trình</span>
+                <p class="text-2xl font-bold text-blue-400 mt-1">5 Bước End-to-End</p>
+            </div>
+            <div class="bg-slate-800/50 border border-slate-800 p-4 rounded-xl">
+                <span class="text-xs text-slate-400 font-medium">Chức năng</span>
+                <p class="text-2xl font-bold text-amber-400 mt-1">9 Master Func (F1-F9)</p>
+            </div>
+            <div class="bg-slate-800/50 border border-slate-800 p-4 rounded-xl">
+                <span class="text-xs text-slate-400 font-medium">Màn hình UI HTML</span>
+                <p class="text-2xl font-bold text-purple-400 mt-1">16 Screens</p>
+            </div>
+            <div class="bg-slate-800/50 border border-slate-800 p-4 rounded-xl">
+                <span class="text-xs text-slate-400 font-medium">Actors</span>
+                <p class="text-2xl font-bold text-emerald-400 mt-1">5 Role Hệ thống</p>
+            </div>
+        </div>
+
+        <!-- 5-Step Screens Navigation Grid -->
+        <div class="space-y-6">
+
+            <!-- STEP 1 -->
+            <div class="bg-slate-800/40 border border-slate-800 rounded-2xl p-6">
+                <div class="flex items-center gap-3 border-b border-slate-800 pb-4 mb-4">
+                    <div class="w-8 h-8 rounded-lg bg-blue-500/20 text-blue-400 font-bold flex items-center justify-center text-sm">1</div>
+                    <div>
+                        <h2 class="text-lg font-bold text-white">BƯỚC 1: KHỞI TẠO YÊU CẦU CẤP PHÁT (REQUESTER / MEMBER)</h2>
+                        <p class="text-xs text-slate-400">Chức năng liên quan: <span class="text-blue-400 font-semibold">F1 (Submit Equipment Request)</span> & <span class="text-blue-400 font-semibold">F2 (View Request List)</span></p>
+                    </div>
+                </div>
+                <div class="grid md:grid-cols-3 gap-4">
+                    <a href="step1_01_member_create_request.html" target="_blank" class="block bg-slate-800 hover:bg-slate-700/80 border border-slate-700 p-4 rounded-xl transition group">
+                        <div class="flex justify-between items-start">
+                            <span class="text-xs font-semibold px-2 py-0.5 rounded bg-blue-500/10 text-blue-400 border border-blue-500/20">F1</span>
+                            <span class="text-xs text-slate-400 group-hover:text-blue-400 transition">Mở HTML ↗</span>
+                        </div>
+                        <h3 class="font-semibold text-slate-100 mt-2">1. Form Tạo mới Yêu cầu</h3>
+                        <p class="text-xs text-slate-400 mt-1 font-mono">step1_01_member_create_request.html</p>
+                    </a>
+
+                    <a href="step1_02_member_submitted_success.html" target="_blank" class="block bg-slate-800 hover:bg-slate-700/80 border border-slate-700 p-4 rounded-xl transition group">
+                        <div class="flex justify-between items-start">
+                            <span class="text-xs font-semibold px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">F1 Success</span>
+                            <span class="text-xs text-slate-400 group-hover:text-emerald-400 transition">Mở HTML ↗</span>
+                        </div>
+                        <h3 class="font-semibold text-slate-100 mt-2">2. Màn hình Xác nhận Đã gửi</h3>
+                        <p class="text-xs text-slate-400 mt-1 font-mono">step1_02_member_submitted_success.html</p>
+                    </a>
+
+                    <a href="step1_03_member_ticket_list.html" target="_blank" class="block bg-slate-800 hover:bg-slate-700/80 border border-slate-700 p-4 rounded-xl transition group">
+                        <div class="flex justify-between items-start">
+                            <span class="text-xs font-semibold px-2 py-0.5 rounded bg-purple-500/10 text-purple-400 border border-purple-500/20">F2 Member</span>
+                            <span class="text-xs text-slate-400 group-hover:text-purple-400 transition">Mở HTML ↗</span>
+                        </div>
+                        <h3 class="font-semibold text-slate-100 mt-2">3. Danh sách Phiếu cá nhân</h3>
+                        <p class="text-xs text-slate-400 mt-1 font-mono">step1_03_member_ticket_list.html</p>
+                    </a>
+                </div>
+            </div>
+
+            <!-- STEP 2 -->
+            <div class="bg-slate-800/40 border border-slate-800 rounded-2xl p-6">
+                <div class="flex items-center gap-3 border-b border-slate-800 pb-4 mb-4">
+                    <div class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-400 font-bold flex items-center justify-center text-sm">2</div>
+                    <div>
+                        <h2 class="text-lg font-bold text-white">BƯỚC 2: PHÊ DUYỆT CẤP 1 (LINE MANAGER / DELEGATE)</h2>
+                        <p class="text-xs text-slate-400">Chức năng liên quan: <span class="text-amber-400 font-semibold">F3 (Approve C1)</span>, <span class="text-amber-400 font-semibold">F4 (Reject C1)</span>, <span class="text-amber-400 font-semibold">F9 (Setup Delegation)</span></p>
+                    </div>
+                </div>
+                <div class="grid md:grid-cols-3 gap-4">
+                    <a href="step2_01_lm_request_list.html" target="_blank" class="block bg-slate-800 hover:bg-slate-700/80 border border-slate-700 p-4 rounded-xl transition group">
+                        <div class="flex justify-between items-start">
+                            <span class="text-xs font-semibold px-2 py-0.5 rounded bg-purple-500/10 text-purple-400 border border-purple-500/20">F2 LM</span>
+                            <span class="text-xs text-slate-400 group-hover:text-purple-400 transition">Mở HTML ↗</span>
+                        </div>
+                        <h3 class="font-semibold text-slate-100 mt-2">1. Danh sách Phiếu cần duyệt LM</h3>
+                        <p class="text-xs text-slate-400 mt-1 font-mono">step2_01_lm_request_list.html</p>
+                    </a>
+
+                    <a href="step2_02_lm_approve_detail.html" target="_blank" class="block bg-slate-800 hover:bg-slate-700/80 border border-slate-700 p-4 rounded-xl transition group border-l-4 border-l-amber-500">
+                        <div class="flex justify-between items-start">
+                            <span class="text-xs font-semibold px-2 py-0.5 rounded bg-amber-500/10 text-amber-400 border border-amber-500/20">F3 Main</span>
+                            <span class="text-xs text-slate-400 group-hover:text-amber-400 transition">Mở HTML ↗</span>
+                        </div>
+                        <h3 class="font-semibold text-slate-100 mt-2">2. Chi tiết Phê duyệt Cấp 1</h3>
+                        <p class="text-xs text-slate-400 mt-1 font-mono">step2_02_lm_approve_detail.html</p>
+                    </a>
+
+                    <a href="step2_03_lm_delegate_config.html" target="_blank" class="block bg-slate-800 hover:bg-slate-700/80 border border-slate-700 p-4 rounded-xl transition group">
+                        <div class="flex justify-between items-start">
+                            <span class="text-xs font-semibold px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">F9 Delegation</span>
+                            <span class="text-xs text-slate-400 group-hover:text-indigo-400 transition">Mở HTML ↗</span>
+                        </div>
+                        <h3 class="font-semibold text-slate-100 mt-2">3. Cấu hình Hồ sơ Ủy quyền</h3>
+                        <p class="text-xs text-slate-400 mt-1 font-mono">step2_03_lm_delegate_config.html</p>
+                    </a>
+
+                    <a href="step2_04_lm_rejected_list.html" target="_blank" class="block bg-slate-800 hover:bg-slate-700/80 border border-slate-700 p-4 rounded-xl transition group">
+                        <div class="flex justify-between items-start">
+                            <span class="text-xs font-semibold px-2 py-0.5 rounded bg-red-500/10 text-red-400 border border-red-500/20">F4 List</span>
+                            <span class="text-xs text-slate-400 group-hover:text-red-400 transition">Mở HTML ↗</span>
+                        </div>
+                        <h3 class="font-semibold text-slate-100 mt-2">4. Danh sách Ticket bị LM Từ chối</h3>
+                        <p class="text-xs text-slate-400 mt-1 font-mono">step2_04_lm_rejected_list.html</p>
+                    </a>
+
+                    <a href="step2_05_lm_rejected_detail.html" target="_blank" class="block bg-slate-800 hover:bg-slate-700/80 border border-slate-700 p-4 rounded-xl transition group">
+                        <div class="flex justify-between items-start">
+                            <span class="text-xs font-semibold px-2 py-0.5 rounded bg-red-500/10 text-red-400 border border-red-500/20">F4 Detail</span>
+                            <span class="text-xs text-slate-400 group-hover:text-red-400 transition">Mở HTML ↗</span>
+                        </div>
+                        <h3 class="font-semibold text-slate-100 mt-2">5. Chi tiết Ticket bị LM Từ chối</h3>
+                        <p class="text-xs text-slate-400 mt-1 font-mono">step2_05_lm_rejected_detail.html</p>
+                    </a>
+                </div>
+            </div>
+
+            <!-- STEP 3 -->
+            <div class="bg-slate-800/40 border border-slate-800 rounded-2xl p-6">
+                <div class="flex items-center gap-3 border-b border-slate-800 pb-4 mb-4">
+                    <div class="w-8 h-8 rounded-lg bg-purple-500/20 text-purple-400 font-bold flex items-center justify-center text-sm">3</div>
+                    <div>
+                        <h2 class="text-lg font-bold text-white">BƯỚC 3: PHÊ DUYỆT CẤP 2 & PHÂN BỔ KHO (IT MANAGER)</h2>
+                        <p class="text-xs text-slate-400">Chức năng liên quan: <span class="text-purple-400 font-semibold">F5 (Approve C2 & Assign Owner)</span> & <span class="text-purple-400 font-semibold">F6 (Reject C2)</span></p>
+                    </div>
+                </div>
+                <div class="grid md:grid-cols-4 gap-4">
+                    <a href="step3_01_it_request_list.html" target="_blank" class="block bg-slate-800 hover:bg-slate-700/80 border border-slate-700 p-4 rounded-xl transition group">
+                        <div class="flex justify-between items-start">
+                            <span class="text-xs font-semibold px-2 py-0.5 rounded bg-purple-500/10 text-purple-400 border border-purple-500/20">F2 IT</span>
+                            <span class="text-xs text-slate-400 group-hover:text-purple-400 transition">Mở HTML ↗</span>
+                        </div>
+                        <h3 class="font-semibold text-slate-100 mt-2">1. Danh sách Cần duyệt IT</h3>
+                        <p class="text-xs text-slate-400 mt-1 font-mono">step3_01_it_request_list.html</p>
+                    </a>
+
+                    <a href="step3_02_it_approve_detail.html" target="_blank" class="block bg-slate-800 hover:bg-slate-700/80 border border-slate-700 p-4 rounded-xl transition group border-l-4 border-l-purple-500">
+                        <div class="flex justify-between items-start">
+                            <span class="text-xs font-semibold px-2 py-0.5 rounded bg-purple-500/10 text-purple-400 border border-purple-500/20">F5 Main</span>
+                            <span class="text-xs text-slate-400 group-hover:text-purple-400 transition">Mở HTML ↗</span>
+                        </div>
+                        <h3 class="font-semibold text-slate-100 mt-2">2. Chi tiết Duyệt Cấp 2 IT</h3>
+                        <p class="text-xs text-slate-400 mt-1 font-mono">step3_02_it_approve_detail.html</p>
+                    </a>
+
+                    <a href="step3_03_it_rejected_list.html" target="_blank" class="block bg-slate-800 hover:bg-slate-700/80 border border-slate-700 p-4 rounded-xl transition group">
+                        <div class="flex justify-between items-start">
+                            <span class="text-xs font-semibold px-2 py-0.5 rounded bg-red-500/10 text-red-400 border border-red-500/20">F6 List</span>
+                            <span class="text-xs text-slate-400 group-hover:text-red-400 transition">Mở HTML ↗</span>
+                        </div>
+                        <h3 class="font-semibold text-slate-100 mt-2">3. Danh sách IT Từ chối</h3>
+                        <p class="text-xs text-slate-400 mt-1 font-mono">step3_03_it_rejected_list.html</p>
+                    </a>
+
+                    <a href="step3_04_it_rejected_detail.html" target="_blank" class="block bg-slate-800 hover:bg-slate-700/80 border border-slate-700 p-4 rounded-xl transition group">
+                        <div class="flex justify-between items-start">
+                            <span class="text-xs font-semibold px-2 py-0.5 rounded bg-red-500/10 text-red-400 border border-red-500/20">F6 Detail</span>
+                            <span class="text-xs text-slate-400 group-hover:text-red-400 transition">Mở HTML ↗</span>
+                        </div>
+                        <h3 class="font-semibold text-slate-100 mt-2">4. Chi tiết IT Từ chối</h3>
+                        <p class="text-xs text-slate-400 mt-1 font-mono">step3_04_it_rejected_detail.html</p>
+                    </a>
+                </div>
+            </div>
+
+            <!-- STEP 4 -->
+            <div class="bg-slate-800/40 border border-slate-800 rounded-2xl p-6">
+                <div class="flex items-center gap-3 border-b border-slate-800 pb-4 mb-4">
+                    <div class="w-8 h-8 rounded-lg bg-teal-500/20 text-teal-400 font-bold flex items-center justify-center text-sm">4</div>
+                    <div>
+                        <h2 class="text-lg font-bold text-white">BƯỚC 4: BÀN GIAO THIẾT BỊ & GÁN MÃ TÀI SẢN (IT SUPPORT SPECIALIST)</h2>
+                        <p class="text-xs text-slate-400">Chức năng liên quan: <span class="text-teal-400 font-semibold">F7 (Handover Equipment & Bind Asset Tag)</span></p>
+                    </div>
+                </div>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <a href="step4_01_support_task_list.html" target="_blank" class="block bg-slate-800 hover:bg-slate-700/80 border border-slate-700 p-4 rounded-xl transition group">
+                        <div class="flex justify-between items-start">
+                            <span class="text-xs font-semibold px-2 py-0.5 rounded bg-purple-500/10 text-purple-400 border border-purple-500/20">F2 Support</span>
+                            <span class="text-xs text-slate-400 group-hover:text-purple-400 transition">Mở HTML ↗</span>
+                        </div>
+                        <h3 class="font-semibold text-slate-100 mt-2">1. Danh sách Task Bàn giao IT</h3>
+                        <p class="text-xs text-slate-400 mt-1 font-mono">step4_01_support_task_list.html</p>
+                    </a>
+
+                    <a href="step4_02_support_handover_detail.html" target="_blank" class="block bg-slate-800 hover:bg-slate-700/80 border border-slate-700 p-4 rounded-xl transition group border-l-4 border-l-teal-500">
+                        <div class="flex justify-between items-start">
+                            <span class="text-xs font-semibold px-2 py-0.5 rounded bg-teal-500/10 text-teal-400 border border-teal-500/20">F7 Main</span>
+                            <span class="text-xs text-slate-400 group-hover:text-teal-400 transition">Mở HTML ↗</span>
+                        </div>
+                        <h3 class="font-semibold text-slate-100 mt-2">2. Chi tiết Bàn giao & Gán Asset Tag</h3>
+                        <p class="text-xs text-slate-400 mt-1 font-mono">step4_02_support_handover_detail.html</p>
+                    </a>
+                </div>
+            </div>
+
+            <!-- STEP 5 -->
+            <div class="bg-slate-800/40 border border-slate-800 rounded-2xl p-6">
+                <div class="flex items-center gap-3 border-b border-slate-800 pb-4 mb-4">
+                    <div class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 font-bold flex items-center justify-center text-sm">5</div>
+                    <div>
+                        <h2 class="text-lg font-bold text-white">BƯỚC 5: XÁC NHẬN HOÀN THÀNH & TRỪ KHO (SYSTEM / IT SUPPORT)</h2>
+                        <p class="text-xs text-slate-400">Chức năng liên quan: <span class="text-emerald-400 font-semibold">F8 (Confirm Handover Complete)</span></p>
+                    </div>
+                </div>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <a href="step5_01_completed_list.html" target="_blank" class="block bg-slate-800 hover:bg-slate-700/80 border border-slate-700 p-4 rounded-xl transition group">
+                        <div class="flex justify-between items-start">
+                            <span class="text-xs font-semibold px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">F8 List</span>
+                            <span class="text-xs text-slate-400 group-hover:text-emerald-400 transition">Mở HTML ↗</span>
+                        </div>
+                        <h3 class="font-semibold text-slate-100 mt-2">1. Danh sách Ticket Hoàn thành</h3>
+                        <p class="text-xs text-slate-400 mt-1 font-mono">step5_01_completed_list.html</p>
+                    </a>
+
+                    <a href="step5_02_completed_detail.html" target="_blank" class="block bg-slate-800 hover:bg-slate-700/80 border border-slate-700 p-4 rounded-xl transition group border-l-4 border-l-emerald-500">
+                        <div class="flex justify-between items-start">
+                            <span class="text-xs font-semibold px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">F8 Main</span>
+                            <span class="text-xs text-slate-400 group-hover:text-emerald-400 transition">Mở HTML ↗</span>
+                        </div>
+                        <h3 class="font-semibold text-slate-100 mt-2">2. Chi tiết Ticket Đã Bàn giao (Bước 5)</h3>
+                        <p class="text-xs text-slate-400 mt-1 font-mono">step5_02_completed_detail.html</p>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Footer -->
+        <footer class="text-center text-xs text-slate-500 pt-6 border-t border-slate-800">
+            TechX Equipment Fulfillment System &bull; Wireframes Ver2 &bull; 9 Master Functions (F1 - F9)
+        </footer>
+    </div>
+</body>
+</html>

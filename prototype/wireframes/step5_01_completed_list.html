@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechX - Danh Sách Ticket Đã Hoàn Thành (Completed Archive)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-light: #eff6ff;
+      --success: #10b981;
+      --success-hover: #059669;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --purple: #8b5cf6;
+      --dark: #0f172a;
+      --gray-800: #1e293b;
+      --gray-600: #475569;
+      --gray-400: #94a3b8;
+      --gray-200: #e2e8f0;
+      --gray-100: #f8fafc;
+      --white: #ffffff;
+      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+      --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+      --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
+
+    body {
+      background: #f1f5f9;
+      color: var(--dark);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: var(--white);
+      border-bottom: 1px solid var(--gray-200);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky; top: 0; z-index: 50;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand {
+      display: flex; align-items: center; gap: 12px;
+      font-weight: 800; font-size: 1.25rem;
+    }
+
+    .brand-logo {
+      width: 38px; height: 38px;
+      background: linear-gradient(135deg, #047857, #10b981);
+      color: white; border-radius: 10px;
+      display: grid; place-items: center; font-weight: 900;
+    }
+
+    .manager-pill-group {
+      display: flex; align-items: center; gap: 12px;
+    }
+
+    .manager-profile-pill {
+      display: flex; align-items: center; gap: 10px;
+      background: #d1fae5; border: 1px solid #6ee7b7;
+      padding: 6px 14px; border-radius: 50px; font-size: 0.85rem;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+      width: 100%;
+    }
+
+    /* Header Bar */
+    .header-bar {
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;
+      flex-wrap: wrap; gap: 1rem;
+    }
+
+    /* KPI Summary Cards */
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; margin-bottom: 1.75rem;
+    }
+
+    @media (max-width: 900px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .kpi-card {
+      background: var(--white); border-radius: var(--radius); padding: 1.25rem;
+      border: 1px solid var(--gray-200); box-shadow: var(--shadow-sm);
+    }
+
+    .kpi-title { font-size: 0.75rem; font-weight: 700; color: var(--gray-600); text-transform: uppercase; }
+    .kpi-value { font-size: 1.6rem; font-weight: 800; color: var(--dark); margin-top: 4px; }
+
+    /* Filter Card */
+    .card {
+      background: var(--white); border-radius: var(--radius); border: 1px solid var(--gray-200);
+      box-shadow: var(--shadow-md); overflow: hidden; margin-bottom: 1.5rem;
+    }
+
+    .filter-bar {
+      padding: 1.25rem 1.5rem; background: var(--gray-100); border-bottom: 1px solid var(--gray-200);
+      display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    }
+
+    .search-input {
+      padding: 8px 14px; border: 1px solid var(--gray-200); border-radius: 8px; font-size: 0.875rem;
+      width: 320px; outline: none; background: white;
+    }
+
+    select {
+      padding: 8px 14px; border: 1px solid var(--gray-200); border-radius: 8px; font-size: 0.875rem;
+      outline: none; background: white; font-weight: 700; color: var(--dark); cursor: pointer;
+    }
+
+    /* Table */
+    .table-responsive { overflow-x: auto; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.875rem; text-align: left; }
+
+    th {
+      background: var(--gray-100); padding: 0.9rem 1.25rem; font-weight: 700; color: var(--gray-600);
+      font-size: 0.75rem; text-transform: uppercase; border-bottom: 1px solid var(--gray-200);
+    }
+
+    td { padding: 0.9rem 1.25rem; border-bottom: 1px solid var(--gray-200); vertical-align: middle; }
+    tr.clickable-row { cursor: pointer; transition: background 0.15s ease; }
+    tr.clickable-row:hover { background: #ecfdf5; }
+
+    .ticket-link {
+      color: #047857;
+      font-weight: 800;
+      text-decoration: none;
+    }
+    .ticket-link:hover { text-decoration: underline; }
+
+    .badge { padding: 4px 10px; border-radius: 50px; font-size: 0.75rem; font-weight: 700; }
+    .badge-completed { background: #d1fae5; color: #047857; border: 1px solid #6ee7b7; }
+
+    .asset-tag {
+      background: #eff6ff; color: var(--primary); padding: 2px 6px; border-radius: 4px; font-weight: 800; font-size: 0.75rem;
+    }
+
+    /* Action Buttons inside Table */
+    .btn-table {
+      padding: 6px 12px; border-radius: 6px; font-size: 0.8rem; font-weight: 700; border: none; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;
+    }
+    .btn-view { background: #d1fae5; color: #047857; }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="brand">
+      <div class="brand-logo"></div>
+      <span>TechX Completed Tickets Archive</span>
+    </div>
+
+    <div class="manager-pill-group">
+      <div class="manager-profile-pill">
+        <div style="width:28px; height:28px; border-radius:50%; background:#047857; color:white; display:grid; place-items:center; font-weight:800; font-size:0.8rem"></div>
+        <span>Kho Lưu Trữ Ticket Đã Hoàn Thành 100%</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Container -->
+  <div class="container">
+
+    <!-- Header -->
+    <div class="header-bar">
+      <div>
+        <h1 style="font-size:1.5rem; font-weight:800">Danh Sách Ticket Đã Bàn Giao Hoàn Thành</h1>
+        <p style="font-size:0.875rem; color:var(--gray-600)">Tra cứu lại lịch sử toàn bộ các phiếu cấp phát đã chốt hoàn tất, biên bản bàn giao có chữ ký và mã tài sản</p>
+      </div>
+    </div>
+
+    <!-- KPI Summary Cards -->
+    <div class="kpi-grid">
+      <div class="kpi-card" style="border-left:4px solid var(--success)">
+        <div class="kpi-title">Tổng Ticket Đã Hoàn Thành</div>
+        <div class="kpi-value" style="color:var(--success)">142 Ticket</div>
+      </div>
+      <div class="kpi-card" style="border-left:4px solid var(--primary)">
+        <div class="kpi-title">Tổng Thiết Bị Đã Bàn Giao</div>
+        <div class="kpi-value" style="color:var(--primary)">218 Thiết bị</div>
+      </div>
+      <div class="kpi-card" style="border-left:4px solid var(--purple)">
+        <div class="kpi-title">Biên Bản Đã Chụp & Ký</div>
+        <div class="kpi-value" style="color:var(--purple)">142 / 142 (100%)</div>
+      </div>
+      <div class="kpi-card" style="border-left:4px solid var(--warning)">
+        <div class="kpi-title">Đánh Giá Hài Lòng (CSAT)</div>
+        <div class="kpi-value" style="color:var(--warning)">4.9 / 5 </div>
+      </div>
+    </div>
+
+    <!-- Main Table Card -->
+    <div class="card">
+      <div class="filter-bar">
+        <input type="text" id="keywordSearch" class="search-input" placeholder="Tìm theo Nhân viên, Mã REQ, Asset Tag..." onkeyup="filterTable()">
+        
+        <div style="display:flex; align-items:center; gap:8px">
+          <label style="font-size:0.85rem; font-weight:700; color:var(--gray-600)">Phòng Ban:</label>
+          <select id="deptFilter" onchange="filterTable()">
+            <option value="ALL">-- Tất cả phòng ban --</option>
+            <option value="Software Engineering">Software Engineering</option>
+            <option value="DevOps">DevOps</option>
+            <option value="UI/UX Design">UI/UX Design</option>
+            <option value="QA Lead">QA & Testing</option>
+          </select>
+
+          <label style="font-size:0.85rem; font-weight:700; color:var(--gray-600); margin-left:10px">Thời Gian:</label>
+          <select id="timeFilter" onchange="filterTable()">
+            <option value="ALL">-- Tất cả thời gian --</option>
+            <option value="08/2026" selected>Tháng 08/2026</option>
+            <option value="07/2026">Tháng 07/2026</option>
+            <option value="Q3/2026">Quý 3/2026</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table id="completedRequestsTable">
+          <thead>
+            <tr>
+              <th>Mã Ticket</th>
+              <th>Nhân Viên Nhận Máy</th>
+              <th>Thiết Bị & Mã Tài Sản Asset Tag</th>
+              <th>Line Manager Duyệt</th>
+              <th>IT Support Bàn Giao</th>
+              <th>Ngày Hoàn Thành</th>
+              <th>Thao Tác Hồ Sơ</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+            <!-- Row 1 -->
+            <tr data-dept="Software Engineering" class="clickable-row">
+              <td><a href="screen5_completed_ticket.html" class="ticket-link">#REQ20260820001</a></td>
+              <td onclick="goToTicket('screen5_completed_ticket.html')">
+                <div style="font-weight:700">Nguyễn Văn A</div>
+                <div style="font-size:0.75rem; color:var(--gray-600)">Software Eng (EMP1024)</div>
+              </td>
+              <td onclick="goToTicket('screen5_completed_ticket.html')">
+                <div style="font-weight:700">MacBook Pro M3 + Dell 4K</div>
+                <div style="font-size:0.75rem"><span class="asset-tag">AST-TECHX-2026-089</span> <span class="asset-tag">AST-TECHX-2026-112</span></div>
+              </td>
+              <td onclick="goToTicket('screen5_completed_ticket.html')">
+                <div style="font-weight:700">Nguyễn Văn B</div>
+                <div style="font-size:0.75rem; color:var(--gray-600)">LM005</div>
+              </td>
+              <td onclick="goToTicket('screen5_completed_ticket.html')">
+                <div style="font-weight:700; color:#047857">Nguyễn Hoàng K</div>
+                <div style="font-size:0.75rem; color:var(--gray-600)">IT Support</div>
+              </td>
+              <td onclick="goToTicket('screen5_completed_ticket.html')">
+                <div>21/08/2026 10:15</div>
+                <span class="badge badge-completed">Hoàn thành 100%</span>
+              </td>
+              <td>
+                <a href="screen5_completed_ticket.html" class="btn-table btn-view">Xem Hồ Sơ Đã Đóng</a>
+              </td>
+            </tr>
+
+            <!-- Row 2 -->
+            <tr data-dept="Frontend Dev" class="clickable-row">
+              <td><a href="screen5_completed_ticket.html" class="ticket-link">#REQ20260818002</a></td>
+              <td onclick="goToTicket('screen5_completed_ticket.html')">
+                <div style="font-weight:700">Trần Đức H</div>
+                <div style="font-size:0.75rem; color:var(--gray-600)">Frontend Dev (EMP1015)</div>
+              </td>
+              <td onclick="goToTicket('screen5_completed_ticket.html')">
+                <div style="font-weight:700">MacBook Air M2 (16GB RAM)</div>
+                <div style="font-size:0.75rem"><span class="asset-tag">AST-TECHX-2026-054</span></div>
+              </td>
+              <td onclick="goToTicket('screen5_completed_ticket.html')">
+                <div style="font-weight:700">Nguyễn Văn B</div>
+                <div style="font-size:0.75rem; color:var(--gray-600)">LM005</div>
+              </td>
+              <td onclick="goToTicket('screen5_completed_ticket.html')">
+                <div style="font-weight:700; color:#047857">Đặng Văn L</div>
+                <div style="font-size:0.75rem; color:var(--gray-600)">IT Support</div>
+              </td>
+              <td onclick="goToTicket('screen5_completed_ticket.html')">
+                <div>19/08/2026 15:30</div>
+                <span class="badge badge-completed">Hoàn thành 100%</span>
+              </td>
+              <td>
+                <a href="screen5_completed_ticket.html" class="btn-table btn-view">Xem Hồ Sơ Đã Đóng</a>
+              </td>
+            </tr>
+
+            <!-- Row 3 -->
+            <tr data-dept="QA Lead" class="clickable-row">
+              <td><a href="screen5_completed_ticket.html" class="ticket-link">#REQ20260815009</a></td>
+              <td onclick="goToTicket('screen5_completed_ticket.html')">
+                <div style="font-weight:700">Phạm Phương L</div>
+                <div style="font-size:0.75rem; color:var(--gray-600)">QA Senior (EMP1003)</div>
+              </td>
+              <td onclick="goToTicket('screen5_completed_ticket.html')">
+                <div style="font-weight:700">Màn hình LG 27 inch 4K Ergo</div>
+                <div style="font-size:0.75rem"><span class="asset-tag">AST-TECHX-2026-033</span></div>
+              </td>
+              <td onclick="goToTicket('screen5_completed_ticket.html')">
+                <div style="font-weight:700">Trịnh Văn H</div>
+                <div style="font-size:0.75rem; color:var(--gray-600)">LM002</div>
+              </td>
+              <td onclick="goToTicket('screen5_completed_ticket.html')">
+                <div style="font-weight:700; color:#047857">Trịnh Quốc M</div>
+                <div style="font-size:0.75rem; color:var(--gray-600)">IT Support</div>
+              </td>
+              <td onclick="goToTicket('screen5_completed_ticket.html')">
+                <div>16/08/2026 11:20</div>
+                <span class="badge badge-completed">Hoàn thành 100%</span>
+              </td>
+              <td>
+                <a href="screen5_completed_ticket.html" class="btn-table btn-view">Xem Hồ Sơ Đã Đóng</a>
+              </td>
+            </tr>
+
+            <!-- Row 4 -->
+            <tr data-dept="DevOps" class="clickable-row">
+              <td><a href="screen5_completed_ticket.html" class="ticket-link">#REQ20260812004</a></td>
+              <td onclick="goToTicket('screen5_completed_ticket.html')">
+                <div style="font-weight:700">Vũ Hoàng N</div>
+                <div style="font-size:0.75rem; color:var(--gray-600)">DevOps Engineer (EMP1011)</div>
+              </td>
+              <td onclick="goToTicket('screen5_completed_ticket.html')">
+                <div style="font-weight:700">ThinkPad T14 Gen 4 (32GB)</div>
+                <div style="font-size:0.75rem"><span class="asset-tag">AST-TECHX-2026-021</span></div>
+              </td>
+              <td onclick="goToTicket('screen5_completed_ticket.html')">
+                <div style="font-weight:700">Nguyễn Văn B</div>
+                <div style="font-size:0.75rem; color:var(--gray-600)">LM005</div>
+              </td>
+              <td onclick="goToTicket('screen5_completed_ticket.html')">
+                <div style="font-weight:700; color:#047857">Nguyễn Hoàng K</div>
+                <div style="font-size:0.75rem; color:var(--gray-600)">IT Support</div>
+              </td>
+              <td onclick="goToTicket('screen5_completed_ticket.html')">
+                <div>13/08/2026 14:45</div>
+                <span class="badge badge-completed">Hoàn thành 100%</span>
+              </td>
+              <td>
+                <a href="screen5_completed_ticket.html" class="btn-table btn-view">Xem Hồ Sơ Đã Đóng</a>
+              </td>
+            </tr>
+
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    function goToTicket(url) {
+      window.location.href = url;
+    }
+
+    function filterTable() {
+      const keyword = document.getElementById('keywordSearch').value.toLowerCase();
+      const selectedDept = document.getElementById('deptFilter').value;
+      const rows = document.querySelectorAll('#completedRequestsTable tbody tr');
+
+      rows.forEach(row => {
+        const text = row.innerText.toLowerCase();
+        const rowDept = row.getAttribute('data-dept');
+
+        const matchKeyword = text.includes(keyword);
+        const matchDept = (selectedDept === 'ALL') || (rowDept === selectedDept);
+
+        if (matchKeyword && matchDept) {
+          row.style.display = '';
+        } else {
+          row.style.display = 'none';
+        }
+      });
+    }
+
+    window.onload = function() {
+      filterTable();
+    };
+  </script>
+</body>
+</html>
