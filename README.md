@@ -105,7 +105,7 @@ BA_TechX/
 2. **Xem Demo tương tác trực tiếp (Interactive Prototype):** Mở file [prototype/index.html](prototype/index.html) bằng trình duyệt web để trải nghiệm giả lập chuyển đổi giữa 4 vai trò (*Member ➔ Line Manager ➔ IT Manager ➔ IT Support*), kiểm tra trừ tồn kho giữ chỗ (`ReservedStock`), ủy quyền (`F9`), và upload minh chứng bàn giao.
 3. **Xem 16 màn hình Wireframes tĩnh:** Mở [prototype/wireframes/index.html](prototype/wireframes/index.html).
 4. **Mở sơ đồ Draw.io:** Dùng [app.diagrams.net](https://app.diagrams.net/) hoặc Draw.io Desktop mở các file trong [diagrams/drawio/](diagrams/drawio/).
-5. **Xem bộ Excel Spec:** Mở [TechX_BA_Specification_v2.xlsx](docs/excel/TechX_BA_Specification_v2.xlsx) (7 sheets theo chuẩn FPT/Senior BA).
+5. **Xem bộ Excel Spec:** Mở [TechX_BA_Specification_v2.xlsx](docs/excel/TechX_BA_Specification_v2.xlsx)
 
 ---
 
