@@ -1,7 +1,7 @@
 # 💻 TechX Equipment Fulfillment System — Business Analysis Portfolio
 
 > **Hệ thống Quản lý & Cấp phát Thiết bị Làm việc Nội bộ (5-Step End-to-End Workflow)**  
-> **Vai trò:** Business Analyst Intern (`OanhBA`)  
+> **Vai trò:** Business Analyst
 > **Phiên bản chuẩn hóa:** `v2.0` (Finalized September 2026)  
 > **Deliverables:** BRD · SRS · Use Case Specifications · Permission Matrix · Data Model · UML / Swimlane / State Diagrams (Draw.io, PlantUML, Mermaid) · Interactive HTML Prototype & 16 UI Wireframes
 
